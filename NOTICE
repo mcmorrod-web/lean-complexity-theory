@@ -1,0 +1,13 @@
+lean-complexity-theory
+Copyright 2026 Patrick McMorrow
+
+This repository includes two foundational definition files adapted from
+google-deepmind/formal-conjectures (https://github.com/google-deepmind/formal-conjectures),
+licensed under the Apache License, Version 2.0:
+
+  - LeanComplexity/BitstringEncoding.lean
+  - LeanComplexity/Complexity.lean
+
+Copyright 2026 The Formal Conjectures Authors.
+Modifications: module import paths updated from
+`FormalConjecturesForMathlib.Computability.*` to `LeanComplexity.*`.

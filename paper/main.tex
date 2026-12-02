@@ -1,0 +1,2496 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{xcolor}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={The Complete P-vs-NP Barrier Trinity, Proof Complexity, and Circuit/Structural Complexity in Lean 4: A 33-Module Verified Library},
+  pdfauthor={Patrick McMorrow}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!3}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pclass}{\mathsf{P}}
+\newcommand{\coP}{\mathsf{coP}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\BPP}{\mathsf{BPP}}
+\newcommand{\Ppoly}{\mathsf{P/poly}}
+\newcommand{\NCzero}{\mathsf{NC}^0}
+\newcommand{\NCone}{\mathsf{NC}^1}
+\newcommand{\BWBPfive}{\mathsf{BWBP}_5}
+\newcommand{\AVOID}{\mathsf{AVOID}}
+\newcommand{\NTIME}{\mathsf{NTIME}}
+\newcommand{\FinTM}{\texttt{FinTM2}}
+\newcommand{\CircuitGate}{\texttt{CircuitGate}}
+\newcommand{\InPPoly}{\texttt{InPPoly}}
+\newcommand{\bitEncode}{\texttt{bitEncode}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Int}{\mathbb{Z}}
+\newcommand{\Bool}{\mathsf{Bool}}
+
+\title{\textbf{The Complete $\Pclass$-vs.-$\NP$ Barrier Trinity, Proof Complexity,\\
+and Circuit/Structural Complexity in Lean~4:\\
+A 33-Module Verified Library from Relativization, Natural Proofs, and Algebrization\\
+to Resolution Size--Width, Sum-Check, Karp--Lipton, Yannakakis LPs, and $\Pclass/\mathrm{poly}$}}
+
+\author{Patrick McMorrow}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a kernel-checked Lean~4 library formalizing thirty-two foundational theorem
+families across \emph{all three canonical $\Pclass$-versus-$\NP$ barriers} (relativization,
+Natural Proofs, and algebrization), propositional proof complexity, interactive proofs and
+arithmetization, the polynomial hierarchy, non-uniform Boolean circuits, constant-depth
+switching lemmas and polynomial methods, polyhedral extended formulations, two-party
+communication and query complexity, log-space reachability, cryptographic hardness
+amplification, randomized isolation and hashing, descriptive complexity, uniform one-tape
+and multi-stack Turing machine complexity, and machine-independent Blum abstract complexity
+on top of a single 78-line straight-line circuit core (\CircuitGate{}, \InPPoly{}), Mathlib's
+multi-stack Turing machine model (\FinTM{}), and Mathlib's partial recursive code numbering
+(\texttt{Nat.Partrec.Code}), fully compatible with
+\texttt{google-deepmind/formal-conjectures}:
+\begin{enumerate}
+  \item $\Pclass \subseteq \Ppoly$ (Arora--Barak, Theorem~6.6),
+  \item $\BPP \subseteq \Ppoly$ (Adleman's theorem; Arora--Barak, Theorem~7.14),
+  \item $\Ppoly \neq \mathcal{P}(\{0,1\}^*)$ via Shannon's counting lower bound
+        (Arora--Barak, Theorem~6.21),
+  \item Barrington's theorem over $S_5$ ($\NCone \subseteq \BWBPfive$) together with the
+        aperiodicity contrast for order-preserving transformation monoids $O_w$,
+  \item clean 3-register $\mathrm{SL}_3(\mathbb{F}_2)$ catalytic simulation of depth-$d$
+        Boolean formulas in length at most $6 \cdot 4^d$ (Ben-Or--Cleve / BCKLS),
+  \item Range Avoidance ($\AVOID$) totality, its bridge to the normalized circuit truth-table
+        generator, and Korten's (FOCS~2021) GGM-tree reduction from $\AVOID$ to hard truth
+        tables,
+  \item Impagliazzo's Hardcore Lemma (FOCS~1995) for abstract finite sets and straight-line
+        \CircuitGate{} circuits via a real-free integer-potential smooth boosting argument,
+  \item the Goldreich--Levin hardcore-bit theorem (STOC~1989): Walsh--Hadamard Parseval
+        identity, Rackoff pairwise-independent list decoding, and a non-uniform \CircuitGate{}
+        hardcore inverter,
+  \item $\NCzero_d$ local maps into $\AVOID$, Siegenthaler's resiliency--degree trade-off
+        ($\deg_{\mathbb{F}_2}(P) \le d - t - 1$), optimality of Goldreich's locality-$5$
+        predicate $P_5$, and monotone bijection rigidity (ruling out monotone one-way
+        permutations),
+  \item a reusable \FinTM{} subroutine-embedding and composition engine proving
+        polynomial output-length bounds, sequential composition
+        (\texttt{TM2ComputableInPolyTime.comp}), and the structural closures
+        $\coP = \Pclass$, $\Pclass \subseteq \NP$, and $\Pclass \subseteq \BPP$,
+  \item worst-case search-to-decision for $\NP$: if $\NP \subseteq \Pclass$, then every
+        polynomial-time \FinTM{} function $f : \Bool^* \to \Bool^*$ admits a deterministic
+        polynomial-time \FinTM{} inverter on every unary-length-encoded image,
+  \item the Mulmuley--Vazirani--Vazirani (STOC~1987) Isolation Lemma in exact finite-counting
+        and rational-probability forms,
+  \item the Valiant--Vazirani (1986) unique-witness isolation theorem for arbitrary
+        pairwise-independent hash families and affine maps over $\mathbb{F}_2$,
+  \item the Leftover Hash Lemma (H\aa stad--Impagliazzo--Levin--Luby~1999) for almost-universal
+        hash families, min-entropy sources, and linear $\mathbb{F}_2$ hashing,
+  \item \v{Z}\'ak's (1983) complement-free delayed diagonalization and abstract $\NTIME$
+        hierarchy theorem (including a concrete clocked nondeterministic separation),
+  \item Karchmer--Wigderson (1988) exact depth duality between De~Morgan formulas, monotone
+        formulas, \CircuitGate{} circuits, and two-party communication protocols,
+  \item Blum's (1967) abstract complexity axioms on \texttt{Nat.Partrec.Code.evaln}, together
+        with the Borodin--Trakhtenbrot Gap Theorem, Blum's Recursive Relatedness Theorem, and
+        the Rabin--Blum theorem on arbitrarily hard computable $0$--$1$ functions,
+  \item Hennie--Rabin (1963/1965) crossing-sequence splicing and the unconditional
+        $\Omega(n^2)$ single-tape Turing machine time lower bound for palindromes,
+  \item Ehrenfeucht--Fra\"iss\'e (1954/1961) $k$-round game soundness and Hintikka-formula
+        completeness over arbitrary domains, together with the first-order inexpressibility
+        of $\mathsf{EVEN}$ over finite linear orders,
+  \item Markov's (1957) exact negation-limited circuit complexity theorem characterizing the
+        minimum number of $\mathrm{NOT}$ gates for every multi-output Boolean function $f$ as
+        $\lceil \log_2(\mathrm{alt}(f) + 1) \rceil$,
+  \item Yao's (1979) deterministic two-party communication complexity framework: monochromatic
+        rectangle partitions, the fooling-set method, the Mehlhorn--Schmidt (1982) log-rank
+        lower bound, and exact $n + 1$ depth bounds for $\mathsf{EQ}_n$ and $\mathsf{DISJ}_n$,
+  \item the Razborov--Rudich (1994/1997) Natural Proofs Barrier (exact, approximate, and
+        asymptotic), together with a concrete straight-line circuit instantiation proving
+        Shannon hardness is large and therefore non-constructive under PRF security,
+  \item H\aa stad's (1986) Switching Lemma via Razborov's (1995) bijective encoding on
+        canonical decision trees, together with exact depth-$2$ parity lower bounds
+        (decision-tree depth $n$, term width $n$, and at least $2^{n-1}$ DNF terms),
+  \item deterministic query / decision-tree complexity (Nisan~1989; Blum--Impagliazzo~1987;
+        Tardos~1989; Buhrman--de~Wolf~2002): $s \le bs \le C \le D$, $C \le s \cdot bs$,
+        $D \le C_0 C_1$, $D \le C \cdot bs \le bs^3$, and M\"obius multilinear $\deg \le D$,
+  \item Yannakakis's (1988/1991) Extended Formulations Factorization Theorem
+        ($\mathrm{xc}(P) = \mathrm{rank}_+(S_P)$), algebraic/rectangle/fooling-set lower
+        bounds on nonnegative rank, exponential $2^n$ lower bounds for disjointness-slack
+        polytopes, and the linear $2d$ cross-polytope contrast,
+  \item Smolensky's (1987) polynomial-method inapproximability of $\mathsf{PARITY}$ over any
+        field of characteristic $\neq 2$ (including $\mathbb{F}_p$ for every odd prime $p$),
+        together with exact multilinear degree bounds for $\mathsf{OR}_n$ and $\mathsf{PARITY}_n$,
+  \item Savitch's (1970) $O(\log^2 n)$-space reachability via an explicit bounded-stack
+        evaluator and the Immerman--Szelepcs\'enyi (1987/1988) inductive counting theorem
+        ($\mathsf{NL} = \mathsf{coNL}$) with a verified one-way $O(\log n)$-bit streaming
+        verifier,
+  \item the Baker--Gill--Solovay (1975) Relativization Barrier over a concrete countable
+        oracle Turing machine model: $\exists A,\,\Pclass^A = \NP^A$ and
+        $\exists B,\,\Pclass^B \neq \NP^B$,
+  \item the Aaronson--Wigderson (2009) Algebrization Barrier over concrete countable algebraic
+        oracle machines with multilinear extensions $\tilde{A}_{m,p}$ over $\mathbb{F}_p$:
+        $\exists A,\,\NP^A \subseteq \Pclass^{\tilde{A}} \wedge \Pclass^{\tilde{A}} =
+        \NP^{\tilde{A}}$ and $\exists B,\,\NP^B \nsubseteq \Pclass^{\tilde{B}}$ (completing the
+        full three-barrier trinity),
+  \item propositional Resolution proof complexity and the Ben-Sasson--Wigderson (2001)
+        tree-like and DAG size--width trade-offs, subadditive measure $\mu$, exponential DAG
+        Resolution lower bounds for Tseitin expanders, $\mathsf{PHP}$/$\mathsf{EPHP}$ width and
+        size lower bounds, and the Cook--Reckhow equivalence,
+  \item public-coin interactive proofs: the Schwartz--Zippel Lemma, the Lund--Fortnow--Karloff--Nisan
+        (1992) Sum-Check Protocol (perfect completeness and $nd/|F|$ soundness), $\#\mathsf{SAT}$
+        and $\mathsf{UNSAT}$ arithmetization, positive algebrizing Sum-Check over $\tilde{A}_n$,
+        and the optimal-prover game-tree recurrence, and
+  \item the Polynomial Hierarchy, Sipser--G\'acs--Lautemann ($\BPP \subseteq \Sigma_2^p \cap
+        \Pi_2^p$ via exact finite XOR covering and integer Chernoff amplification), and
+        Karp--Lipton ($\mathsf{SAT} \in \Ppoly \implies \mathsf{PH} = \Sigma_2^p$ via concrete
+        non-uniform witness-finding circuit self-reduction).
+\end{enumerate}
+All thirty-three modules (45{,}374~authored lines, plus two Apache-2.0 base definition files
+adapted from \texttt{google-deepmind/\allowbreak formal-conjectures}) are consolidated in the
+self-contained repository \texttt{mcmorrod-web/\allowbreak lean-complexity-theory}~\cite{LeanComplexityRepo},
+where the entire library builds in a single invocation of \texttt{lake -{-}wfail build} on
+Lean~v4.33.1 with zero warnings, zero \texttt{sorry}, and only standard Lean axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; our main catalytic
+simulation theorem omits \texttt{Classical.choice}, and Ehrenfeucht--Fra\"iss\'e soundness
+depends only on \texttt{propext}). The circuit core (\texttt{Circuit.lean}) and
+$\Pclass \subseteq \Ppoly$ proof (\texttt{PSubsetInPPoly.lean}) targeting
+\texttt{FormalConjectures/Millennium/PvsNP.lean} are reviewer-approved pull requests
+(\#8807 and \#8915) on \texttt{google-deepmind/\allowbreak formal-conjectures}.
+Every theorem proved here is a classical or previously published result; this work contributes
+verified formalization infrastructure and makes no progress toward $\Pclass \neq \NP$.
+\end{abstract}
+
+\section{Introduction and Scope}
+
+Non-uniform Boolean circuits, constant-depth switching lemmas and algebraic polynomial methods,
+all three classical complexity-theoretic barriers, propositional proof complexity, interactive
+proofs, the polynomial hierarchy, polyhedral extended formulations, communication and query
+complexity, space-bounded reachability, uniform Turing machines, randomized hashing, finite
+model theory, and axiomatic computability form the structural backbone of complexity theory:
+they connect uniform time, randomness, and the polynomial hierarchy to straight-line logic
+($\Pclass \subseteq \Ppoly$, Adleman's $\BPP \subseteq \Ppoly$~\cite{Adleman1978,AroraBarak2009},
+Sipser--G\'acs--Lautemann~\cite{Sipser1983,Lautemann1983}, Karp--Lipton~\cite{KarpLipton1980}),
+yield existential, constant-depth, algebraic, propositional-proof, and restricted circuit lower
+bounds via counting, random restrictions, low-degree polynomials, Resolution width, and negation
+limits (Shannon~\cite{Shannon1949}; H\aa stad~\cite{Hastad1986}; Razborov~\cite{Razborov1995};
+Beame~\cite{Beame1994}; Smolensky~\cite{Smolensky1987}; Cook--Reckhow~\cite{CookReckhow1979};
+Ben-Sasson--Wigderson~\cite{BenSassonWigderson2001}; Markov~\cite{Markov1957};
+Fischer~\cite{Fischer1974}), delineate the complete trinity of barriers to general separations
+and linear-programming attacks cataloged in Woeginger's $\Pclass$-versus-$\NP$
+archive~\cite{WoegingerPvsNP} via relativization, Natural Proofs, algebrization (contrasted with
+interactive arithmetization), and nonnegative-rank extended-formulation lower bounds
+(Baker--Gill--Solovay~\cite{BakerGillSolovay1975}; Razborov--Rudich~\cite{RazborovRudich1997};
+Aaronson--Wigderson~\cite{AaronsonWigderson2009}; Schwartz~\cite{Schwartz1980};
+Zippel~\cite{Zippel1979}; Lund--Fortnow--Karloff--Nisan~\cite{LFKN1992};
+Yannakakis~\cite{Yannakakis1991}; Fiorini--Massar--Pokutta--Tiwary--de~Wolf~\cite{FioriniEtAl2012}),
+interact deeply with non-abelian finite groups, reversible dirty memory, two-party
+communication, query complexity, and log-space reachability (Barrington~\cite{Barrington1989};
+Ben-Or--Cleve~\cite{BenOrCleve1992}; Buhrman--Cleve--Kouck\'y--Loff--Speelman~\cite{BCKLS2014};
+Yao~\cite{Yao1979}; Mehlhorn--Schmidt~\cite{MehlhornSchmidt1982};
+Karchmer--Wigderson~\cite{KarchmerWigderson1988}; Nisan~\cite{Nisan1989};
+Blum--Impagliazzo~\cite{BlumImpagliazzo1987}; Tardos~\cite{Tardos1989};
+Buhrman--de~Wolf~\cite{BuhrmanDeWolf2002}; Savitch~\cite{Savitch1970};
+Immerman~\cite{Immerman1988}; Szelepcs\'enyi~\cite{Szelepcsenyi1988}), govern the
+explicit-construction frontier through Range Avoidance (Je\v{r}\'abek~\cite{Jerabek2004};
+Korten~\cite{Korten2021}), underpin average-case cryptography and randomness extraction via
+hardcore sets, hardcore bits, local $\NCzero_d$ maps, isolation, and universal hashing
+(Impagliazzo~\cite{Impagliazzo1995}; Goldreich--Levin~\cite{GoldreichLevin1989};
+Siegenthaler~\cite{Siegenthaler1984}; Goldreich~\cite{Goldreich2000};
+Goldreich--Izsak~\cite{GoldreichIzsak2012};
+Mulmuley--Vazirani--Vazirani~\cite{MVV1987}; Valiant--Vazirani~\cite{ValiantVazirani1986};
+H\aa stad--Impagliazzo--Levin--Luby~\cite{HILL1999}; Goldreich~\cite{Goldreich2008}), establish
+unconditional uniform tape and descriptive-logic lower bounds via crossing sequences and
+back-and-forth games (Rabin~\cite{Rabin1963}; Hennie~\cite{Hennie1965};
+Fra\"iss\'e~\cite{Fraisse1954}; Ehrenfeucht~\cite{Ehrenfeucht1961}), and delineate
+diagonalization and machine-independent resource bounds via delayed diagonalization and Blum
+complexity measures (\v{Z}\'ak~\cite{Zak1983}; Blum~\cite{Blum1967};
+Borodin~\cite{Borodin1972}; Trakhtenbrot~\cite{Trakhtenbrot1967}; Rabin~\cite{Rabin1960};
+Asperti~\cite{Asperti2015}).
+
+Mechanizing these results directly against Mathlib's \texttt{Turing.FinTM2},
+\texttt{Nat.Partrec.Code}, and \texttt{formal-conjectures}'s \texttt{BitstringEncoding}
+surfaces concrete formalization subtleties that are typically glossed over on paper:
+\begin{itemize}
+  \item \emph{Self-delimiting list encoding.} In \texttt{formal-conjectures},
+        \texttt{BitstringEncoding (List Bool)} encodes each input bit $b$ as the three-bit
+        block $[\texttt{true}, b, \texttt{false}]$, so an $n$-bit input occupies $3n$ cells on
+        the input stack, and a pair $(x, r) \in \Bool^* \times \Bool^*$ occupies
+        $6|x| + 1 + 3|r|$ cells via \texttt{delimit (bitEncode x) ++ bitEncode r}.
+  \item \emph{Non-finite auxiliary stack alphabets.} Mathlib's \FinTM{} supplies
+        \texttt{Fintype} instances for the stack index set $M.K$, label set $M.\Lambda$, state
+        set $M.\sigma$, and input alphabet $M.\Gamma\, M.k_0$, but \emph{not} for auxiliary
+        stack alphabets $M.\Gamma\, k$ ($k \neq M.k_0$). Both our circuit simulation
+        (\texttt{PSubsetInPPoly.lean}) and our uniform subroutine composition engine
+        (\texttt{TM2Subroutine.lean}) preserve this exact model without adding extra finiteness
+        axioms.
+  \item \emph{Composable straight-line gadgets and real-free combinatorics.} Straight-line
+        circuits over constants, inputs, negation, conjunction, and disjunction assign
+        \texttt{false} to out-of-range wire reads and require a valid designated output wire
+        even for $n = 0$. Promoting our parallel composition and majority-threshold combinators
+        (\texttt{parallelCircuits}, \texttt{buildThreshold}) from \texttt{BPPSubsetInPPoly.lean}
+        allows Impagliazzo's Hardcore Lemma and Goldreich--Levin list decoding to build
+        entirely in exact integer arithmetic ($\Nat$/$\Int$/$\texttt{ZMod } 2$), while
+        \texttt{KarchmerWigderson.lean} bridges De~Morgan formula depth directly onto
+        \CircuitGate{} via \texttt{deMorganDepthAt}, \texttt{NegationLimitedCircuit.lean}
+        establishes Markov's exact $\lceil \log_2(\mathrm{alt}(f)+1)\rceil$ inversion theorem
+        over arbitrary DAG sharing, \texttt{SwitchingLemma.lean} mechanizes Razborov's
+        bijective encoding on canonical decision trees in exact $\Nat$/$\mathbb{Q}$ arithmetic,
+        \texttt{PolynomialMethod.lean} executes Smolensky's parity degree reduction over
+        arbitrary characteristic-$\neq 2$ fields, and \texttt{ProofComplexity.lean} proves
+        Ben-Sasson--Wigderson's tree-like and DAG Resolution size--width trade-offs from an
+        exact integer double-counting core.
+  \item \emph{Dependent-stack subroutine composition on \FinTM{}.} Mathlib currently lacks
+        composition for \texttt{TM2ComputableInPolyTime}. Building a general disjoint-sum
+        subroutine embedder (\texttt{FinTM2.embedStmt}) unlocks sequential composition,
+        elementary closures ($\coP = \Pclass$, $\Pclass \subseteq \NP$, $\Pclass \subseteq \BPP$),
+        and adaptive oracle loops such as bit-by-bit search-to-decision inversion.
+  \item \emph{Full barrier trinity, interactive proofs, hierarchy collapses, and space/model theory.}
+        Instantiating Blum's axioms on \texttt{Code.evaln} gives Borodin--Trakhtenbrot Gap,
+        Blum Relatedness, and Rabin--Blum hardness; crossing-sequence splicing gives
+        Hennie--Rabin's $\Omega(n^2)$ single-tape bound; canonical Hintikka formulas yield
+        Ehrenfeucht--Fra\"iss\'e completeness; matrix-rank subadditivity and fooling sets give
+        tight $n + 1$ communication bounds for $\mathsf{EQ}_n$/$\mathsf{DISJ}_n$ and Yannakakis
+        exponential nonnegative-rank bounds for LP extended formulations; explicit bounded-stack
+        and streaming verifiers establish Savitch and Immerman--Szelepcs\'enyi space bounds;
+        Schwartz--Zippel and Sum-Check arithmetize $\#\mathsf{SAT}$ and $\tilde{A}_n$;
+        exact XOR covering and non-uniform circuit self-reduction prove Sipser--G\'acs--Lautemann
+        and Karp--Lipton; and countable oracle/algebraic-oracle machines alongside exact rational
+        truth-table densities complete all three classical barriers (Baker--Gill--Solovay,
+        Razborov--Rudich, and Aaronson--Wigderson).
+\end{itemize}
+
+This paper documents a unified thirty-three-module Lean~4 formalization addressing all
+thirty-two theorem families without altering any upstream complexity definition in
+\texttt{formal-conjectures}. We reiterate that every theorem proved here is classical or
+previously published; this work provides reusable verified complexity infrastructure rather
+than new separations or progress toward $\Pclass \neq \NP$.
+
+\section{Formalized Models and Statements}
+
+All definitions live in namespace \texttt{ComplexityTheory} (and \texttt{Turing} for generic
+\FinTM{} subroutine infrastructure) on top of
+\texttt{FormalConjecturesForMathlib.\allowbreak Computability.\allowbreak Complexity} and
+\texttt{BitstringEncoding} (Lean~v4.33.1, Mathlib~v4.33.1).
+
+\subsection{Turing Machines and Complexity Classes}
+
+A decision problem is a function $L : \texttt{List Bool} \to \texttt{Bool}$. Using the canonical
+\texttt{BitstringEncoding} instances, \texttt{IsPolyTime f} asserts
+\texttt{Nonempty (TM2ComputableInPolyTime \allowbreak bitEncode bitEncode f)}.
+The repository defines:
+\begin{itemize}
+  \item $\Pclass := \{L \mid \texttt{IsPolyTime } L\}$;
+  \item $\NP := \{L \mid \exists p \in \Nat[X],\; \exists R : (\Bool^* \times \Bool^*) \to \Bool,\
+        \texttt{IsPolyTime } R \wedge \forall x,\ L(x) = \texttt{true} \leftrightarrow
+        \exists w,\ |w| \le p(|x|) \wedge R(x, w) = \texttt{true}\}$;
+  \item $\BPP := \{L \mid \exists p \in \Nat[X],\; \exists R : (\Bool^* \times \Bool^*) \to \Bool,\
+        \texttt{IsPolyTime } R \wedge \forall x,\ \tfrac{2}{3} \le
+        \Pr_{r \in \{0,1\}^{p(|x|)}}[R(x,r) = L(x)]\}$.
+\end{itemize}
+
+\subsection{Straight-Line Boolean Circuits (\texttt{Circuit.lean}, PR~\#8807)}
+
+Following Arora--Barak Definition~6.5, a straight-line circuit is a list of instructions
+\texttt{CircuitGate}:
+\begin{lstlisting}
+inductive CircuitGate
+  | const (b : Bool)
+  | input (i : Nat)
+  | not (a : Nat)
+  | and (a b : Nat)
+  | or (a b : Nat)
+\end{lstlisting}
+Evaluation (\texttt{circuitValues inp gs}) appends one Boolean per gate in order; out-of-range
+input indices ($i \ge n$) and out-of-range wire references evaluate to \texttt{false}. Every
+instruction---including constants and input reads---counts toward the circuit size
+\texttt{gs.length}.
+
+\begin{definition}[\InPPoly{}]
+A decision problem $L$ belongs to \InPPoly{} if there exists $q \in \Nat[X]$ such that for
+every $n \in \Nat$ there exist a gate list \texttt{gs : List CircuitGate} and an output wire
+\texttt{out : Nat} satisfying $\texttt{out} < \texttt{gs.length}$,
+$\texttt{gs.length} \le q(n)$, and
+$\forall \texttt{inp} : \texttt{Fin } n \to \Bool,\
+\texttt{circuitEvalAt inp gs out} = L(\texttt{List.ofFn inp})$.
+\end{definition}
+
+In particular, for $n = 0$ (the empty input), the constraint $\texttt{out} < \texttt{gs.length}$
+is satisfied by a single constant gate \texttt{[.const (L [])]} with $\texttt{out} = 0$, and
+any out-of-range wire read in the model can be replaced by an explicit \texttt{.const false}
+gate.
+
+\subsection{Main Formalized Theorems}
+
+\begin{theorem}[$\Pclass \subseteq \Ppoly$, PR~\#8915]
+\label{thm:p-in-ppoly}
+\texttt{ComplexityTheory.P\_subset\_InPPoly : P \(\subseteq\) InPPoly}.
+\end{theorem}
+
+\begin{theorem}[Adleman's Theorem, PR~\#8946]
+\label{thm:bpp-in-ppoly}
+\texttt{ComplexityTheory.BPP\_subset\_InPPoly : BPP \(\subseteq\) InPPoly}.
+\end{theorem}
+
+\begin{theorem}[Shannon's Counting Lower Bound, PR~\#8944]
+\label{thm:shannon}
+For all $n, s \in \Nat$ with $(2 + n + s + 2s^2)^s \cdot s < 2^{2^n}$, there exists
+$f : (\texttt{Fin } n \to \Bool) \to \Bool$ not computed by any \CircuitGate{} list of length
+at most $s$ (\nolinkurl{exists_hard_boolFun_of_card_lt}). Consequently,
+\nolinkurl{exists_not_inPPoly} proves $\exists L : \texttt{DecisionProblem},\, L \notin \InPPoly$,
+and \nolinkurl{InPPoly_ne_univ} proves $\InPPoly \neq \texttt{Set.univ}$.
+\end{theorem}
+
+\begin{theorem}[Barrington's Theorem over $S_5$ and $O_w$ Aperiodicity, PR~\#8942]
+\label{thm:barrington}
+For any straight-line circuit \texttt{gs}, wire index \texttt{i}, and $5$-cycle
+$\sigma \in \texttt{Equiv.Perm (Fin 5)}$ ($\sigma.\texttt{cycleType} = \{5\}$), there exists a
+nonempty width-$5$ permutation branching program $P : \texttt{PermBP 5}$ of length at most
+$4^{\texttt{gateDepthAt gs i}}$ that $\sigma$-computes
+\texttt{fun inp => circuitEvalAt inp gs i} (\nolinkurl{barrington_circuit_simulation}).
+Hence \nolinkurl{InNC1_subset_InBWBP5} proves $\texttt{InNC1} \subseteq \texttt{InBWBP5}$.
+In contrast, every unit of the order-preserving monoid \texttt{OrderPreservingMap w} is the
+identity (\nolinkurl{OrderPreservingMap.eq_one_of_isUnit}), and
+$|\texttt{OrderPreservingMap 2}| = 3$ (\nolinkurl{OrderPreservingMap.card_two}).
+\end{theorem}
+
+\begin{theorem}[Clean 3-Register $\mathrm{SL}_3(\mathbb{F}_2)$ Catalytic Simulation, PR~\#8943]
+\label{thm:catalytic}
+Every fan-in-$2$ Boolean formula $\varphi$ of depth $d$ has a reversible straight-line
+3-register catalytic program $P$ (every instruction an involution in
+$\mathrm{Aff}_3(\mathbb{F}_2)$, \nolinkurl{CatalyticInstr.exec_involutive}) of length at most
+$6 \cdot 4^d$ such that for every input \texttt{inp} and every dirty initial register state
+$r : \texttt{Fin 3} \to \Bool$,
+\[
+  \texttt{execCatalytic inp r P} \;=\;
+  \texttt{Function.update r 0 (xor (r 0) (\(\varphi\).eval inp))}
+\]
+(\nolinkurl{exists_clean_catalytic_program}), restoring registers~$1$ and~$2$ identically.
+Furthermore, \nolinkurl{BoolFormula.exists_circuit} compiles every $\varphi$ to
+\texttt{List CircuitGate}, while \nolinkurl{commuting_involutions_commutator_eq_id} shows that
+commuting involutions always have trivial commutator.
+\end{theorem}
+
+\begin{theorem}[Range Avoidance Totality and Korten's GGM-Tree Reduction, PR~\#8945]
+\label{thm:avoid}
+For every stretching multi-output circuit $C : \texttt{MultiCircuit n m}$ with $n < m$, there
+exists $y : \texttt{Fin m} \to \Bool$ outside the range of $C.\texttt{eval}$
+(\nolinkurl{exists_avoids_of_lt}), and any string avoiding a surjection onto normalized
+size-$s$ circuits yields a function of circuit complexity $> s$
+(\nolinkurl{hard_boolFun_of_not_mem_range_tt}).
+For any length-doubling circuit $C : \texttt{MultiCircuit (2\^{}r) (2 * 2\^{}r)}$, abstract
+preimage oracle \texttt{inv : CircuitInverter C}, and Boolean function
+$f : (\texttt{Fin (d + r)} \to \Bool) \to \Bool$ with straight-line circuit complexity
+strictly greater than $(d + 1)(|C| + 10 \cdot 2^r) + 4 \cdot 2^r$,
+\nolinkurl{avoid_of_hard_truth_table} constructively produces $y$ satisfying
+\texttt{Avoids C y} via bottom-up GGM tree inversion (\nolinkurl{kortenTreeInvert}).
+\end{theorem}
+
+\begin{theorem}[Impagliazzo's Hardcore Lemma, \texttt{ImpagliazzoHardcore.lean}]
+\label{thm:hardcore}
+Let $f : \alpha \to \Bool$ on a finite domain $\alpha$, let $\mathcal{C} \subseteq \mathcal{P}(\alpha \to \Bool)$ be a predictor class, and let $d_1, d_2, e_1, e_2, k \in \Nat$ with $d_2, e_2, k > 0$ and $d_2 e_2 \le 2 d_1 e_1 k$.
+If every majority of $t \le k^2$ predictors from $\mathcal{C}$ errs on at least a $d_1/d_2$
+fraction of $\alpha$, then there exists an integer hardcore measure $w : \alpha \to \Int$
+with $0 \le w(x) \le k$, total weight $\sum_x w(x) \ge (d_1 / d_2) \cdot k \cdot |\alpha|$,
+and weighted advantage at most $e_1 / e_2$ for every $c \in \mathcal{C}$
+(\nolinkurl{impagliazzo_hardcore_measure}, \nolinkurl{impagliazzo_hardcore_accuracy}).
+Instantiating $\mathcal{C}$ with \CircuitGate{} circuits of size at most $s'$ via
+\texttt{parallelCircuits} and \texttt{buildThreshold} proves the concrete circuit version
+for hardness at size $k^2 s' + k^4 + 2k^2 + 2$
+(\nolinkurl{impagliazzo_hardcore_circuit}, \nolinkurl{impagliazzo_hardcore_circuit_accuracy}).
+\end{theorem}
+
+\begin{theorem}[Goldreich--Levin Hardcore-Bit Reduction, \texttt{GoldreichLevin.lean}]
+\label{thm:gl}
+For any Boolean predicate $P : (\texttt{Fin } n \to \Bool) \to \Bool$, the unnormalized
+Walsh--Hadamard coefficients $\widehat{P}(x) = \texttt{fourierSum } P\, x$ satisfy
+Parseval's identity $\sum_x \widehat{P}(x)^2 = 4^n$ (\nolinkurl{parseval_fourierSum}), so
+at most $(b/a)^2$ strings have $|\widehat{P}(x)| \ge (a/b)\cdot 2^n$
+(\nolinkurl{goldreichLevin_heavy_card_le}).
+Whenever $P$ predicts $\langle x, r \rangle \pmod 2$ with probability at least
+$\tfrac{1}{2} + \tfrac{a}{b}$ and $n b^2 \le 2(2^\ell - 1)a^2$, Rackoff's pairwise-independent
+list decoder recovers $x$ with probability at least $\tfrac{1}{2}$ over random
+$V \in (\texttt{Fin } \ell \to \texttt{Fin } n \to \Bool)$
+(\nolinkurl{goldreichLevin_list_decode}).
+Wired into \CircuitGate{}, any size-$s$ circuit predicting $\langle x, r \rangle$ from
+$(f(x), r)$ with advantage $a/b$ yields a non-uniform family of $n$ bit-recovery circuits of
+size at most $(2^\ell - 1)(s + 1) + (2^\ell - 1)^2 + (2^\ell - 1) + 2$ inverting $f(x)$ on
+at least an $a/(2b)$ fraction of inputs (\nolinkurl{goldreichLevin_circuit_inverter}).
+\end{theorem}
+
+\begin{theorem}[Local $\NCzero_d$ Maps, Siegenthaler's Bound, and Monotone Rigidity, \texttt{LocalNC0.lean}]
+\label{thm:local-nc0}
+Every $d$-local map $G : \texttt{LocalMap } n\, m\, d$ compiles exactly to a straight-line
+\texttt{MultiCircuit n m} of size $m(6 \cdot 2^d - 5)$ (\nolinkurl{LocalMap.exists_multiCircuit}),
+immediately yielding $\AVOID$ witnesses whenever $n < m$ (\nolinkurl{LocalMap.exists_avoids_of_lt}).
+For Boolean predicates $P : (\texttt{Fin } d \to \Bool) \to \Bool$ with $t + 2 \le d$, every
+$t$-resilient predicate has $\mathbb{F}_2$-algebraic degree at most $d - t - 1$
+(\nolinkurl{siegenthaler_bound}); thus every $2$-resilient $4$-local predicate is affine
+(\nolinkurl{locality4_twoResilient_isAffine}), whereas Goldreich's canonical predicate
+$P_5(x_0,\dots,x_4) = x_0 \oplus x_1 \oplus x_2 \oplus (x_3 \wedge x_4)$ is $2$-resilient,
+non-affine, and of exact algebraic degree $2$ (\nolinkurl{goldreichP5_optimal}).
+Finally, every monotone bijection $f : \{0,1\}^n \to \{0,1\}^n$ preserves Hamming weight and
+is a coordinate permutation (\nolinkurl{monotone_bijection_is_perm}).
+\end{theorem}
+
+\begin{theorem}[\FinTM{} Composition and $\Pclass$ Closures, \texttt{TM2Subroutine.lean}]
+\label{thm:tm2-subroutine}
+Every polynomial-time \FinTM{} computation admits a polynomial output-length bound
+(\texttt{TM2ComputableInPolyTime.\allowbreak output\_length\_\allowbreak le\_outputPoly}), and
+polynomial-time computable functions are closed under sequential composition:
+\nolinkurl{TM2ComputableInPolyTime.comp} proves
+\texttt{Nonempty (TM2ComputableInPolyTime} $e_\alpha\, e_\gamma\, (g \circ f)\texttt{)}$
+from realizations of $f$ and $g$.
+Consequently, \texttt{IsPolyTime} is closed under composition (\nolinkurl{isPolyTime_comp}),
+negation, and pair projections, establishing the three structural complexity closures
+$\{L \mid L^c \in \Pclass\} = \Pclass$ (\nolinkurl{coP_eq_P_of_tm2}),
+$\Pclass \subseteq \NP$ (\nolinkurl{P_subset_NP_of_tm2}), and
+$\Pclass \subseteq \BPP$ (\nolinkurl{P_subset_BPP_of_tm2}).
+\end{theorem}
+
+\begin{theorem}[Worst-Case Search-to-Decision, \texttt{SearchToDecision.lean}]
+\label{thm:search-to-decision}
+If every language $L \in \NP$ satisfies \texttt{IsPolyTime L}, then for every
+$f : \Bool^* \to \Bool^*$ with \texttt{Nonempty (TM2ComputableInPolyTime id id f)},
+there exists a deterministic function
+$\texttt{invert} : \Nat \times \Bool^* \times \Bool^* \to \Bool^*$
+computable in polynomial time by a \FinTM{} under the three-field unary-length encoding
+\begin{align*}
+  \texttt{r4Enc}(n, y, r) \;=\;
+  &\texttt{List.replicate } n\ (\texttt{some true}) \mathbin{+\!+} [\texttt{none}] \\
+  &\mathbin{+\!+} y.\texttt{map some} \mathbin{+\!+} [\texttt{none}] \mathbin{+\!+} r.\texttt{map some}
+\end{align*}
+such that $f(\texttt{invert}(n, f(\texttt{List.ofFn } x), [])) = f(\texttt{List.ofFn } x)$
+for all $n \in \Nat$ and $x : \texttt{Fin } n \to \Bool$
+(\nolinkurl{search_to_decision_r4_h2}).
+\end{theorem}
+
+\begin{theorem}[MVV Isolation Lemma, \texttt{IsolationLemma.lean}]
+\label{thm:isolation}
+For any finite ground set $\alpha$, nonempty family $\mathcal{F} \subseteq 2^\alpha$, and weight
+range $N \in \Nat$, the number of weight assignments $w : \alpha \to \texttt{Fin } N$ failing
+to have a unique minimum-weight set in $\mathcal{F}$ is at most $|\alpha| \cdot N^{|\alpha|-1}$
+(\nolinkurl{mvv_isolation_bad_card_le}, \nolinkurl{mvv_isolation_good_card_ge}).
+In particular, when $2|\alpha| \le N$, at least half of all weight assignments isolate a unique
+minimum-weight set (\nolinkurl{mvv_isolation_half}), when $|\alpha| < N$ an isolating assignment
+exists (\nolinkurl{exists_isolating_weight}), and for $N > 0$ the rational isolation probability
+is at least $1 - |\alpha|/N$ (\nolinkurl{mvv_isolation_rat}).
+\end{theorem}
+
+\begin{theorem}[Valiant--Vazirani Unique-Witness Isolation, \texttt{ValiantVazirani.lean}]
+\label{thm:valiant-vazirani}
+For any pairwise-independent hash family $H$ mapping a finite domain $X$ uniformly to $Y$,
+every nonempty subset $S \subseteq X$ satisfies
+\[
+  \Pr_{h \in H}\bigl[|\{x \in S \mid h(x) = y_0\}| = 1\bigr]
+  \;\ge\; \frac{|S|}{|Y|} - \frac{|S|(|S|-1)}{|Y|^2}
+\]
+(\nolinkurl{isolation_of_pairwise_independent}). Instantiating $H$ with affine maps
+$x \mapsto Ax + b$ over $\mathbb{F}_2^n \to \mathbb{F}_2^k$ (\nolinkurl{affineHash_uniform},
+\nolinkurl{affineHash_pairwise_indep}) proves that for every nonempty
+$S \subseteq \mathbb{F}_2^n$, there exists $k \le n + 1$ achieving isolation probability at
+least $\tfrac{1}{8}$ (\nolinkurl{valiant_vazirani_fixed_k}), and sampling $k \in \{0,\dots,n+1\}$
+uniformly achieves isolation probability at least $\tfrac{1}{8(n+2)}$
+(\nolinkurl{valiant_vazirani_unknown_size}).
+\end{theorem}
+
+\begin{theorem}[Leftover Hash Lemma, \texttt{LeftoverHashLemma.lean}]
+\label{thm:lhl}
+For any finite distribution $X$ with collision probability $\mathrm{CP}(X)$ and any
+$\delta$-almost-universal hash family $H : X \to Y$ ($0 \le \delta$), the joint distribution
+$(h, h(X))$ satisfies $\mathrm{CP}(h, h(X)) \le (\mathrm{CP}(X) + \delta)/|H|$
+(\nolinkurl{collisionProb_hashJoint_le}), yielding the exact $\ell_2$-to-$\ell_1$ statistical
+distance bound
+\[
+  \Delta\bigl((h, h(X)),\, U_{H \times Y}\bigr)
+  \;\le\; \frac{1}{2}\sqrt{|Y|\cdot \mathrm{CP}(X) + |Y|\delta - 1}
+\]
+(\nolinkurl{leftover_hash_lemma_sq}, \nolinkurl{leftover_hash_lemma}). For $Y = \mathbb{F}_2^m$,
+universal hashing ($\delta = 2^{-m}$), and min-entropy $k$ ($p(x) \le 2^{-k}$), this simplifies
+to $\Delta \le \tfrac{1}{2}\sqrt{2^{m-k}}$ (\nolinkurl{leftover_hash_lemma_minEntropy}),
+explicitly instantiated by linear maps $x \mapsto Ax$ over $\mathbb{F}_2$
+(\nolinkurl{linearHash_isUniversal}).
+\end{theorem}
+
+\begin{theorem}[\v{Z}\'ak's Complement-Free Delayed Diagonalization, \texttt{ZakDelayedDiagonalization.lean}]
+\label{thm:zak}
+For any interval $[a, b]$ and languages $D, M : \Nat \to \Bool$ such that $D(n) = M(n + 1)$ for
+all $a \le n < b$ and $D(b) \neq M(a)$, we have $D \neq M$ (\nolinkurl{zak_interval_disagreement}).
+Given any \texttt{AbstractNondetSystem} $S$ and \texttt{IntervalPartition} $P$, the delayed
+diagonal language \texttt{zakDiagLang S P f} lies outside \texttt{NClass S f}
+(\nolinkurl{zakDiagLang_not_mem_NClass}), yielding abstract strict $\NTIME$ hierarchy theorems
+(\nolinkurl{abstract_zak_ntime_hierarchy}, \nolinkurl{abstract_zak_ntime_hierarchy_bigO})
+without assuming complement closure. Instantiating $S$ with an explicit clocked nondeterministic
+machine system yields an unconditional strict separation
+\[
+  \texttt{NClass (clockedSystem P f) f} \;\subsetneq\; \texttt{NClass (clockedSystem P f) g}
+\]
+(\nolinkurl{clockedSystem_strict_separation}).
+\end{theorem}
+
+\begin{theorem}[Karchmer--Wigderson Depth Duality, \texttt{KarchmerWigderson.lean}]
+\label{thm:kw}
+For every Boolean function $f : (\texttt{Fin } n \to \Bool) \to \Bool$ and depth bound
+$d \in \Nat$:
+\begin{enumerate}
+  \item $f$ is computed by a De~Morgan formula of depth at most $d$ if and only if there exists
+        a Karchmer--Wigderson protocol of depth at most $d$ solving $\mathrm{KW}_f$
+        (\nolinkurl{karchmer_wigderson_iff});
+  \item $f$ is computed by a monotone formula of depth at most $d$ if and only if there exists
+        a protocol of depth at most $d$ solving $\mathrm{KW}^{\mathrm{mon}}_f$
+        (\nolinkurl{monotone_karchmer_wigderson_iff});
+  \item $f$ is computed by a straight-line \CircuitGate{} circuit of De~Morgan depth
+        \texttt{deMorganDepthAt gs out} $\le d$ if and only if $\mathrm{KW}_f$ has a protocol
+        of depth at most $d$ (\nolinkurl{circuit_kw_duality_iff}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Blum Axioms, Gap, Relatedness, and Rabin--Blum, \texttt{AbstractComplexity.lean}]
+\label{thm:blum}
+Mathlib's step-indexed partial-recursive evaluator \texttt{Nat.Partrec.Code.evaln} satisfies
+Blum's two complexity-measure axioms (\nolinkurl{evalnBlumMeasure : BlumMeasure}).
+For any Blum complexity measure $M$:
+\begin{enumerate}
+  \item \emph{Borodin--Trakhtenbrot Gap Theorem} (\nolinkurl{borodin_gap_theorem}): for every
+        computable stretch $g$ ($k \le g(k)$) and computable floor $r$, there exists a
+        computable $t \ge r$ such that \texttt{BlumIndexClass M t = BlumIndexClass M (g $\circ$ t)}
+        and \texttt{BlumClass M t = BlumClass M (g $\circ$ t)};
+  \item \emph{Blum Recursive Relatedness} (\nolinkurl{blum_recursive_relatedness}): any two
+        Blum measures $M_1, M_2$ bound each other almost everywhere via a single computable
+        function $r : \Nat \to \Nat \to \Nat$;
+  \item \emph{Rabin--Blum Hardness} (\nolinkurl{exists_arbitrarily_hard_bool}): for every
+        computable bound $f$, there exists a total computable Boolean function $h : \Nat \to \Bool$
+        whose cost under every program computing $h$ strictly exceeds $f(x)$ almost everywhere.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Hennie--Rabin $\Omega(n^2)$ Single-Tape Lower Bound, \texttt{OneTapeLowerBound.lean}]
+\label{thm:onetape}
+For any deterministic single-tape Turing machine $M : \texttt{OneTapeTM Q $\Gamma$}$ and finite
+set of cell boundaries $S$, the crossing sequences satisfy
+$\sum_{b \in S} |\texttt{crossingSeq M w b T}| \le T$
+(\nolinkurl{sum_crossingSeq_length_le_time}), and matching crossing sequences at boundary $b$
+permit splicing words without changing the halting outcome
+(\nolinkurl{crossingSeq_cut_and_paste}). Consequently, any $M$ deciding \texttt{IsPalindrome}
+on length-$3m$ inputs in time at most $T_{\max}$ satisfies
+\[
+  m^2 \;\le\; 4\bigl(\lfloor \log_2(|Q|+1)\rfloor + 1\bigr) \cdot T_{\max}
+  \qquad (m \ge 4)
+\]
+(\nolinkurl{palindrome_oneTape_quadratic_lower_bound}, \nolinkurl{palindrome_oneTape_sq_lower_bound}),
+ruling out linear-time single-tape palindrome recognition
+(\nolinkurl{palindrome_oneTape_no_linear_time}).
+\end{theorem}
+
+\begin{theorem}[Ehrenfeucht--Fra\"iss\'e Games and FO Inexpressibility, \texttt{EhrenfeuchtFraisse.lean}]
+\label{thm:ef}
+For any relational signature $\sigma$, structures $A, B : \texttt{RelStruct $\sigma$}$, tuples
+$a, b$, and round bound $k \in \Nat$, \texttt{DuplicatorWins k A B a b} implies that $A$ and $B$
+satisfy the same first-order formulas of quantifier rank at most $k$
+(\nolinkurl{duplicatorWins_implies_fo_equiv}, using only \texttt{propext}). Conversely, over
+any finite relational signature (\texttt{[Fintype $\sigma$.Rel]}), canonical Hintikka formulas
+establish full equivalence \texttt{DuplicatorWins k A B a b $\leftrightarrow$ FO-equiv$_k$}
+over arbitrary domains (\nolinkurl{hintikkaFormula_eval_iff},
+\nolinkurl{duplicatorWins_iff_fo_equiv}). On finite linear orders, $2^k \le m + 1$ and
+$2^k \le n + 1$ imply $k$-round EF-equivalence
+(\nolinkurl{finLinearOrder_duplicatorWins_of_le_succ}), so $\mathsf{EVEN}$ is not definable in
+first-order logic (\nolinkurl{even_not_fo_definable_linearOrder}).
+\end{theorem}
+
+\begin{theorem}[Markov's Exact Negation-Limited Circuit Complexity, \texttt{NegationLimitedCircuit.lean}]
+\label{thm:markov}
+In straight-line DAG Boolean circuits (\texttt{NegCircuit n m}) with arbitrary wire sharing:
+\begin{enumerate}
+  \item Every multi-output function $f : (\texttt{Fin } n \to \Bool) \to (\texttt{Fin } m \to \Bool)$
+        is computable using at most $\lceil \log_2(n + 1) \rceil$ $\mathrm{NOT}$ gates
+        (\nolinkurl{markov_inverter_exists}, \nolinkurl{markov_general_upper_bound}).
+  \item Along any monotone chain, any circuit with $r$ $\mathrm{NOT}$ gates exhibits at most
+        $2^r - 1$ strictly decreasing steps (\nolinkurl{markov_alternation_lower_bound}),
+        proving $\texttt{minNotCount (allNot n)} = \lceil \log_2(n + 1) \rceil$
+        (\nolinkurl{minNotCount_allNot_eq}).
+  \item More generally, for every $f : (\texttt{Fin } n \to \Bool) \to (\texttt{Fin } m \to \Bool)$,
+        $\texttt{minNotCount f} = \lceil \log_2(\texttt{altNum f} + 1) \rceil$
+        (\nolinkurl{minNotCount_eq_clog_altNum}) and
+        $\texttt{minNotCount f} = 0 \iff \texttt{Monotone f}$
+        (\nolinkurl{minNotCount_eq_zero_iff_monotone}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Yao Communication Complexity, Log-Rank, and $\mathsf{EQ}_n$/$\mathsf{DISJ}_n$, \texttt{CommunicationComplexity.lean}]
+\label{thm:comm}
+For deterministic two-party communication protocols (\texttt{CommProtocol $\alpha$ $\beta$ $\gamma$}):
+\begin{enumerate}
+  \item Every protocol $P$ computing $f : \alpha \to \beta \to \gamma$ partitions $\alpha \times
+        \beta$ into at most $\texttt{P.leafCount} \le 2^{\texttt{P.depth}}$ pairwise-disjoint
+        $f$-monochromatic combinatorial rectangles (\nolinkurl{protocol_monochromatic_partition},
+        \nolinkurl{monochromatic_cover_lower_bound}).
+  \item Every fooling set $S$ for $f$ satisfies $|S| \le \texttt{P.leafCount} \le
+        2^{\texttt{P.depth}}$ (\nolinkurl{foolingSet_card_le_two_pow_depth},
+        \nolinkurl{foolingSet_depth_lower_bound}), sharpened to $|S| + 1 \le 2^{\texttt{P.depth}}$
+        when $f$ is non-constant (\nolinkurl{foolingSet_strict_lower_bound_of_exists_ne}).
+  \item Over any field $K$ and finite types $\alpha, \beta$, the $0$--$1$ communication matrix
+        satisfies $\mathrm{rank}_K(M_f) \le \texttt{P.trueLeafCount} \le 2^{\texttt{P.depth}}$
+        and $\lceil \log_2 \mathrm{rank}_K(M_f) \rceil \le \texttt{minCommDepth f}$
+        (\nolinkurl{commMatrix_rank_le_trueLeafCount}, \nolinkurl{log_rank_lower_bound},
+        \nolinkurl{clog_commMatrixRank_le_minCommDepth}).
+  \item Both equality (\texttt{eqFunc n}) and set disjointness (\texttt{disjFunc n}) have
+        communication matrix rank $2^n$ (\nolinkurl{commMatrixRank_eqFunc},
+        \nolinkurl{commMatrixRank_disjFunc}) and exact deterministic communication depth
+        $\texttt{minCommDepth} = n + 1$ for all $n \ge 1$ (\nolinkurl{minCommDepth_eqFunc},
+        \nolinkurl{minCommDepth_disjFunc}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Razborov--Rudich Natural Proofs Barrier, \texttt{NaturalProofs.lean}]
+\label{thm:natural-proofs}
+Over truth tables $\texttt{TruthTable n} := (\texttt{Fin } n \to \Bool) \to \Bool$ with exact
+rational densities $\texttt{finProb} : (\alpha \to \Bool) \to \mathbb{Q}$:
+\begin{enumerate}
+  \item Every combinatorial property $C$ that is useful against an easy class $S$ and
+        $\delta$-large distinguishes every PRF family inside $S$ from a uniformly random truth
+        table with advantage at least $\delta$ (\nolinkurl{natural_proof_breaks_prf}), ruling out
+        $(S, \mathcal{D}, \delta)$-natural proofs whenever a $(\mathcal{D}, \delta)$-secure PRF
+        exists in $S$ (\nolinkurl{razborov_rudich_no_natural_proof}).
+  \item The barrier extends to approximate / one-sided natural proofs with error $\eta \le \delta$
+        (\nolinkurl{approx_razborov_rudich_no_natural_proof}) and to infinitely-often natural
+        proof families versus eventually secure PRF ensembles
+        (\nolinkurl{asymptotic_razborov_rudich_barrier}).
+  \item For self-contained straight-line circuits (\texttt{SLCircuit n}), the exact circuit
+        hardness predicate \texttt{isHardCircuit n s} is useful against size-$s$ circuits and
+        $\tfrac{1}{2}$-large whenever the circuit count bound is at most $2^{2^n - 1}$
+        (\nolinkurl{shannon_hardness_isLarge_half}); consequently, under PRF security against
+        truth-table circuits of size $T$, circuit hardness is non-constructive
+        (\nolinkurl{razborov_rudich_circuits}, \nolinkurl{shannon_hardness_not_circuit_constructive}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[H\aa stad--Razborov Switching Lemma and Depth-$2$ Parity Bounds, \texttt{SwitchingLemma.lean}]
+\label{thm:switching}
+Let $F : \texttt{DNF n}$ be a clean width-$w$ DNF ($w$-DNF with duplicate-free variable lists per
+term), let $\mathcal{R}_s$ be the $\binom{n}{s} 2^{n-s}$ restrictions leaving exactly $s$ stars
+(\nolinkurl{card_restrictionsWithStars}), and let \texttt{canonicalDT F $\rho$} be the canonical
+decision tree computing $F \restriction \rho$ (\nolinkurl{canonicalDT_correct}):
+\begin{enumerate}
+  \item For all $d \le s \le n$, the set \texttt{badRestrictions F s d} of restrictions
+        $\rho \in \mathcal{R}_s$ with $\texttt{depth(canonicalDT F $\rho$)} \ge d$ satisfies
+        \[
+          |\texttt{badRestrictions } F\, s\, d| \;\le\; |\mathcal{R}_{s-d}| \cdot (4w)^d
+          \quad\text{and}\quad
+          \frac{|\texttt{badRestrictions } F\, s\, d|}{|\mathcal{R}_s|}
+          \;\le\; \left(\frac{8 w s}{n - s + 1}\right)^d
+        \]
+        (\nolinkurl{switching_lemma_card}, \nolinkurl{switching_lemma_nat},
+        \nolinkurl{switching_lemma_prob}), specializing to $(16 w s / n)^d$ whenever
+        $2s \le n$ and $n > 0$ (\nolinkurl{switching_lemma_prob_half}).
+  \item For \texttt{parity n}, every decision tree has depth at least $n$
+        (\nolinkurl{parity_decisionTree_depth_ge}, matched by \nolinkurl{exists_decisionTree_parity}),
+        every satisfiable term of a clean DNF computing \texttt{parity n} has width $n$
+        (\nolinkurl{parity_dnf_term_width_eq}), and every such DNF has at least $2^{n-1}$ terms
+        for $n \ge 1$ (\nolinkurl{parity_dnf_size_ge}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Query Complexity Web and Multilinear Degree, \texttt{DecisionTreeComplexity.lean}]
+\label{thm:query}
+For every Boolean function $f : (\texttt{Fin } n \to \Bool) \to \Bool$ with sensitivity
+$s = \texttt{sensitivity f}$, block sensitivity $bs = \texttt{blockSensitivity f}$,
+certificate complexities $C_0, C_1, C = \max(C_0, C_1)$, deterministic query complexity
+$D = \texttt{dtDepth f}$, and M\"obius multilinear degree $\deg = \texttt{realDegree f}$:
+\begin{enumerate}
+  \item $s \le bs \le C \le D \le n$ (\nolinkurl{sensitivity_le_blockSensitivity},
+        \nolinkurl{blockSensitivity_le_certComplexity}, \nolinkurl{certComplexity_le_dtDepth}).
+  \item Nisan's bound $C \le s \cdot bs \le bs^2$
+        (\nolinkurl{certComplexity_le_sensitivity_mul_blockSensitivity}),
+        Blum--Impagliazzo--Tardos's bound $D \le C_0 C_1 \le C^2$
+        (\nolinkurl{dtDepth_le_cert0_mul_cert1}), and Buhrman--de~Wolf's sharpened bound
+        $D \le C \cdot bs \le bs^3$ (\nolinkurl{dtDepth_le_certComplexity_mul_blockSensitivity},
+        \nolinkurl{dtDepth_le_blockSensitivity_cube}).
+  \item $\deg \le D$ (\nolinkurl{realDegree_le_dtDepth}), with exact value $n$ achieved for
+        $\mathsf{OR}_n$, $\mathsf{AND}_n$, and $\mathsf{PARITY}_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Yannakakis Extended Formulations and Nonnegative Rank, \texttt{ExtendedFormulations.lean}]
+\label{thm:yannakakis}
+Over any ordered field $K$ (\texttt{[Field K] [LinearOrder K] [IsStrictOrderedRing K]}):
+\begin{enumerate}
+  \item For every finite-vertex, finite-facet polytope $(A, b, v)$ with nonnegative slack matrix
+        $S = \texttt{slackMatrix A b v}$, an extended formulation of size $r$ exists if and only
+        if $S$ admits a nonnegative factorization of inner dimension $r$
+        (\nolinkurl{yannakakis_factorization_iff}), giving
+        $\texttt{extensionComplexity A b v} = \texttt{nonnegRank S}$
+        (\nolinkurl{extensionComplexity_eq_nonnegRank}).
+  \item Nonnegative rank is lower-bounded by matrix rank, rectangle covering number, and
+        fooling-set size (\nolinkurl{matrix_rank_le_nonnegRank},
+        \nolinkurl{rectangleCoverNumber_le_nonnegRank}, \nolinkurl{foolingSet_card_le_nonnegRank}).
+  \item The $2^n \times 2^n$ disjointness matrix satisfies
+        $\texttt{nonnegRank (disjMatrix K n)} = 2^n$ (\nolinkurl{nonnegRank_disjMatrix_eq}),
+        yielding an exponential $2^n$ extended-formulation lower bound
+        (\nolinkurl{extendedFormulation_exp_lower_bound}), in sharp contrast to the
+        $d$-dimensional cross-polytope which has $2^d$ facets yet admits a size-$2d$ extended
+        formulation (\nolinkurl{crossPolytope_extensionComplexity_le}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Smolensky's Low-Degree Polynomial Inapproximability, \texttt{PolynomialMethod.lean}]
+\label{thm:smolensky}
+Over any field $K$ with $(2 : K) \neq 0$ (and in particular $K = \texttt{ZMod p}$ for every odd
+prime $p$):
+\begin{enumerate}
+  \item Multilinear evaluation is bijective on $\{0, 1\}^n$ (any commutative ring) and on
+        $\{-1, 1\}^n$ (when $2 \neq 0$), and the subspace of degree-$\le d$ functions has exact
+        dimension $\sum_{k=0}^d \binom{n}{k}$ (\nolinkurl{finrank_lowDegSubspace_eq});
+        $\mathsf{OR}_n$ and $\mathsf{PARITY}_n$ have exact degree $n$
+        (\nolinkurl{orFunc_degree_eq_n}, \nolinkurl{parity_degree_eq_n}).
+  \item Every multilinear polynomial $P$ of degree at most $d$ agrees with $\mathsf{PARITY}_n$
+        on a set $S$ of size at most $\sum_{k=0}^{\lfloor n/2 \rfloor + d} \binom{n}{k}$
+        (\nolinkurl{smolensky_parity_inapprox}, \nolinkurl{smolensky_parity_inapprox_01},
+        \nolinkurl{smolensky_parity_inapprox_zmod_prime}), leaving at least
+        $\sum_{k = \lfloor n/2 \rfloor + d + 1}^n \binom{n}{k}$ errors
+        (\nolinkurl{smolensky_error_lower_bound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Savitch and Immerman--Szelepcs\'enyi Space-Bounded Reachability, \texttt{ReachabilitySpace.lean}]
+\label{thm:reachability}
+For any finite directed graph $G : \texttt{Digraph n}$:
+\begin{enumerate}
+  \item \emph{Savitch~(1970).} Both the recursive predicate \texttt{savitchReach G k u v} and its
+        explicit iterative call-frame evaluator \texttt{savitchEval G k u v} decide
+        $2^k$-step reachability (\nolinkurl{savitchReach_iff},
+        \nolinkurl{savitchEval_eq_savitchReach}) and full reachability at
+        $k = \lceil \log_2 n \rceil$ (\nolinkurl{savitchEval_complete}), with stack depth at
+        most $\lceil \log_2 n \rceil$ and total workspace at most
+        $4(\lceil \log_2 n \rceil + 1)^2$ bits (\nolinkurl{savitch_space_bits_le}).
+  \item \emph{Immerman--Szelepcs\'enyi~(1987/1988).} Inductive counting certificates and a
+        one-way read-once streaming finite-state verifier \texttt{isStreamAccepts G s t}
+        characterize unreachability exactly:
+        $\neg \texttt{Reachable G s t} \iff \exists \texttt{stream},\;
+        \texttt{isStreamAccepts G s t stream} = \texttt{true}$
+        (\nolinkurl{immerman_szelepcsenyi_unreach_iff}, \nolinkurl{isStream_sound_and_complete}),
+        with workspace state space $|\texttt{ISStreamState n}| \le 8(n+1)^8$, i.e., at most
+        $8\lceil \log_2(n+1) \rceil + 3$ bits (\nolinkurl{clog_card_isStreamState_le}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Baker--Gill--Solovay Relativization Barrier, \texttt{RelativizationBarrier.lean}]
+\label{thm:bgs}
+Over the concrete countable deterministic oracle Turing machine model \texttt{OracleTM} and
+relativized polynomial-time classes \texttt{P\_O A} and \texttt{NP\_O A} (satisfying
+$\texttt{P\_O A} \subseteq \texttt{NP\_O A}$ for every oracle $A$,
+\nolinkurl{P_O_subset_NP_O}):
+\begin{enumerate}
+  \item There exists a length-stratified universal oracle \texttt{univOracle} such that
+        $\texttt{P\_O univOracle} = \texttt{NP\_O univOracle}$
+        (\nolinkurl{P_O_eq_NP_O_univOracle}, \nolinkurl{baker_gill_solovay_equal}).
+  \item There exists a stage-by-stage diagonalizing oracle \texttt{diagOracle} such that
+        $\texttt{unaryExistsLang diagOracle} \in \texttt{NP\_O diagOracle} \setminus
+        \texttt{P\_O diagOracle}$, whence $\texttt{P\_O diagOracle} \neq \texttt{NP\_O diagOracle}$
+        (\nolinkurl{P_O_ne_NP_O_diagOracle}, \nolinkurl{baker_gill_solovay_not_equal},
+        \nolinkurl{baker_gill_solovay_barrier}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Aaronson--Wigderson Algebrization Barrier, \texttt{AlgebrizationBarrier.lean}]
+\label{thm:algebrization}
+Let \texttt{multilinearExt R f} denote the multilinear extension of a Boolean slice over a
+commutative ring $R$, let \texttt{algEval A q} evaluate $\tilde{A}_{m,p}(z) \in \mathbb{F}_p$
+for prime $p$, and let \texttt{P\_Alg A}, \texttt{NP\_Alg A} be the polynomial-time classes for
+countable algebraic oracle machines \texttt{AlgOracleTM} with access to $\tilde{A}$:
+\begin{enumerate}
+  \item For every Boolean oracle $A$, $\texttt{P\_O A} \subseteq \texttt{P\_Alg A}$ and
+        $\texttt{NP\_O A} \subseteq \texttt{NP\_Alg A}$ (\nolinkurl{P_O_subset_P_Alg},
+        \nolinkurl{NP_O_subset_NP_Alg}); on paired slices, $\widetilde{(f_1, f_2)}(x_0, \vec{x})
+        = (1 - x_0)\tilde{f}_1(\vec{x}) + x_0\tilde{f}_2(\vec{x})$ (\nolinkurl{multilinearExt_cons}).
+  \item There exists a length-stratified oracle \texttt{algUnivOracle} with
+        $\texttt{NP\_O algUnivOracle} \subseteq \texttt{P\_Alg algUnivOracle}$ and
+        $\texttt{P\_Alg algUnivOracle} = \texttt{NP\_Alg algUnivOracle}$
+        (\nolinkurl{aaronson_wigderson_collapse}).
+  \item There exists a diagonalizing oracle \texttt{diagOracle} constructed via
+        $(f_1, f_1)$/$(f_1, f_2)$ transcript pigeonhole such that
+        $\texttt{pairDiffLang diagOracle} \in \texttt{NP\_O diagOracle} \setminus
+        \texttt{P\_Alg diagOracle}$, whence $\neg (\texttt{NP\_O diagOracle} \subseteq
+        \texttt{P\_Alg diagOracle})$ (\nolinkurl{aaronson_wigderson_separation},
+        \nolinkurl{aaronson_wigderson_algebrization_barrier}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Resolution Proof Complexity and Ben-Sasson--Wigderson Trade-offs, \texttt{ProofComplexity.lean}]
+\label{thm:proof-complexity}
+For CNF formulas $F : \texttt{CNF n}$ with initial width $w_0 = \texttt{F.width}$ and minimum
+Resolution refutation width $w = \texttt{minResWidth F}$:
+\begin{enumerate}
+  \item Resolution is sound and refutationally complete (\nolinkurl{resolution_sound},
+        \nolinkurl{treeRes_refutation_complete}, \nolinkurl{resolution_refutation_complete}).
+  \item \emph{Tree-like and DAG size--width trade-offs (Ben-Sasson--Wigderson~2001).} Every
+        tree-like refutation $\pi$ satisfies $2^{w - w_0} \le \texttt{$\pi$.treeSize}$
+        (\nolinkurl{treeRes_size_ge_two_pow_width_gap}); every DAG refutation $\pi$ on $n > 0$
+        variables with $w_0 + 1 \le w$ satisfies
+        $\exp\bigl((w - w_0 - 1)^2 / (8n)\bigr) \le \texttt{$\pi$.size}$
+        (\nolinkurl{dagRes_size_width_tradeoff_nat}, \nolinkurl{dagRes_size_ge_exp}).
+  \item \emph{Unconditional lower bounds.} Every odd-charge Tseitin formula on an $m$-edge
+        graph $G$ with edge expansion $e$ satisfies $e \le \texttt{minResWidth}$ and DAG
+        Resolution size $\ge \exp\bigl((e - \Delta(G) - 1)^2 / (8m)\bigr)$
+        (\nolinkurl{tseitin_minResWidth_ge_expansion}, \nolinkurl{tseitin_dagRes_size_ge_exp});
+        pigeonhole formulas satisfy $n \le \texttt{minResWidth (phpCNF n)}$ and 3-CNF
+        $\texttt{ephpCNF n}$ has width $\le 3$, refutation width $\ge n/3$, and tree-like size
+        $\ge 2^{n/3 - 3}$ (\nolinkurl{php_minResWidth_ge}, \nolinkurl{ephp_treeRes_size_ge_exp}).
+  \item Abstract Cook--Reckhow equivalence: a polynomially bounded propositional proof system
+        exists if and only if $\mathsf{coNP} = \NP$ (\nolinkurl{exists_polyBounded_iff_coNP_eq_NP}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Schwartz--Zippel, LFKN Sum-Check, and Algebrizing Counting, \texttt{InteractiveProofs.lean}]
+\label{thm:ip}
+Over any integral domain $R$ and finite field $F$:
+\begin{enumerate}
+  \item \emph{Schwartz--Zippel~(1979/1980).} Every nonzero $P : \texttt{MvPolynomial (Fin n) R}$
+        of total degree $\le d$ vanishes on at most $d / |S|$ of $S^n$
+        (\nolinkurl{schwartz_zippel}, \nolinkurl{schwartz_zippel_prob}, \nolinkurl{pit_soundness}).
+  \item \emph{Sum-Check Protocol (LFKN~1992).} For any $P : \texttt{MvPolynomial (Fin n) F}$ of
+        individual degree $\le d$, the honest prover achieves acceptance probability $1$ on
+        $H = \texttt{boolCubeSum P}$ (\nolinkurl{sumcheck_completeness}), while on
+        $H \neq \texttt{boolCubeSum P}$ every adaptive prover succeeds with probability at most
+        $nd / |F|$ (\nolinkurl{sumcheck_soundness}).
+  \item \emph{Arithmetization and positive algebrization.} Arithmetizing CNFs yields a
+        completeness-$1$, soundness-$\le \tfrac{1}{3}$ public-coin interactive proof for
+        $\#\mathsf{SAT}$ and $\mathsf{UNSAT}$ (\nolinkurl{sharpSAT_sumcheck_ip},
+        \nolinkurl{unsat_sumcheck_ip}); instantiating Sum-Check on $\tilde{A}_n$ counts
+        $|\{w \mid A(w) = \texttt{true}\}|$ with soundness $\le n/p$ using a single final
+        query to $\tilde{A}_n(r)$ (\nolinkurl{algebrizing_sumcheck_oracle}); and a recursive
+        optimal-prover recurrence characterizes exact maximum acceptance probability
+        (\nolinkurl{acceptProb_le_optAcceptProb}, \nolinkurl{exists_optimal_prover}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Polynomial Hierarchy, Sipser--G\'acs--Lautemann, and Karp--Lipton, \texttt{PolynomialHierarchy.lean}]
+\label{thm:ph}
+Over the parametric polynomial-time predicate abstraction \texttt{PolyPredClass} and concrete
+straight-line circuits \texttt{PHCircuit}:
+\begin{enumerate}
+  \item \emph{Lautemann covering and integer Chernoff amplification.} Exact finite XOR-shift
+        covering (\nolinkurl{lautemann_cover_exists}, \nolinkurl{lautemann_no_cover}) and sharp
+        integer majority amplification (\nolinkurl{majority_amplification_sharp}) yield
+        $\texttt{BPP\_in C} \subseteq \texttt{SigmaP C 2} \cap \texttt{PiP C 2}$
+        (\nolinkurl{sipser_gacs_lautemann}).
+  \item \emph{Upward collapse.} For every $k \ge 1$, $\texttt{SigmaP C k} = \texttt{PiP C k}$
+        implies $\texttt{PH C} = \texttt{SigmaP C k}$ (\nolinkurl{ph_collapse_of_sigma_eq_pi}).
+  \item \emph{Non-uniform SAT self-reduction and Karp--Lipton~(1980).} Every $s$-gate decision
+        circuit for $\mathsf{SAT}$ on $v$ variables compiles assumption-free into a
+        $(2 + v(s+2))$-gate witness-finding circuit
+        (\nolinkurl{exists_witness_circuit_of_decision_circuit},
+        \nolinkurl{sat_search_circuit_of_decision}), yielding
+        $\texttt{SigmaP C 1} \subseteq \texttt{HasPolyCircuits} \implies \texttt{PH C} =
+        \texttt{SigmaP C 2}$ (\nolinkurl{karp_lipton_ph_collapse},
+        \nolinkurl{karp_lipton_of_sat_in_ppoly}).
+\end{enumerate}
+\end{theorem}
+
+\section{Proof Architecture}
+
+\subsection{Pinned Multi-Stack Simulation for \texorpdfstring{$\Pclass \subseteq \Ppoly$}{P subset P/poly}}
+
+The proof of Theorem~\ref{thm:p-in-ppoly} lives in
+\texttt{Computability/\allowbreak PSubsetInPPoly.lean} (3{,}381~lines;
+namespace \texttt{Pin}, with all helpers and instances module-private or \texttt{local}, and
+only \nolinkurl{Pin.p_subset_InPPoly} exported publicly).
+
+\paragraph{Finite token abstraction.}
+Because Mathlib's \FinTM{} does not provide \texttt{Fintype (M.\(\Gamma\) k)} for auxiliary
+stacks $k \neq M.k_0$, we observe that every symbol ever appearing on any stack during a run is
+either an input bit on $M.k_0$ or the value $f(v)$ pushed by some \texttt{TM2.Stmt.push}
+sub-instruction inside the finite program $M.m(\lambda)$ at some machine state $v \in M.\sigma$.
+We therefore introduce a finite token type
+\[
+  \texttt{Tok } M \;\cong\; \Bool \oplus \bigl(M.\Lambda \times
+  \texttt{Fin}(\texttt{pushBound } M) \times M.\sigma \times M.K\bigr),
+\]
+equipped with an explicit \texttt{Fintype} instance and a partial decoder
+\texttt{decode : \(\forall k\), Tok \(M \to\) Option (\(M.\Gamma\, k\))}. Executing statements
+on token stacks (\texttt{exec}) commutes with \texttt{TM2.stepAux} (\texttt{exec\_agrees}) and
+grows each stack by at most \texttt{pushAlongMax M} per step (\texttt{exec\_len}).
+
+\paragraph{Bounded capacity and one-hot tableau.}
+For input length $n$ and step bound $T = p(3n)$, every stack stays within capacity
+$\texttt{cap} = 3n + \texttt{pushAlongMax}(M) \cdot T + 1$; the extra boundary cell is never
+overwritten by a push. An initializer \texttt{initGates n} of length $2n + 2$ provides constant
+rails (\texttt{falseW}, \texttt{trueW}) together with every input bit and its negation,
+populating stack $M.k_0$ with the 3-bit \bitEncode{} pattern ($[\texttt{true}, x_i,
+\texttt{false}]$). A circuit configuration \texttt{ConfigWires M cap} stores one-hot wire
+indices for the control label ($\texttt{Option } M.\Lambda$), state ($M.\sigma$), and each
+stack cell ($M.K \times \texttt{Fin cap} \to \texttt{Option (Tok } M)$).
+
+\paragraph{Single-step compilation, stuttering, and polynomial size.}
+Each \texttt{TM2.Stmt} constructor is compiled structurally (\texttt{runStmt}): \texttt{push}
+and \texttt{pop} reindex the one-hot cell wires by $\pm 1$ without extra gates, \texttt{peek}
+and \texttt{pop} update the state one-hot vector from the top cell, and \texttt{branch}
+multiplexes two sub-configurations. One full machine step (\texttt{stepCircuit}) evaluates
+every label in $M.\Lambda$ and multiplexes the active label, stuttering on halted
+configurations (\texttt{none}). Iterating $T$ times (\texttt{rollout}) adds at most
+$O(\texttt{cap})$ gates per step, yielding total circuit size $O(T(3n) \cdot (3n + T(3n)))$,
+which is polynomial in $n$. A final one-hot lookup extracts the decision bit from cell~$0$ of
+output stack $M.k_1$, and an exact constructor bijection \texttt{Gate.toCircuit} transports the
+result onto \CircuitGate{} and \InPPoly{}.
+
+\subsection{Adleman's Theorem (\texorpdfstring{$\BPP \subseteq \Ppoly$}{BPP subset P/poly})}
+
+Theorem~\ref{thm:bpp-in-ppoly} is proved in
+\texttt{Computability/\allowbreak BPPSubsetInPPoly.lean} (756~lines)
+together with a 452-line fixed-advice pair-decider compiler
+\nolinkurl{Pin.p_pair_fixed_advice} reusing the \texttt{Pin} step-circuit machinery verbatim.
+
+\paragraph{Fixed-advice compilation.}
+For any poly-time two-argument decider $R : \Bool^* \times \Bool^* \to \Bool$, polynomial
+randomness bound $p$, input length $n$, and fixed advice $r \in \{0,1\}^{p(n)}$, the encoded
+input $\bitEncode(x, r) = \texttt{delimit}(\bitEncode(x)) \mathbin{+\!+} \bitEncode(r)$ has
+length $L_0 = 6n + 1 + 3p(n)$. Every position in the prefix $6n+1$ is either a constant or
+$x_{\lfloor i/6\rfloor}$ (at $i \equiv 3 \pmod 6$), and every position in the suffix $3p(n)$ is
+a constant determined by $r$. Thus \texttt{initGates n} suffices to initialize the pair tape,
+and the same \texttt{stepCircuit} rollout produces a \CircuitGate{} circuit of length bounded
+by a polynomial $q(n)$ independent of $r$.
+
+\paragraph{Pure-$\Nat$ combinatorial amplification.}
+To avoid real-analytic Chernoff/Hoeffding dependencies, we prove Adleman's union bound in pure
+natural-number arithmetic (\nolinkurl{adleman_exists_advice}). Fix $x \in \{0,1\}^n$ and let
+$a, b$ be the counts of good and bad random strings in $\{0,1\}^m$ ($a + b = M = 2^m$,
+$3b \le M$). For odd repetition count $k = 2t + 1$, weighting each $k$-tuple
+$\vec{r} \in (\{0,1\}^m)^k$ by $2^{\mathrm{bad}(\vec{r})}$ gives
+\[
+  \mathrm{badCount} \cdot 2^{t+1}
+  \;\le\; \sum_{\vec{r}} 2^{\mathrm{bad}(\vec{r})}
+  \;=\; (a + 2b)^k
+  \;\le\; \left(\tfrac{4}{3} M\right)^k,
+\]
+whence $\mathrm{badCount} \cdot 9^t \le 8^t \cdot M^k$. Choosing $t = 6n + 1$ ($k = 12n + 3$)
+and using the finite check $2 \cdot 8^6 = 524{,}288 < 531{,}441 = 9^6$ gives
+$2^n \cdot 8^t < 9^t$, so a union bound over all $2^n$ inputs leaves at least one tuple
+$\vec{r}$ whose majority vote agrees with $L(x)$ on every $x \in \{0,1\}^n$.
+
+\paragraph{Parallel composition and majority circuit.}
+A wire-shifting combinator (\texttt{parallelCircuits}) composes the $k$ fixed-advice circuits
+in size at most $k \cdot q(n)$, and a dynamic-programming threshold network
+(\texttt{buildThreshold}) appends $2 + 2k(t+1)$ gates computing whether at least $t + 1$ of
+the $k$ output wires evaluate to \texttt{true}. Both combinators are exported publicly and
+reused directly by \texttt{ImpagliazzoHardcore.lean} and \texttt{GoldreichLevin.lean}.
+
+\subsection{Shannon's Counting Bound (\texttt{CircuitLowerBound.lean})}
+
+Theorem~\ref{thm:shannon} is proved in
+\texttt{Computability/\allowbreak CircuitLowerBound.lean} (412~lines),
+depending only on \texttt{Circuit.lean}. Any \CircuitGate{} list of length at most $s$ is
+padded with \texttt{.const false} to exact length $s$, and out-of-range input or wire indices
+are normalized into \texttt{NormGate n s} (with indices in \texttt{Fin n} and \texttt{Fin s})
+without changing gate evaluation: e.g.\ \texttt{.not a} with $a \ge s$ becomes
+\texttt{.const true}, \texttt{.and a b} with $a \ge s$ or $b \ge s$ becomes
+\texttt{.const false}, and \texttt{.or a b} with $a < s \le b$ becomes \texttt{.or a a}.
+Counting normalized circuits yields
+$|\texttt{NormCircuit } n\, s| = (2 + n + s + 2s^2)^s \cdot s$.
+For $n \ge 16$ and $s = 2^{\lfloor n/4\rfloor}$, this count is strictly less than $2^{2^n}$,
+so pigeonhole supplies a hard function $f_n$ at every $n \ge 16$. Since $2^{\lfloor n/4\rfloor}$
+eventually dominates every polynomial $q \in \Nat[X]$, assembling $L(x) := f_{|x|}(x)$ yields
+$L \notin \InPPoly$.
+
+\subsection{Barrington's Theorem over \texorpdfstring{$S_5$}{S5} (\texttt{Barrington.lean})}
+
+Theorem~\ref{thm:barrington} is proved in
+\texttt{Computability/\allowbreak Barrington.lean} (637~lines), depending only on
+\texttt{Circuit.lean} (PR~\#8807) and Mathlib's permutation cycle-type API.
+
+\paragraph{Explicit $5$-cycle commutator.}
+In Mathlib's right-to-left composition on \texttt{Equiv.Perm (Fin 5)}, the explicit $5$-cycles
+$\alpha_5 = (0\;1\;2\;3\;4)$ and $\beta_5 = (0\;1\;3\;4\;2)$ satisfy
+$\alpha_5 \beta_5 \alpha_5^{-1} \beta_5^{-1} = (0\;4\;1\;3\;2)$ (discharged by \texttt{decide}),
+which is again a $5$-cycle via \texttt{List.cycleType\_formPerm}. Because all $5$-cycles in
+$S_5$ form a single conjugacy class (\texttt{Equiv.Perm.isConj\_iff\_cycleType\_eq}), conjugating
+$(\alpha_5, \beta_5)$ proves \nolinkurl{exists_fiveCycle_commutator} for arbitrary $5$-cycles
+$\sigma$.
+
+\paragraph{Zero-overhead negation and straight-line induction.}
+A width-$k$ permutation branching program \texttt{PermBP k} is a list of instructions
+\texttt{(var, onFalse, onTrue)} evaluated via \texttt{List.prod}. Right-multiplying the last
+instruction of any nonempty $\sigma^{-1}$-program by $\sigma$ (\texttt{PermBP.mulRight}) negates
+the computed Boolean with \emph{zero} length increase. Conjunction compiles via the commutator
+$P_a \mathbin{+\!+} P_b \mathbin{+\!+} P_a.\texttt{inv} \mathbin{+\!+} P_b.\texttt{inv}$ (length
+$2(|P_a| + |P_b|) \le 4\max(|P_a|, |P_b|)$), and disjunction uses De~Morgan's law at identical
+cost. Strong induction on wire index $i$ against \texttt{gateDepthAt gs i} proves
+\nolinkurl{barrington_circuit_simulation}, and
+$4^{c\lfloor \log_2(n+2)\rfloor} \le (n+2)^{2c}$ immediately gives
+$\texttt{InNC1} \subseteq \texttt{InBWBP5}$.
+Finally, proving that every invertible monotone map on \texttt{Fin w} is the identity
+(\nolinkurl{OrderPreservingMap.eq_one_of_isUnit}) records the algebraic contrast between
+aperiodic transformation monoids $O_w$ and non-solvable groups like $S_5$.
+
+\subsection{Clean 3-Register Catalytic Simulation (\texttt{Catalytic.lean})}
+
+Theorem~\ref{thm:catalytic} is proved in
+\texttt{Computability/\allowbreak Catalytic.lean} (526~lines), depending only on
+\texttt{Circuit.lean}. Elementary instructions on $r : \texttt{Fin 3} \to \Bool$ are
+\texttt{toggle dst}, \texttt{xorReg dst src}, and \texttt{xorInputReg dst src var}
+($\texttt{dst} \neq \texttt{src}$), each manifestly involutive
+(\nolinkurl{CatalyticInstr.exec_involutive}).
+
+\paragraph{$\mathrm{SL}_3(\mathbb{F}_2)$ commutator and dirty-bit cancellation.}
+For distinct registers $a, b, c \in \texttt{Fin 3}$, if $P$ cleanly XORs $f \wedge r_c$ into
+$r_a$ and $Q$ cleanly XORs $g \wedge r_b$ into $r_c$, then $Q \mathbin{+\!+} P \mathbin{+\!+}
+Q \mathbin{+\!+} P$ cleanly XORs $(f \wedge g) \wedge r_b$ into $r_a$ while restoring $r_b$ and
+$r_c$ identically (\nolinkurl{execCatalytic_commutator}). Structural recursion
+(\texttt{compileCatalyticMul}) maintains the exact length invariant $|P| + 2 \le 3 \cdot 4^d$
+across \texttt{not}, \texttt{and}, and De~Morgan \texttt{or}. Wrapping
+$P_0 := \texttt{compileCatalyticMul}\;\varphi\; 0\; 1$ as
+$P_0 \mathbin{+\!+} [\texttt{toggle 1}] \mathbin{+\!+} P_0 \mathbin{+\!+} [\texttt{toggle 1}]$
+exploits $(v \wedge r_1) \oplus (v \wedge \neg r_1) = v$ to erase the dirty multiplier $r_1$ and
+restore $r_1, r_2$ in length at most $6 \cdot 4^d$, without invoking \texttt{Classical.choice}.
+A wire-shifting compiler (\texttt{BoolFormula.toCircuit}) bridges formulas directly onto
+\CircuitGate{}.
+
+\subsection{Range Avoidance and Korten's Reduction (\texttt{RangeAvoidance.lean})}
+
+Theorem~\ref{thm:avoid} is proved in
+\texttt{Computability/\allowbreak RangeAvoidance.lean} (843~lines), depending on
+\texttt{Circuit.lean} and exposing \texttt{NormGate}, \texttt{evalNormCircuit}, and
+\texttt{exists\_normCircuit\_eq} as \texttt{public} in \texttt{CircuitLowerBound.lean}.
+
+\paragraph{Dual pigeonhole and truth-table generator bridge.}
+A multi-output circuit \texttt{MultiCircuit n m} bundles a gate list with $m$ output wire
+indices; \nolinkurl{exists_avoids_of_lt} proves $\AVOID$ totality for $n < m$ by
+\texttt{Fintype.card\_le\_of\_surjective}. In this language, \texttt{evalNormCircuit} from
+\texttt{CircuitLowerBound.lean} is directly the unencoded truth-table generator
+$\mathrm{TT}_{n,s}$, and \texttt{hard\_boolFun\_of\_\allowbreak not\_mem\_range\_tt} recovers
+\texttt{HasCircuitComplexityGt f s} from any missed output of a surjection onto normalized
+circuits.
+
+\paragraph{Bottom-up GGM inversion and straight-line subcircuit composition.}
+Given a length-doubling circuit $C : \texttt{MultiCircuit n (2*n)}$ and a preimage oracle
+\texttt{inv : CircuitInverter C}, \texttt{kortenTreeInvert} traverses the depth-$d$
+Goldreich--Goldwasser--Micali binary tree \texttt{ggmTreeEval C d} bottom-up (at most $2^d - 1$
+oracle calls), returning either a root seed (\texttt{Sum.inl x}) or an explicit $\AVOID$ witness
+(\texttt{Sum.inr y}). Structural induction on $d$ proves
+\texttt{kortenTreeInvert\_avoids\_of\_\allowbreak not\_mem\_range}: every leaf array outside the
+range of \texttt{ggmTreeEval C d} constructively yields an \texttt{Avoids C} witness.
+To connect this to circuit complexity, we implement composable straight-line gadgets over
+\CircuitGate{}: \texttt{adaptGate} embeds arbitrary copies of $C$ using the identity gate
+\texttt{.or w w} (0 extra gates per copy), \texttt{appendMuxVec} multiplexes $k$-bit vectors in
+$4k$ gates, \texttt{appendGGMSteps} chains $d$ tree steps, and \texttt{appendSelectTree}
+indexes the $2^r$-bit leaf vector via $r$ address bits. Together they prove
+\nolinkurl{ggmTreeEval_small_circuit} (size $\le (d+1)(|C| + 10 \cdot 2^r) + 4 \cdot 2^r$),
+and contraposition immediately yields Korten's reduction \nolinkurl{avoid_of_hard_truth_table}.
+
+\subsection{Impagliazzo's Hardcore Lemma (\texttt{ImpagliazzoHardcore.lean})}
+
+Theorem~\ref{thm:hardcore} is proved in
+\texttt{Computability/\allowbreak ImpagliazzoHardcore.lean} (551~lines), reusing
+\texttt{parallelCircuits} and \texttt{buildThreshold} promoted from
+\texttt{BPPSubsetInPPoly.lean}.
+
+\paragraph{Real-free integer-potential smooth boosting.}
+Following Impagliazzo's constructive boosting proof~\cite{Impagliazzo1995} without floating-point
+or real-analytic exponentials, we maintain an integer score $a_t(x) \in \Int$ counting net
+correct minus incorrect predictions over rounds $0, \dots, t-1$, capped integer weights
+$\texttt{hcWeight } k\, a := \max(0, \min(k, k - a)) \in \{0,\dots,k\}$, and the piecewise-quadratic
+integer potential $\texttt{hcPot } k\, a \le k^2$.
+A pure-integer step inequality (\nolinkurl{hcPot_step}) shows that whenever a round predictor
+$c_t \in \mathcal{C}$ achieves weighted advantage $> e_1 / e_2$ against the current measure
+$w_t$, the total potential increases by at least $2 \cdot \tfrac{e_1}{e_2} \sum_x w_t(x) - |\alpha|$.
+Meanwhile, whenever the majority \texttt{majOfPreds} of the $t$ predictors disagrees with $f(x)$,
+we have $a_t(x) \le 0$ and thus $w_t(x) = k$ (\nolinkurl{card_majOfPreds_ne_mul_le_sum_hcWeight}).
+If no round yields a hardcore measure, after $k^2$ rounds the total potential would strictly
+exceed $k^2 |\alpha|$, contradicting $\texttt{hcPot } k\, a \le k^2$.
+Compiling \texttt{majOfPreds} on $t \le k^2$ size-$s'$ circuits via
+\texttt{parallelCircuits} and \texttt{buildThreshold} immediately gives
+\nolinkurl{impagliazzo_hardcore_circuit}.
+
+\subsection{Goldreich--Levin Hardcore-Bit Reduction (\texttt{GoldreichLevin.lean})}
+
+Theorem~\ref{thm:gl} is proved in
+\texttt{Computability/\allowbreak GoldreichLevin.lean} (1{,}240~lines), depending on
+\texttt{BPPSubsetInPPoly.lean} (and \texttt{ImpagliazzoHardcore.lean} in the PR stack).
+
+\paragraph{Walsh--Hadamard Fourier layer and Rackoff Chebyshev decoding.}
+Boolean vectors over $\texttt{Fin } n \to \Bool$ are bridged cleanly to $\texttt{ZMod } 2$
+inner products (\texttt{innerProdBool}) and signed Walsh characters
+$\chi_r(x) = (-1)^{\langle x, r \rangle} \in \Int$ (\texttt{walshChar}).
+Orthogonality (\nolinkurl{sum_walshChar_mul}) yields Parseval's identity
+(\nolinkurl{parseval_fourierSum}) and the quadratic list-size bound
+(\nolinkurl{goldreichLevin_heavy_card_le}) entirely in $\Int$.
+For Rackoff's pairwise-independent list decoder, we sample $\ell$ basis vectors
+$V : \texttt{Fin } \ell \to \texttt{Fin } n \to \Bool$ and consider the $m = 2^\ell - 1$
+nonempty subset XORs $r_S = \bigoplus_{j \in S} V_j$ together with guessed parities
+$\sigma_S = \bigoplus_{j \in S} \sigma_j$. For every fixed coordinate $i \in \texttt{Fin } n$,
+an explicit integer variance identity over pairs of distinct nonempty subsets $S \neq T$
+bounds the majority-vote error via Chebyshev's inequality in $\Int$, proving
+\nolinkurl{goldreichLevin_list_decode} with probability at least $\tfrac{1}{2}$ over $V$.
+
+\paragraph{Straight-line \CircuitGate{} inverter.}
+For any size-$s$ predictor circuit $C$ computing $\langle x, r \rangle$ from $(f(x), r)$ with
+global advantage $a/b$, a Markov-style averaging lemma extracts an $a/(2b)$ fraction of
+``good'' inputs $x$, fixes a single good basis/guess pair $(V, \sigma)$ by pigeonhole,
+hardwires the shifted queries $r_S \oplus e_i$ into $2^\ell - 1$ copies of $C$, flips outputs
+where $\sigma_S = \texttt{true}$, and aggregates them with \texttt{buildThreshold} to obtain
+\nolinkurl{goldreichLevin_circuit_inverter}.
+
+\subsection{Local \texorpdfstring{$\NCzero_d$}{NC0\_d} Maps and Siegenthaler's Bound (\texttt{LocalNC0.lean})}
+
+Theorem~\ref{thm:local-nc0} is proved in
+\texttt{Computability/\allowbreak LocalNC0.lean} (989~lines), stacked directly on
+\texttt{RangeAvoidance.lean}.
+
+\paragraph{Exact DNF/Shannon compilation into \texttt{MultiCircuit}.}
+A $d$-local map \texttt{LocalMap n m d} assigns each output bit $j \in \texttt{Fin } m$ a
+neighborhood tuple $\texttt{Fin } d \to \texttt{Fin } n$ and local predicate
+$P_j : (\texttt{Fin } d \to \Bool) \to \Bool$. Structural recursion on $d$
+(\texttt{compileLocalPred}) compiles any $d$-ary truth table via Shannon expansion in exact
+size $6 \cdot 2^d - 5$ gates, giving \nolinkurl{LocalMap.exists_multiCircuit} in
+$m(6 \cdot 2^d - 5)$ gates and plugging straight into \texttt{RangeAvoidance.exists\_avoids\_of\_lt}.
+
+\paragraph{Resiliency, ANF degree, and Goldreich's $P_5$ cliff.}
+Resiliency (\texttt{IsResilient P t}) requires vanishing Walsh correlation on all subsets
+$S \subseteq \texttt{Fin } d$ of size $|S| \le t$; algebraic normal form coefficients
+(\texttt{anfCoeff P S : ZMod 2}) are defined by M\"obius inversion over subcubes.
+Using Walsh--subcube orthogonality (\nolinkurl{sum_powerset_subsetWalshChar}), we prove that
+every $t$-resilient predicate has an even number of accepting inputs on every subcube of
+codimension at most $t + 1$ (\nolinkurl{card_true_subcube_of_isResilient}), immediately
+forcing $\texttt{anfCoeff } P\, S = 0$ whenever $|S| \ge d - t$ (\nolinkurl{siegenthaler_bound}).
+This proves both the locality-$4$ affine collapse (\nolinkurl{locality4_twoResilient_isAffine})
+and exact sharpness of Goldreich's $P_5$ at $d = 5$ (\nolinkurl{goldreichP5_optimal}) via an
+algebraic split on $(v_3, v_4)$ rather than brute-force kernel evaluation.
+Independently, induction on Hamming weight proves that any monotone bijection on $\{0,1\}^n$
+preserves weight and acts as a coordinate permutation (\nolinkurl{monotone_bijection_is_perm}),
+formally ruling out monotone one-way permutations~\cite{GoldreichIzsak2012}.
+
+\subsection{\FinTM{} Subroutine Embedding and Composition (\texttt{TM2Subroutine.lean})}
+
+Theorem~\ref{thm:tm2-subroutine} is proved in
+\texttt{Computability/\allowbreak TM2Subroutine.lean} (1{,}316~lines), stacked directly on
+upstream \texttt{main} with zero circuit dependencies.
+
+\paragraph{Output-length polynomial bound.}
+For any \texttt{TM2.Stmt}, structural recursion \texttt{stmtMaxPushes} counts the maximum
+number of \texttt{push} operations along any branch; taking the maximum over the finite label
+set $M.\Lambda$ defines \texttt{FinTM2.maxPushes}, proving that $t$ steps increase any stack's
+length by at most $t \cdot M.\texttt{maxPushes}$ (\nolinkurl{FinTM2.iterate_step_stk_length_le}).
+Hence every \texttt{TM2ComputableInPolyTime} machine satisfies
+$|e_\beta(f(x))| \le |e_\alpha(x)| + M.\texttt{maxPushes} \cdot p(|e_\alpha(x)|)$
+(\texttt{TM2ComputableInPolyTime.\allowbreak output\_length\_le\_outputPoly}).
+
+\paragraph{Disjoint-sum subroutine embedding and sequential composition.}
+Given a host machine with stacks $K_H$, labels $\Lambda_H$, and state $\sigma_H$, and a child
+machine $M : \FinTM{}$, we form the disjoint-sum stack family $K_H \oplus M.K$ (with dependent
+alphabets $\texttt{Sum.elim }\Gamma_H\, M.\Gamma$), label set $\Lambda_H \oplus M.\Lambda$,
+and state $\sigma_H \oplus M.\sigma$. The translator \texttt{FinTM2.embedStmt} lifts every
+child instruction into the combined machine while replacing \texttt{halt} by
+\texttt{goto (retLabel)} and preserving all host stacks untouched (\texttt{mkStk}).
+Simulation induction (\nolinkurl{FinTM2.evalsToInTime_embed}) proves that running the embedded
+child executes in the exact same step count and returns cleanly to \texttt{retLabel}.
+Chaining two embedded machines $M_1, M_2$ with two tiny linear-time stack-reversal transfer
+loops (to preserve FIFO order while moving $M_1$'s output stack onto $M_2$'s input stack and
+converting alphabets via the \texttt{Equiv} fields) yields \nolinkurl{TM2ComputableInPolyTime.comp}
+with polynomial time bound combining $p_1$, $p_2 \circ \texttt{outputPoly}_1$, and the linear
+transfer passes. Explicit small \FinTM{} realizations of \texttt{Bool.not}, \texttt{Prod.fst},
+and \texttt{Prod.snd} then discharge $\coP = \Pclass$, $\Pclass \subseteq \NP$, and
+$\Pclass \subseteq \BPP$ in a few lines each.
+
+\subsection{Worst-Case Search-to-Decision (\texttt{SearchToDecision.lean})}
+
+Theorem~\ref{thm:search-to-decision} is proved in
+\texttt{Computability/\allowbreak SearchToDecision.lean} (3{,}228~lines), stacked directly on
+\texttt{TM2Subroutine.lean}.
+
+\paragraph{Self-delimiting prefix language in $\NP$.}
+Given $f : \Bool^* \to \Bool^*$ realized by $M_f : \texttt{TM2ComputableInPolyTime id id f}$,
+we encode a prefix-extension query $(n, y, \mathrm{pref})$ as
+$\texttt{encodeQuery } n\, y\, \mathrm{pref} :=
+\texttt{List.replicate } n\ \texttt{true} \mathbin{+\!+} [\texttt{false}] \mathbin{+\!+}
+\texttt{delimit } y \mathbin{+\!+} \mathrm{pref}$
+and define the decision problem
+\begin{align*}
+  \texttt{prefixLang } f\, q \;=\; \texttt{true}
+  \;\iff\;
+  &\texttt{decodeQuery } q = \texttt{some }(n, y, \mathrm{pref}) \\
+  &\wedge \exists w,\ |w| = n \wedge \mathrm{pref} <\!: w \wedge f(w) = y.
+\end{align*}
+We build an explicit \FinTM{} verifier \texttt{verifRawTM} that parses the delimited pair
+$(q, w)$, checks $\mathrm{pref} <\!: w$ and $|w| = n$ using reversible stack-copying loops,
+invokes $M_f$ as a subroutine via \texttt{FinTM2.embedStmt}, and compares $f(w)$ against $y$.
+Pre-composing with a polynomial-time \bitEncode{} pair-decoder (\texttt{decodePairTM}) via
+\texttt{TM2ComputableInPolyTime.comp} proves \nolinkurl{isPolyTime_verifR} and hence
+\nolinkurl{prefixLang_mem_NP}.
+
+\paragraph{Adaptive bit-by-bit \FinTM{} inverter.}
+Under the hypothesis $\forall L \in \NP,\, \texttt{IsPolyTime } L$, we obtain a poly-time
+decider for \texttt{prefixLang f}, pre-compose it via \texttt{TM2ComputableInPolyTime.comp}
+with linear-time transcoders \texttt{r4EncToQueryTM} and \texttt{encodeListBoolTM} to obtain an
+oracle machine $M_{\mathrm{or}}$ accepting raw \texttt{r4Enc}-formatted queries directly, and
+embed $M_{\mathrm{or}}$ inside an adaptive \FinTM{} loop \texttt{inverterTM}.
+Starting from the empty prefix $\mathrm{pref}_0 = []$, at each of the $n$ iterations the
+inverter constructs the candidate query $(n, y, \mathrm{pref}_j \mathbin{+\!+} [\texttt{false}])$
+on $M_{\mathrm{or}}$'s input stack, invokes $M_{\mathrm{or}}$ via
+\nolinkurl{FinTM2.evalsToInTime_embed}, and appends \texttt{false} if accepted or \texttt{true}
+otherwise, while keeping all auxiliary work stacks invariant.
+Because every query has length $O(n + |y|)$, all $n$ oracle calls complete in time polynomial
+in the input length $|\texttt{r4Enc}(n, y, r)| = n + |y| + |r| + 2$.
+Loop induction (\nolinkurl{invertAux_correct}) shows that whenever $y = f(x)$ for some
+$x \in \{0,1\}^n$, the prefix invariant $\exists w,\, |w| = n \wedge \mathrm{pref}_j <\!: w
+\wedge f(w) = y$ is preserved through $j = n$, proving \nolinkurl{search_to_decision_r4_h2}.
+
+\subsection{MVV Isolation Lemma (\texttt{IsolationLemma.lean})}
+
+Theorem~\ref{thm:isolation} is proved in
+\texttt{Computability/\allowbreak IsolationLemma.lean} (306~lines), stacked directly on
+upstream \texttt{main} with zero circuit dependencies.
+For any ground element $x \in \alpha$ and fixed weights on $\alpha \setminus \{x\}$, we
+compute the unique threshold value $\alpha_x(w)$ separating minimum weights of sets in
+$\mathcal{F}$ containing $x$ from sets avoiding $x$. Every weight assignment $w$ for which
+two distinct minimum-weight sets differ at $x$ (\texttt{IsBadAt $\mathcal{F}$ x w}) must
+satisfy $w(x) = \alpha_x(w)$, yielding an injection from \texttt{badWeightsAt $\mathcal{F}$ N x}
+into $(\{y \in \alpha \mid y \neq x\} \to \texttt{Fin } N)$. Summing over $x \in \alpha$
+gives \nolinkurl{mvv_isolation_bad_card_le} in exact finite-set cardinality arithmetic, from
+which \nolinkurl{mvv_isolation_half}, \nolinkurl{exists_isolating_weight}, and
+\nolinkurl{mvv_isolation_rat} follow immediately.
+
+\subsection{Valiant--Vazirani Unique-Witness Isolation (\texttt{ValiantVazirani.lean})}
+
+Theorem~\ref{thm:valiant-vazirani} is proved in
+\texttt{Computability/\allowbreak ValiantVazirani.lean} (441~lines), stacked directly on
+upstream \texttt{main}. For any finite family $H$ of pairwise-independent hash functions
+$X \to Y$, we count isolated hits on $S \subseteq X$ via a pure finite-sum inclusion--exclusion
+(Bonferroni) lower bound: subtracting all ordered collision pairs $(x_1, x_2) \in S^2$ with
+$x_1 \neq x_2$ and $h(x_1) = h(x_2) = y_0$ from the expected hit count yields
+\nolinkurl{isolation_of_pairwise_independent}.
+For the concrete affine family \texttt{AffineHash n k} ($x \mapsto Ax + b$ over
+$\texttt{ZMod } 2$), we prove uniformity (\nolinkurl{affineHash_uniform}) by translating $b$,
+and pairwise independence (\nolinkurl{affineHash_pairwise_indep}) by choosing a coordinate
+$j_0$ where $x_1(j_0) \neq x_2(j_0)$ and bijecting column $j_0$ of $A$ together with $b$
+against any target pair $(y_1, y_2)$. Selecting $k = \lfloor \log_2 |S| \rfloor + 2$ yields
+probability at least $\tfrac{1}{8}$ (\nolinkurl{valiant_vazirani_fixed_k}), and averaging over
+$k \in \{0, \dots, n+1\}$ gives \nolinkurl{valiant_vazirani_unknown_size}.
+
+\subsection{Leftover Hash Lemma (\texttt{LeftoverHashLemma.lean})}
+
+Theorem~\ref{thm:lhl} is proved in
+\texttt{Computability/\allowbreak LeftoverHashLemma.lean} (467~lines), stacked directly on
+upstream \texttt{main}. We package finite probability distributions as \texttt{FinDist $\alpha$}
+with collision probability $\mathrm{CP}(p) = \sum_x p(x)^2$. Expanding the collision
+probability of the joint distribution $(h, h(X))$ splits into diagonal pairs ($x_1 = x_2$,
+contributing $\mathrm{CP}(X)/|H|$) and off-diagonal pairs ($x_1 \neq x_2$, bounded by
+$\delta/|H|$ via $\delta$-almost-universality), proving
+\nolinkurl{collisionProb_hashJoint_le}.
+Combining the exact $\ell_2$ identity
+$\sum_\omega (q(\omega) - 1/|\Omega|)^2 = \mathrm{CP}(q) - 1/|\Omega|$
+(\nolinkurl{l2_dist_uniform_eq}) with Cauchy--Schwarz gives \nolinkurl{leftover_hash_lemma_sq},
+\nolinkurl{leftover_hash_lemma}, and the min-entropy corollary
+\nolinkurl{leftover_hash_lemma_minEntropy}, while a coordinate-column bijection proves that
+linear $\mathbb{F}_2$ maps are $2^{-m}$-universal (\nolinkurl{linearHash_isUniversal}).
+
+\subsection{\v{Z}\'ak's Delayed Diagonalization (\texttt{ZakDelayedDiagonalization.lean})}
+
+Theorem~\ref{thm:zak} is proved in
+\texttt{Computability/\allowbreak ZakDelayedDiagonalization.lean} (389~lines), stacked directly
+on upstream \texttt{main}. The core combinatorial engine (\nolinkurl{zak_interval_disagreement})
+is a ten-line induction on $b - a$: if $D$ shifts $M$ by one on $[a, b)$ and flips $M(a)$ at
+the right endpoint $b$, then $D = M$ would force $M(a) = M(b) = D(b) \neq M(a)$, a contradiction
+requiring zero complementation of nondeterministic classes.
+We package contiguous intervals as \texttt{IntervalPartition} (with total block locator
+\texttt{blockOf} and \nolinkurl{blockOf_eq_of_mem}) and nondeterministic machines as
+\texttt{AbstractNondetSystem}, proving \nolinkurl{zakDiagLang_not_mem_NClass},
+\nolinkurl{abstract_zak_ntime_hierarchy}, and \nolinkurl{abstract_zak_ntime_hierarchy_bigO}.
+Finally, an explicit clocked witness machine (\texttt{clockedSystem}) discharges all four
+system axioms unconditionally, establishing \nolinkurl{clockedSystem_strict_separation}.
+
+\subsection{Karchmer--Wigderson Depth Duality (\texttt{KarchmerWigderson.lean})}
+
+Theorem~\ref{thm:kw} is proved in
+\texttt{Computability/\allowbreak KarchmerWigderson.lean} (914~lines), stacked on
+\texttt{Circuit.lean} (PR~\#8807). We formalize \texttt{DeMorganFormula n},
+\texttt{MonotoneFormula n}, and two-party communication trees \texttt{KWProtocol n} whose
+nodes query Alice ($x \in f^{-1}(1)$) or Bob ($y \in f^{-1}(0)$) and whose leaves output a
+coordinate $i \in \texttt{Fin } n$ witnessing $x_i \neq y_i$ (or $x_i = \texttt{true} \wedge
+y_i = \texttt{false}$ in the monotone game).
+The forward compiler \texttt{DeMorganFormula.toKWProtocol} sends $\vee$-gates to Alice moves
+and $\wedge$-gates to Bob moves, preserving exact depth (\nolinkurl{DeMorganFormula.toKWProtocol_solves});
+conversely, structural recursion over arbitrary rectangles $A \times B$ builds a formula
+separating $A$ from $B$ (\nolinkurl{exists_deMorganFormula_of_solvesRect}), establishing both
+\nolinkurl{karchmer_wigderson_iff} and \nolinkurl{monotone_karchmer_wigderson_iff}.
+To connect directly to our shared circuit core, we define \texttt{deMorganDepthAt} on
+\CircuitGate{} (counting only $\wedge$/$\vee$ layers, with free negations pushed to leaves via
+\texttt{DeMorganFormula.neg}), prove exact bidirectional compilation
+(\texttt{circuitToDeMorganFormula} and \texttt{compileDeMorganAux}), and conclude
+\nolinkurl{circuit_kw_duality_iff}.
+
+\subsection{Blum Abstract Complexity (\texttt{AbstractComplexity.lean})}
+
+Theorem~\ref{thm:blum} is proved in
+\texttt{Computability/\allowbreak AbstractComplexity.lean} (860~lines), stacked directly on
+upstream \texttt{main} over Mathlib's \texttt{Nat.Partrec.Code}.
+A \texttt{BlumMeasure} packages a partial cost function $\Phi_c(x) : \texttt{Part } \Nat$
+satisfying Blum's halting axiom (\texttt{dom\_iff}) and decidable graph predicate
+(\texttt{costEq\_computable}). We instantiate it concretely as \texttt{evalnBlumMeasure} via
+\texttt{Nat.rfind} on \texttt{Code.evaln}, proving decidability of minimal halting fuel from
+\texttt{Code.primrec\_evaln} and \texttt{Code.evaln\_mono}.
+On top of reusable computable bounded loops (\texttt{boundedAll}, \texttt{boundedFind},
+\texttt{boundedMax}, \texttt{computable\_iterate}), we formalize:
+\begin{itemize}
+  \item \emph{Borodin--Trakhtenbrot Gap} (\nolinkurl{borodin_gap_theorem}): following
+        Asperti~\cite{Asperti2015}, at each input $x$ we search $j \in \{0,\dots,x\}$ for a
+        gap interval $(g^{[j]}(r(x)),\, g^{[j+1]}(r(x))]$ avoided by all codes $i < x$;
+        injectivity into \texttt{Fin x} yields existence by pigeonhole.
+  \item \emph{Blum Recursive Relatedness} (\nolinkurl{blum_recursive_relatedness}): given
+        measures $M_1, M_2$, the conditional search \texttt{findCost} is provably total via
+        Blum's halting axiom, and taking \texttt{boundedMax} over codes $i < x$ bounds both
+        measures symmetrically for all $x > \texttt{encodeCode } c$.
+  \item \emph{Rabin--Blum Hardness} (\nolinkurl{exists_arbitrarily_hard_bool}): a computable
+        cancellation recursion tracks a list \texttt{canc x} of previously diagonalized codes;
+        at each $x$, \texttt{boundedFind} selects the least uncancelled code $i \le x$ with
+        cost $\le f(x)$, evaluates it safely (halting guaranteed by Blum Axiom~1), flips its
+        output bit, and cancels $i$. Since each $j < \texttt{encodeCode } c$ is cancelled at
+        most once, every program $c$ computing the resulting $0$--$1$ function must exceed
+        $f(x)$ almost everywhere.
+\end{itemize}
+
+\subsection{Hennie--Rabin Single-Tape Lower Bound (\texttt{OneTapeLowerBound.lean})}
+
+Theorem~\ref{thm:onetape} is proved in
+\texttt{Computability/\allowbreak OneTapeLowerBound.lean} (927~lines), stacked directly on
+upstream \texttt{main}. For a single-tape machine $M : \texttt{OneTapeTM Q $\Gamma$}$,
+\texttt{crossingSeq M w b T : List Q} records the state entered on the opposite side of cell
+boundary $(b, b+1)$ on every crossing step. Because each step crosses at most one boundary,
+summing over any finite set of boundaries $S$ immediately yields
+\nolinkurl{sum_crossingSeq_length_le_time}.
+Splitting a computation into alternating left-half ($\le b$) and right-half ($> b$) segments
+between successive boundary crossings proves the tape-level and word-level splicing theorems
+(\nolinkurl{crossingSeq_cut_and_paste_tape}, \nolinkurl{crossingSeq_cut_and_paste}).
+For the $2^m$ padded palindromes $u \mathbin{+\!+} 0^m \mathbin{+\!+} u^R$, averaging over the
+$m$ middle boundaries $b \in \{m, \dots, 2m - 1\}$ selects a short crossing sequence of length
+at most $T_{\max}/m$ for each $u$; injectivity of $(b, \texttt{crossingSeq})$ by splicing
+gives $2^m \le m(|Q|+1)^{T_{\max}/m}$ (\nolinkurl{palindrome_oneTape_exp_lower_bound}),
+yielding \nolinkurl{palindrome_oneTape_quadratic_lower_bound},
+\nolinkurl{palindrome_oneTape_sq_lower_bound}, and \nolinkurl{palindrome_oneTape_no_linear_time}.
+
+\subsection{Ehrenfeucht--Fra\"iss\'e Games (\texttt{EhrenfeuchtFraisse.lean})}
+
+Theorem~\ref{thm:ef} is proved in
+\texttt{Computability/\allowbreak EhrenfeuchtFraisse.lean} (996~lines), stacked directly on
+upstream \texttt{main}. We formalize relational signatures \texttt{RelSig}, structures
+\texttt{RelStruct $\sigma$}, first-order formulas \texttt{FOFormula $\sigma$ m} with
+\texttt{quantifierRank}, partial isomorphisms \texttt{IsPartialIso}, and the $k$-round game
+\texttt{DuplicatorWins k A B a b}.
+Soundness (\nolinkurl{duplicatorWins_implies_fo_equiv}) follows by structural induction on
+$\varphi$ using only \texttt{propext}. For completeness over any finite relational signature
+(\texttt{[Fintype $\sigma$.Rel]}), we recursively build a finite pool
+\texttt{hintikkaPool k m : Finset (FOFormula $\sigma$ m)} and the canonical Hintikka formula
+\texttt{hintikkaFormula k A a} characterizing the $k$-round EF type of $(A, a)$ over arbitrary
+domains (\nolinkurl{hintikkaFormula_eval_iff}, \nolinkurl{duplicatorWins_iff_fo_equiv}).
+On finite linear orders \texttt{finLinearOrder n}, maintaining the sharp $2^r$-capped
+distance-matching invariant against virtual endpoints $0$ and $n + 1$ proves
+\nolinkurl{finLinearOrder_duplicatorWins_of_le_succ} ($2^k \le m + 1, n + 1$), from which
+comparing $m = 2^k$ and $n = 2^k + 1$ yields \nolinkurl{even_not_fo_definable_linearOrder}.
+
+\subsection{Markov's Negation-Limited Circuits (\texttt{NegationLimitedCircuit.lean})}
+
+Theorem~\ref{thm:markov} is proved in
+\texttt{Computability/\allowbreak NegationLimitedCircuit.lean} (1{,}199~lines), stacked
+directly on upstream \texttt{main}. Over straight-line DAG Boolean circuits
+\texttt{NegCircuit n m} with arbitrary wire sharing, we first prove monotone completeness
+(\nolinkurl{exists_extend_monotone_fin}): any finite family of monotone functions of existing
+wires is realizable with zero additional $\mathrm{NOT}$ gates.
+To prove Markov's upper bound, \nolinkurl{exists_extract_negBits} extracts the $r$ negated
+binary bits of any monotone rank function $\mathrm{rank} : \{0,1\}^n \to \{0,\dots,2^r - 1\}$
+from MSB to LSB using exactly $r$ $\mathrm{NOT}$ gates. Applying this to Hamming weight yields
+\nolinkurl{markov_inverter_exists} and \nolinkurl{markov_general_upper_bound} ($\le \lceil
+\log_2(n+1)\rceil$ $\mathrm{NOT}$ gates); applying it to the optimal chain-decrease rank
+\texttt{decreaseRank f} yields \nolinkurl{markov_exact_upper_bound} ($\le \lceil
+\log_2(\texttt{altNum f} + 1)\rceil$).
+For the matching lower bound, a 1D Boolean rise/drop balance lemma
+(\texttt{bool\_rises\_le\_drops\_add\_one}) shows that each $\mathrm{NOT}$ gate at most
+doubles the number of chain decreases plus one, proving \nolinkurl{markov_alternation_lower_bound},
+\nolinkurl{minNotCount_allNot_eq}, \nolinkurl{minNotCount_eq_clog_altNum}, and
+\nolinkurl{minNotCount_eq_zero_iff_monotone}.
+
+\subsection{Yao Communication Complexity and Log-Rank (\texttt{CommunicationComplexity.lean})}
+
+Theorem~\ref{thm:comm} is proved in
+\texttt{Computability/\allowbreak CommunicationComplexity.lean} (1{,}208~lines), stacked
+directly on upstream \texttt{main}. For any binary protocol tree
+\texttt{CommProtocol $\alpha$ $\beta$ $\gamma$}, leaf transcripts
+\texttt{leafTranscripts P} induce pairwise-disjoint combinatorial rectangles
+\texttt{leafRect P t} (\nolinkurl{isRectangle_leafRect}, \nolinkurl{leafRect_disjoint}) that
+are monochromatic whenever $P$ computes $f$ (\nolinkurl{isMonochromatic_leafRect}), giving
+\nolinkurl{protocol_monochromatic_partition} and \nolinkurl{monochromatic_cover_lower_bound}.
+For any fooling set $S$, injectivity of \texttt{P.transcript} on $S$ yields
+\nolinkurl{foolingSet_card_le_leafCount} and the sharpened non-constant bound
+\nolinkurl{foolingSet_strict_lower_bound_of_exists_ne}.
+Over any field $K$, decomposing \texttt{commMatrix K f} as the sum of rank-$\le 1$ leaf
+rectangle matrices over \texttt{trueLeafTranscripts P} (\nolinkurl{commMatrix_eq_sum_trueLeaves})
+and applying subadditivity of \texttt{Matrix.rank} (\nolinkurl{matrix_rank_sum_le}) proves
+\nolinkurl{commMatrix_rank_le_trueLeafCount} and \nolinkurl{log_rank_lower_bound}.
+Explicit Kronecker inverses prove $\mathrm{rank}_K(M_{\mathsf{EQ}_n}) =
+\mathrm{rank}_K(M_{\mathsf{DISJ}_n}) = 2^n$, while pairing the sharpened fooling-set lower
+bounds with explicit $n$-bit Alice prefix protocols (\texttt{aliceSendPrefix}) gives exact
+tightness $\texttt{minCommDepth} = n + 1$ for all $n \ge 1$ (\nolinkurl{minCommDepth_eqFunc},
+\nolinkurl{minCommDepth_disjFunc}).
+
+\subsection{Razborov--Rudich Natural Proofs Barrier (\texttt{NaturalProofs.lean})}
+
+Theorem~\ref{thm:natural-proofs} is proved in
+\texttt{Computability/\allowbreak NaturalProofs.lean} (936~lines), stacked directly on
+upstream \texttt{main}. Working in exact rational finite-probability densities
+\texttt{finProb : ($\alpha$ $\to$ Bool) $\to$ $\mathbb{Q}$}, any property $C$ that is useful
+against an easy class $S$ vanishes identically on every PRF family inside $S$
+(\texttt{prfAcceptProb prf C = 0}), so its distinguishing advantage equals
+$\texttt{finProb C} \ge \delta$ (\nolinkurl{natural_proof_breaks_prf}), yielding
+\nolinkurl{razborov_rudich_no_natural_proof}, the approximate barrier
+\nolinkurl{approx_razborov_rudich_no_natural_proof}, and the asymptotic family barrier
+\nolinkurl{asymptotic_razborov_rudich_barrier}.
+To instantiate the barrier concretely without circuit blockers, we define self-contained
+straight-line circuits \texttt{SLCircuit n} and fixed-size encodings
+\texttt{SLCircuitOfSize n s} with explicit \texttt{Fintype} cardinality bounds
+(\nolinkurl{card_hasCircuitSize_le}), prove that Shannon circuit hardness
+\texttt{isHardCircuit n s} is useful and $\tfrac{1}{2}$-large
+(\nolinkurl{shannon_hardness_isLarge_half}), and deduce MCSP/hardness non-constructivity
+against truth-table circuit distinguishers (\nolinkurl{razborov_rudich_circuits},
+\nolinkurl{shannon_hardness_not_circuit_constructive}).
+
+\subsection{H\aa stad--Razborov Switching Lemma and \texorpdfstring{Depth-$2$}{Depth-2} Parity (\texttt{SwitchingLemma.lean})}
+
+Theorem~\ref{thm:switching} is proved in
+\texttt{Computability/\allowbreak SwitchingLemma.lean} (1{,}789~lines), stacked directly on
+upstream \texttt{main}. We formalize restrictions $\rho : \texttt{Fin } n \to \texttt{Option Bool}$
+leaving exactly $s$ stars (\texttt{restrictionsWithStars n s}, exact cardinality
+$\binom{n}{s} 2^{n-s}$ via \nolinkurl{card_restrictionsWithStars}), clean $w$-DNFs, and the
+well-founded canonical decision tree \texttt{canonicalDT F $\rho$}
+(\nolinkurl{canonicalDT_correct}, \nolinkurl{canonicalDT_depth_le_starCount}).
+For any bad restriction $\rho \in \mathcal{R}_s$ with canonical decision-tree depth at least
+$d$, we follow a canonical length-$d$ path broken into term blocks $T^{(1)}, \dots, T^{(r)}$,
+map $\rho$ to $\rho' \in \mathcal{R}_{s-d}$ by setting all $d$ queried variables to their
+satisfying values in $T^{(j)}$, and record one \texttt{AdviceStep w} symbol
+$(\mathrm{idx} \in \texttt{Fin } w,\; b \in \Bool,\; \mathrm{isLast} \in \Bool)$ per step
+(cardinality $4w$). Because every term preceding $T^{(j)}$ remains falsified under the
+partially decoded restriction while $T^{(j)}$ itself is never falsified, the deterministic
+decoder \texttt{decodeAux} recovers $T^{(1)}, \dots, T^{(r)}$ and the exact $d$ unset
+variables, proving injectivity and hence \nolinkurl{switching_lemma_card},
+\nolinkurl{switching_lemma_nat}, \nolinkurl{switching_lemma_prob}, and
+\nolinkurl{switching_lemma_prob_half}. Finally, single-coordinate sensitivity of
+\texttt{parity n} (\nolinkurl{parity_flip_coord}) yields exact decision-tree depth $n$,
+exact satisfiable-term width $n$, and the $2^{n-1}$ DNF size lower bound
+(\nolinkurl{parity_dnf_size_ge}).
+
+\subsection{Query Complexity Web and Multilinear Degree (\texttt{DecisionTreeComplexity.lean})}
+
+Theorem~\ref{thm:query} is proved in
+\texttt{Computability/\allowbreak DecisionTreeComplexity.lean} (1{,}664~lines), stacked
+directly on upstream \texttt{main}. Defining \texttt{sensitivity}, \texttt{blockSensitivity},
+\texttt{cert0}, \texttt{cert1}, \texttt{certComplexity}, and \texttt{dtDepth} on finite Boolean
+cubes, the linear chain $s \le bs \le C \le D$ follows by hitting-set and decision-path
+arguments. For Nisan's bound (\nolinkurl{certComplexity_le_sensitivity_mul_blockSensitivity}),
+selecting a maximal disjoint family of minimal sensitive blocks at $x$ bounds each block's size
+by $s(f)$ (at the flipped endpoint) while guaranteeing their union is a certificate.
+For Blum--Impagliazzo--Tardos (\nolinkurl{dtDepth_le_cert0_mul_cert1}) and Buhrman--de~Wolf
+(\nolinkurl{dtDepth_le_certComplexity_mul_blockSensitivity},
+\nolinkurl{dtDepth_le_blockSensitivity_cube}), querying a $1$-certificate hits every
+$0$-certificate and strictly drops the residual $0$-block-sensitivity on every non-constant
+branch. Explicit M\"obius inversion over $\mathbb{Q}$ establishes
+\nolinkurl{multilinear_eval_eq} and \nolinkurl{realDegree_le_dtDepth}, matched by exact
+benchmarks for $\mathsf{OR}_n$, $\mathsf{AND}_n$, and $\mathsf{PARITY}_n$.
+
+\subsection{Yannakakis Extended Formulations and Nonnegative Rank (\texttt{ExtendedFormulations.lean})}
+
+Theorem~\ref{thm:yannakakis} is proved in
+\texttt{Computability/\allowbreak ExtendedFormulations.lean} (1{,}316~lines), stacked directly
+on upstream \texttt{main} over an arbitrary ordered field $K$. Packaging linear-programming
+lifts with primal vertex liftings and dual nonnegative facet certificates as
+\texttt{ExtendedFormulation A b v r}, multiplying the primal slack vectors against the dual
+multipliers produces an exact nonnegative factorization $U V = \texttt{slackMatrix A b v}$
+(\nolinkurl{yannakakis_forward}), while conversely any nonnegative factorization yields a
+size-$r$ lift in $\{(x, y) \mid y \ge 0,\; Ax + V^T y = b\}$ (\nolinkurl{yannakakis_converse}),
+proving \nolinkurl{yannakakis_factorization_iff} and \nolinkurl{extensionComplexity_eq_nonnegRank}.
+Nonnegative rank is bounded below by matrix rank, rectangle covering number, and fooling-set
+size (\nolinkurl{matrix_rank_le_nonnegRank}, \nolinkurl{rectangleCoverNumber_le_nonnegRank},
+\nolinkurl{foolingSet_card_le_nonnegRank}), giving $\texttt{nonnegRank (disjMatrix K n)} = 2^n$,
+an explicit correlation-polytope slack realization (\nolinkurl{slackMatrix_corrPolytope_eq}),
+an exponential $2^n$ extended-formulation lower bound
+(\nolinkurl{extendedFormulation_exp_lower_bound}), and the contrasting $2d$-inequality lift of
+the $2^d$-facet cross-polytope (\nolinkurl{crossPolytope_extensionComplexity_le}).
+
+\subsection{Smolensky's Polynomial Method (\texttt{PolynomialMethod.lean})}
+
+Theorem~\ref{thm:smolensky} is proved in
+\texttt{Computability/\allowbreak PolynomialMethod.lean} (1{,}464~lines), stacked directly on
+upstream \texttt{main}. We prove exact M\"obius inversion on $\{0,1\}^n$
+(\nolinkurl{eval01_bijective}) over any commutative ring and exact Fourier inversion on
+$\{-1,1\}^n$ (\nolinkurl{evalPM_bijective}) over any field $K$ with $(2 : K) \neq 0$, yielding
+exact subspace dimension $\sum_{k=0}^d \binom{n}{k}$ (\nolinkurl{finrank_lowDegSubspace_eq})
+and exact degree $n$ for $\mathsf{OR}_n$ and $\mathsf{PARITY}_n$. Whenever a degree-$\le d$
+polynomial $P$ agrees with $\mathsf{PARITY}_n$ on $S \subseteq \{-1,1\}^n$, rewriting every
+monomial $\chi_T$ of degree $|T| > n/2$ via $\chi_T = \chi_{T^c} \cdot \mathsf{PARITY}_n =
+\chi_{T^c} \cdot P$ on $S$ proves surjectivity of restriction from degree $\le \lfloor n/2
+\rfloor + d$ onto $S \to K$ (\nolinkurl{smolensky_degree_reduction}), immediately giving
+\nolinkurl{smolensky_parity_inapprox}, its $\{0,1\}$-input form
+\nolinkurl{smolensky_parity_inapprox_01}, and the odd-prime specialization
+\nolinkurl{smolensky_parity_inapprox_zmod_prime} over $\texttt{ZMod p}$.
+
+\subsection{Savitch and Immerman--Szelepcs\'enyi Reachability (\texttt{ReachabilitySpace.lean})}
+
+Theorem~\ref{thm:reachability} is proved in
+\texttt{Computability/\allowbreak ReachabilitySpace.lean} (2{,}459~lines), stacked directly on
+upstream \texttt{main}. After establishing the pigeonhole simple-path bound
+(\nolinkurl{reachable_iff_reachableIn_pred}), we verify Savitch's recursive middle-vertex
+algorithm (\nolinkurl{savitchReach_iff}, \nolinkurl{savitchReach_complete}) and compile it into
+an explicit bounded-stack iterative machine (\texttt{savitchEval}), proving exact equivalence
+(\nolinkurl{savitchEval_eq_savitchReach}) and the explicit workspace bound
+$\le 4(\lceil \log_2 n \rceil + 1)^2$ bits (\nolinkurl{savitch_space_bits_le}).
+For Immerman--Szelepcs\'enyi, we verify sound and complete non-membership certificates
+(\nolinkurl{verifyNonMem_iff}), inductive ball-size certificates
+(\nolinkurl{verifyNextCount_iff}), and full unreachability certificates
+(\nolinkurl{immerman_szelepcsenyi_unreach_iff}), and compile verification into a one-way
+read-once finite-state streaming machine \texttt{ISStreamState n} of cardinality at most
+$8(n+1)^8$ (\nolinkurl{isStream_sound_and_complete}, \nolinkurl{clog_card_isStreamState_le}).
+
+\subsection{Baker--Gill--Solovay Relativization Barrier (\texttt{RelativizationBarrier.lean})}
+
+Theorem~\ref{thm:bgs} is proved in
+\texttt{Computability/\allowbreak RelativizationBarrier.lean} (2{,}313~lines), stacked directly
+on upstream \texttt{main}. We define concrete finite-state deterministic oracle Turing machines
+\texttt{OracleTM} with explicit \texttt{Encodable OracleTM} and a surjective enumeration of
+clocked pairs $(M_k, p_k)$ (\nolinkurl{exists_surjective_enum}), proving that a $t$-step run
+queries at most $t$ strings, each of length strictly less than $t$
+(\nolinkurl{OracleTM.length_queries_le}, \nolinkurl{OracleTM.mem_queries_length_lt}).
+For the collapsing oracle (\nolinkurl{baker_gill_solovay_equal}), \texttt{univOracle} is
+defined by well-founded recursion on query length over unary-padded tuples
+\texttt{encodeUni e x m t} of length $> t$ (non-circular by \nolinkurl{OracleTM.run_congr_lt}),
+and composable Horner polynomial blocks (\texttt{uniQueryBlock}) decide every language in
+$\NP^{\texttt{univOracle}}$ with a single oracle query.
+For the separating oracle (\nolinkurl{baker_gill_solovay_not_equal}), stage-by-stage
+diagonalization (\texttt{diagStage}, \texttt{diagOracle}) picks $n_k$ with $p_k(n_k) < 2^{n_k}$
+above all previously frozen query lengths and uses pigeonhole
+(\nolinkurl{exists_unqueried_bitstring}) to flip \texttt{unaryExistsLang diagOracle} against
+$(M_k, p_k)$ while preserving all earlier stages.
+
+\subsection{Aaronson--Wigderson Algebrization Barrier (\texttt{AlgebrizationBarrier.lean})}
+
+Theorem~\ref{thm:algebrization} is proved in
+\texttt{Computability/\allowbreak AlgebrizationBarrier.lean} (3{,}444~lines), stacked directly
+on upstream \texttt{main}. For any Boolean oracle $A$ and prime $p$, we define the exact
+multilinear extension \texttt{multilinearExt (ZMod p) (oracleSlice A m)} and prove the paired-slice
+split identity (\nolinkurl{multilinearExt_cons}):
+$\widetilde{(f_1, f_2)}(x_0, \vec{x}) = (1 - x_0)\tilde{f}_1(\vec{x}) + x_0\tilde{f}_2(\vec{x})$.
+Extending \texttt{OracleTM} with an explicit binary answer stack (\texttt{AlgOracleTM},
+\texttt{Encodable AlgOracleTM}) and length-bounded algebraic queries ($m < |q|$ and
+$p < 2^{|q|}$), every $t$-step run depends solely on slices of length $< t$
+(\nolinkurl{AlgOracleTM.run_algEval_congr_lt}).
+For collapse (\nolinkurl{aaronson_wigderson_collapse}), \texttt{algUnivOracle} is defined by
+well-founded recursion on query length; for separation (\nolinkurl{aaronson_wigderson_separation}),
+stage-by-stage diagonalization maps each slice $f : \{0,1\}^{n_k} \to \Bool$ to its length-$T$
+answer transcript in $\texttt{Fin } T \to \texttt{Fin}(2^T)$ (cardinality $2^{T^2} < 2^{2^{n_k}}$),
+finds colliding $f_1 \neq f_2$ by pigeonhole (\nolinkurl{exists_colliding_slices}), and uses
+\nolinkurl{multilinearExt_pairSlice_eq_of_eq} to show that $M_k$ follows identical traces on
+$(f_1, f_1)$ and $(f_1, f_2)$, separating \texttt{pairDiffLang diagOracle} $\in \NP^B \setminus
+\Pclass^{\tilde{B}}$.
+
+\subsection{Resolution Proof Complexity and Ben-Sasson--Wigderson (\texttt{ProofComplexity.lean})}
+
+Theorem~\ref{thm:proof-complexity} is proved in
+\texttt{Computability/\allowbreak ProofComplexity.lean} (2{,}813~lines), stacked directly on
+upstream \texttt{main}. After establishing soundness and variable-elimination refutational
+completeness for DAG and tree-like Resolution, we formalize restriction lifting and combination
+(BSW Lemmas~3.1--3.2: \nolinkurl{width_lift_restriction}, \nolinkurl{width_combine_restrictions}),
+giving the exact integer tree-like bound $2^{w - w_0} \le \texttt{$\pi$.treeSize}$
+(\nolinkurl{treeRes_size_ge_two_pow_width_gap}). For general DAG refutations, double-counting
+literals across lines of width $> d$ yields the exact $\Nat$-arithmetic core
+(\nolinkurl{dagRes_size_width_tradeoff_nat}), which combined with $1 - x \le e^{-x}$ proves
+\nolinkurl{dagRes_size_ge_exp}. Our subadditive measure engine
+(\nolinkurl{bsw_subadditive_measure_exists_mid}) then establishes width and exponential size
+lower bounds for odd-charge Tseitin formulas on edge-expanding graphs
+(\nolinkurl{tseitin_dagRes_size_ge_exp}) and for $\mathsf{PHP}$/3-CNF $\mathsf{EPHP}$
+(\nolinkurl{ephp_treeRes_size_ge_exp}), paired with the abstract Cook--Reckhow equivalence
+(\nolinkurl{exists_polyBounded_iff_coNP_eq_NP}).
+
+\subsection{Schwartz--Zippel, LFKN Sum-Check, and Interactive Proofs (\texttt{InteractiveProofs.lean})}
+
+Theorem~\ref{thm:ip} is proved in
+\texttt{Computability/\allowbreak InteractiveProofs.lean} (1{,}638~lines), stacked directly on
+upstream \texttt{main}. Induction on $n$ via \texttt{MvPolynomial.finSuccEquiv} and
+\texttt{Polynomial.card\_roots'} proves Schwartz--Zippel (\nolinkurl{schwartz_zippel}) and
+polynomial identity testing (\nolinkurl{pit_soundness}) over arbitrary integral domains.
+For adaptive $n$-round provers over any finite field $F$, induction on $n$ establishes both
+perfect completeness (\nolinkurl{sumcheck_completeness}) and $nd / |F|$ soundness
+(\nolinkurl{sumcheck_soundness}) for the LFKN Sum-Check protocol, yielding public-coin
+interactive proofs for $\#\mathsf{SAT}$, $\mathsf{UNSAT}$, and single-query algebrizing
+oracle counting over $\tilde{A}_n$ (\nolinkurl{algebrizing_sumcheck_oracle}), together with
+an exact recursive optimal-prover game-tree characterization (\nolinkurl{exists_optimal_prover}).
+
+\subsection{Polynomial Hierarchy, Sipser--G\'acs--Lautemann, and Karp--Lipton (\texttt{PolynomialHierarchy.lean})}
+
+Theorem~\ref{thm:ph} is proved in
+\texttt{Computability/\allowbreak PolynomialHierarchy.lean} (3{,}422~lines), stacked directly
+on upstream \texttt{main}. Exact finite XOR-shift counting proves Lautemann's covering
+dichotomy (\nolinkurl{lautemann_cover_exists}, \nolinkurl{lautemann_no_cover}), while a
+multiplicative $\{1, 2\}$-weight expansion (\texttt{Fintype.prod\_sum}) proves the sharp
+integer Chernoff amplification bound $3 \cdot 9^t |\mathrm{badMaj}| \le 2 \cdot 8^t N^{2t+1}$
+(\nolinkurl{majority_amplification_sharp}), yielding $\BPP \subseteq \Sigma_2^p \cap \Pi_2^p$
+(\nolinkurl{sipser_gacs_lautemann}). For Karp--Lipton, we formalize concrete straight-line
+circuits \texttt{PHCircuit}, polynomial-length circuit bitstring serialization
+(\nolinkurl{decodeCircuit_encodeCircuit}), an assumption-free $(2 + v(s+2))$-gate
+witness-finding self-reduction for CNF $\mathsf{SAT}$
+(\nolinkurl{exists_witness_circuit_of_decision_circuit}), upward hierarchy collapse
+(\nolinkurl{ph_collapse_of_sigma_eq_pi}), and $\mathsf{SAT} \in \Ppoly \implies \mathsf{PH} =
+\Sigma_2^p$ (\nolinkurl{karp_lipton_ph_collapse}, \nolinkurl{karp_lipton_of_sat_in_ppoly}).
+
+\subsection{Barriers and Failure-Mode Taxonomy (\texorpdfstring{Woeginger's $\Pclass$-vs.-$\NP$}{Woeginger's P-vs-NP} Archive)}
+
+Gerhard Woeginger's well-known $\Pclass$-versus-$\NP$ archive~\cite{WoegingerPvsNP} catalogs
+over a hundred attempted resolutions of $\Pclass \stackrel{?}{=} \NP$ and highlights a single
+peer-reviewed milestone accepted by the research community: Yannakakis's theorem~\cite{Yannakakis1991}
+showing that polynomial-size symmetric linear programs cannot capture the traveling salesman
+polytope. Our library now mechanizes the \emph{complete trinity} of classical barriers together
+with the exact restricted-model boundaries corresponding to the recurring failure modes in that
+archive:
+\begin{itemize}
+  \item \emph{Relativizing and algebrizing attempts} are blocked by our Baker--Gill--Solovay
+        Relativization Barrier (\texttt{RelativizationBarrier.lean}) and Aaronson--Wigderson
+        Algebrization Barrier (\texttt{AlgebrizationBarrier.lean}), contrasted with positive
+        algebrizing arithmetization (\texttt{InteractiveProofs.lean}), complement-free
+        nondeterministic diagonalization (\texttt{ZakDelayedDiagonalization.lean}), and
+        machine-independent Blum/Gap phenomena (\texttt{AbstractComplexity.lean}).
+  \item \emph{Combinatorial circuit and SAT/Resolution proof attempts} are constrained by our
+        Razborov--Rudich Natural Proofs Barrier (\texttt{NaturalProofs.lean}) and
+        Ben-Sasson--Wigderson Resolution lower bounds (\texttt{ProofComplexity.lean}),
+        contrasted with restricted regimes where lower bounds \emph{do} succeed:
+        depth-$2$/$\mathsf{AC}^0$ switching (\texttt{SwitchingLemma.lean}), $\mathsf{AC}^0[p]$
+        polynomial degree (\texttt{PolynomialMethod.lean}), and negation-limited inversion
+        (\texttt{NegationLimitedCircuit.lean}).
+  \item \emph{Polynomial-size linear-programming attempts} (Swart, Diaby, Gubin, Mertz, etc.)
+        are directly addressed by Yannakakis's Factorization Theorem and exponential
+        nonnegative-rank lower bounds (\texttt{ExtendedFormulations.lean}) together with
+        deterministic communication complexity (\texttt{CommunicationComplexity.lean}).
+  \item \emph{Finite-model-theory, single-tape, and space-collapse attempts} (e.g., Deolalikar's
+        descriptive-logic approach, one-tape confusions, or NFA/reachability arguments) are
+        delineated by our Ehrenfeucht--Fra\"iss\'e completeness and $\mathsf{EVEN}$
+        inexpressibility (\texttt{EhrenfeuchtFraisse.lean}), Hennie--Rabin $\Omega(n^2)$
+        crossing sequences (\texttt{OneTapeLowerBound.lean}), and Savitch /
+        Immerman--Szelepcs\'enyi space-bounded reachability (\texttt{ReachabilitySpace.lean}).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+Mechanized computability and complexity theory has developed across several proof assistants,
+with distinct choices of computational model and focus.
+
+\paragraph{Lean~4 and Mathlib.}
+Mathlib's computability layer originates in Carneiro's formalization of primitive and partial
+recursive functions~\cite{Carneiro2019}, which provides \texttt{Nat.Partrec.Code}, universal
+partial recursive functions, and the multi-stack Turing machine models (\texttt{TM2}, \FinTM{})
+with \texttt{TM2ComputableInPolyTime}, but defines neither complexity classes nor polynomial-time
+machine composition. Built atop Mathlib,
+\texttt{google-deepmind/\allowbreak formal-conjectures}~\cite{FirschingEtAl2026} introduces
+\texttt{BitstringEncoding}, \texttt{IsPolyTime}, and the standard classes $\Pclass$, $\NP$,
+$\mathsf{coNP}$, and $\BPP$, together with open research conjectures (including $\Pclass \neq \NP$,
+$\NP \neq \mathsf{coNP}$, $\Pclass = \BPP$, Graph Isomorphism, Integer Factorization, Pudl\'ak's
+proof-system conjectures, and disjoint $\NP$ pairs); an external proof of $\Pclass \subseteq \NP$
+was linked against its specification, while most structural theorems remained open.
+
+In parallel with our work, several substantial Lean~4 complexity projects emerged in~2026.
+CSLib~\cite{BarrettEtAl2026,HensonMontesi2026} establishes broad computer-science infrastructure
+on top of Mathlib, and Schlesinger's \texttt{Complexitylib}~\cite{Schlesinger2026} develops
+multi-tape Turing-machine complexity atop CSLib (including Cook--Levin, time hierarchy, Savitch,
+Sipser--Lautemann, circuit upper/lower bounds, and PCP).
+Senellart and Gnatenko~\cite{SenellartGnatenko2026} take a complementary logic-first approach
+on Mathlib's \texttt{ModelTheory}, proving~73 completeness results across~14 classes via
+first-order reductions together with $\mathsf{NL} = \mathsf{coNL}$, Abiteboul--Vianu, and
+Ehrenfeucht--Fra\"iss\'e separations.
+Wesonga~\cite{Wesonga2026} formalizes H\aa stad's switching lemma in Lean~4 and carries out the
+full iterated depth-collapse induction to obtain the optimal $\exp(\Omega_d(n^{1/(d-1)}))$
+lower bound for depth-$d$ circuits computing $\mathsf{PARITY}$ and $\NCone \nsubseteq \mathsf{AC}^0$.
+Additional Lean~4 efforts include machine-based Cook--Levin formalizations (such as Breuker's
+\texttt{cook-levin-lean} and the Palomar registry's SAT/3-SAT/planar 3-SAT development),
+Troy~Lee's \texttt{IPPSPACE} prototype, and public AI-assisted proof boards
+(\texttt{pequalnp-proofs}, \texttt{open-math-agents}).
+In contrast to these libraries, our development depends solely on Mathlib (requiring no CSLib
+layer), targets \texttt{formal-conjectures}'s \FinTM{} and \texttt{BitstringEncoding} directly,
+and delivers the first unified mechanization of the \emph{full three-barrier trinity}
+(Baker--Gill--Solovay relativization, Razborov--Rudich Natural Proofs, and Aaronson--Wigderson
+algebrization) alongside Ben-Sasson--Wigderson Resolution size--width lower bounds,
+Yannakakis extended formulations, catalytic $\mathrm{SL}_3(\mathbb{F}_2)$ simulation,
+Impagliazzo hardcore sets, Goldreich--Levin, Korten range avoidance, Markov negation-limited
+circuits, Hennie--Rabin one-tape lower bounds, and Blum abstract complexity.
+
+\paragraph{Coq/Rocq and Matita.}
+The Saarland Programming Systems Lab built an extensive Coq (now Rocq) ecosystem for
+computability and complexity: Forster, Kunze, and Wuttke~\cite{ForsterKunzeWuttke2020} verified
+multi-tape Turing machine programming, a multi-tape to single-tape compiler, and a time- and
+space-bounded universal Turing machine; Forster, Kunze, Smolka, and
+Wuttke~\cite{ForsterEtAl2021TimeInvariance} mechanized the time-invariance thesis between the
+weak call-by-value $\lambda$-calculus~$L$ and Turing machines; and G\"aher and
+Kunze~\cite{GaeherKunze2021} achieved the first mechanization of the Cook--Levin theorem against
+a concrete time-bounded computational model ($L$), alongside the \emph{Coq Library of
+Undecidability Proofs}~\cite{ForsterEtAl2020Undec} and synthetic Kolmogorov
+complexity~\cite{ForsterKunzeLauermann2022}. In Matita, Asperti's \emph{Reverse Complexity}
+program~\cite{Asperti2015} formalized machine-independent axiomatic complexity in the spirit of
+Blum~\cite{Blum1967}, directly inspiring our concrete instantiation on Mathlib's
+\texttt{Nat.Partrec.Code.evaln}.
+
+\paragraph{Isabelle/HOL and ACL2.}
+Early mechanizations include Gamboa and Cowles's~\cite{GamboaCowles2004} ACL2 Cook--Levin
+tableau encoding (without time-bounded complexity classes) and Xu, Zhang, and
+Urban's~\cite{XuZhangUrban2013} Isabelle/HOL universal Turing machine and computability library.
+More recently, Balbach~\cite{Balbach2023} formalized the full Cook--Levin theorem over
+multi-tape and oblivious two-tape Turing machines in the Archive of Formal Proofs (AFP), while
+\texttt{poly-reductions} and Kappelmann et~al.~\cite{KappelmannEtAl2025} developed verified
+Karp reductions and proof-producing compilation into a time- and space-reasonable imperative
+model. In lower bounds and interactive proofs, Thiemann formalized both the Erd\H{o}s--Rado
+Sunflower Lemma~\cite{Thiemann2021Sunflowers} and Razborov's superpolynomial monotone circuit
+lower bound for $\mathsf{CLIQUE}$~\cite{Thiemann2022Clique} in the AFP (originally motivated by
+auditing a claimed $\Pclass \neq \NP$ proof), and Garv\'ia~Bosshard, Bootle, and
+Sprenger~\cite{GarviaBosshard2024} formally verified completeness and soundness of the
+generalized sum-check protocol in Isabelle/HOL.
+
+\section{Artifacts and Verification}
+
+All thirty-three modules were verified with Lean~v4.33.1 and Mathlib~v4.33.1 under the
+repository's strict CI settings (\texttt{lake -{-}wfail build}, \texttt{autoImplicit = false},
+\texttt{relaxedAutoImplicit = false}, module system enabled, \texttt{mk\_all\_formathlib.sh},
+and copyright header checks).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Result & Module under \texttt{Computability/} & Lines & Build & Axioms \\
+\midrule
+Circuit model & \texttt{Circuit.lean} (PR~\#8807) & 78 & 1.8\,s & --- \\
+$\Pclass \subseteq \Ppoly$ & \texttt{PSubsetInPPoly.lean} (PR~\#8915) & 3{,}381 & 24\,s & Standard 3 \\
+$\Ppoly \neq \text{univ}$ & \texttt{CircuitLowerBound.lean} (PR~\#8944) & 412 & 4.7\,s & Standard 3 \\
+$\BPP \subseteq \Ppoly$ & \texttt{BPPSubsetInPPoly.lean} (PR~\#8946) & 756+452 & 6.0\,s & Standard 3 \\
+Barrington ($S_5$, $O_w$) & \texttt{Barrington.lean} (PR~\#8942) & 637 & 6.5\,s & Standard 3 \\
+Catalytic ($\mathrm{SL}_3(\mathbb{F}_2)$) & \texttt{Catalytic.lean} (PR~\#8943) & 526 & 5.3\,s & Constructive 2 \\
+Range Avoidance ($\AVOID$) & \texttt{RangeAvoidance.lean} (PR~\#8945) & 843 & 8.3\,s & Standard 3 \\
+\midrule
+Impagliazzo Hardcore & \texttt{ImpagliazzoHardcore.lean} (\#8959) & 551 & 6.2\,s & Standard 3 \\
+Goldreich--Levin & \texttt{GoldreichLevin.lean} (\#8960) & 1{,}240 & 11\,s & Standard 3 \\
+Local $\NCzero_d$ / Siegenthaler & \texttt{LocalNC0.lean} (\#8961) & 989 & 8.5\,s & Standard 3 \\
+\FinTM{} Composition \& $\Pclass$ & \texttt{TM2Subroutine.lean} (\#8957) & 1{,}316 & 14\,s & Standard 3 \\
+Search-to-Decision & \texttt{SearchToDecision.lean} (\#8958) & 3{,}228 & 49\,s & Standard 3 \\
+\midrule
+\v{Z}\'ak Delayed Diag. & \texttt{ZakDelayedDiagonalization.lean} (\#8968) & 389 & 3.1\,s & Standard 3 \\
+Blum / Gap / Rabin--Blum & \texttt{AbstractComplexity.lean} (\#8969) & 860 & 9.0\,s & Standard 3 \\
+Karchmer--Wigderson & \texttt{KarchmerWigderson.lean} (\#8970) & 914 & 9.2\,s & Standard 3 \\
+\midrule
+MVV Isolation Lemma & \texttt{IsolationLemma.lean} (\#8987) & 306 & 3.8\,s & Standard 3 \\
+Valiant--Vazirani Isolation & \texttt{ValiantVazirani.lean} (\#8988) & 441 & 6.6\,s & Standard 3 \\
+Leftover Hash Lemma & \texttt{LeftoverHashLemma.lean} (\#8989) & 467 & 6.0\,s & Standard 3 \\
+Hennie--Rabin 1-Tape $\Omega(n^2)$ & \texttt{OneTapeLowerBound.lean} (\#8990) & 927 & 7.2\,s & Standard 3 \\
+Ehrenfeucht--Fra\"iss\'e & \texttt{EhrenfeuchtFraisse.lean} (\#8991) & 996 & 10\,s & Standard 3* \\
+Markov Negation-Limited & \texttt{NegationLimitedCircuit.lean} (\#8992) & 1{,}199 & 7.4\,s & Standard 3 \\
+\midrule
+Yao Comm. / Log-Rank & \texttt{CommunicationComplexity.lean} (\#9014) & 1{,}208 & 8.6\,s & Standard 3 \\
+Razborov--Rudich Barrier & \texttt{NaturalProofs.lean} (\#9015) & 936 & 8.6\,s & Standard 3 \\
+H\aa stad--Razborov Switching & \texttt{SwitchingLemma.lean} (\#9016) & 1{,}789 & 15\,s & Standard 3 \\
+Query / Decision Trees & \texttt{DecisionTreeComplexity.lean} (\#9017) & 1{,}664 & 8.4\,s & Standard 3 \\
+Yannakakis Extended Form. & \texttt{ExtendedFormulations.lean} (\#9018) & 1{,}316 & 10\,s & Standard 3 \\
+Smolensky Polynomial Method & \texttt{PolynomialMethod.lean} (\#9019) & 1{,}464 & 8.6\,s & Standard 3 \\
+Savitch \& $\mathsf{NL}=\mathsf{coNL}$ & \texttt{ReachabilitySpace.lean} (\#9020) & 2{,}459 & 16\,s & Standard 3 \\
+Baker--Gill--Solovay Barrier & \texttt{RelativizationBarrier.lean} (\#9021) & 2{,}313 & 14\,s & Standard 3 \\
+\midrule
+Aaronson--Wigderson Barrier & \texttt{AlgebrizationBarrier.lean} & 3{,}444 & 36\,s & Standard 3 \\
+Resolution / BSW Trade-off & \texttt{ProofComplexity.lean} & 2{,}813 & 30\,s & Standard 3 \\
+Schwartz--Zippel / Sum-Check & \texttt{InteractiveProofs.lean} & 1{,}638 & 12\,s & Standard 3 \\
+$\mathsf{PH}$ / SGL / Karp--Lipton & \texttt{PolynomialHierarchy.lean} & 3{,}422 & 30\,s & Standard 3 \\
+\bottomrule
+\end{tabular}
+\caption{Verified Lean~4 modules on \texttt{leanprover/lean4:v4.33.1} (45{,}374~total lines
+across 33 modules). ``Standard~3'' denotes \texttt{[propext, Classical.choice, Quot.sound]},
+``Constructive~2'' denotes \texttt{[propext, Quot.sound]} for
+\texttt{exists\_clean\_catalytic\_program} (while
+\texttt{commuting\_involutions\_\allowbreak commutator\_eq\_id} uses zero axioms), and
+``Standard~3*'' notes that \texttt{duplicatorWins\_implies\_fo\_equiv} uses only
+\texttt{[propext]} while EF reflexivity/symmetry/transitivity use zero axioms. Every module
+builds with zero warnings under \texttt{lake -{-}wfail build} and zero \texttt{sorry}.}
+\label{tab:verification}
+\end{table}
+
+\paragraph{Repository links and provenance.}
+All thirty-three authored modules (45{,}374~lines) together with the two Apache-2.0 base
+definition files (\texttt{BitstringEncoding.lean} and \texttt{Complexity.lean}, adapted from
+\texttt{google-deepmind/\allowbreak formal-conjectures}) are consolidated in the standalone
+Lean~4 repository \texttt{mcmorrod-web/\allowbreak lean-complexity-theory}~\cite{LeanComplexityRepo}
+(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where a single invocation of
+\texttt{lake -{-}wfail build} verifies the entire library simultaneously under Lean~v4.33.1 and
+Mathlib~v4.33.1 with zero warnings and zero \texttt{sorry}.
+The straight-line circuit core (\texttt{Circuit.lean}, PR~\#8807~\cite{FC8807}) and the
+$\Pclass \subseteq \Ppoly$ proof (\texttt{PSubsetInPPoly.lean}, PR~\#8915~\cite{FC8915}),
+which directly add and prove statements in \texttt{FormalConjectures/Millennium/PvsNP.lean},
+are reviewer-approved pull requests on \texttt{google-deepmind/\allowbreak formal-conjectures};
+historical development pull requests for individual modules on
+\texttt{google-deepmind/\allowbreak formal-conjectures}
+(\#8942--\#8946~\cite{FC8942,FC8943,FC8944,FC8945,FC8946},
+\#8957--\#8961~\cite{FC8957,FC8958,FC8959,FC8960,FC8961},
+\#8968--\#8970~\cite{FC8968,FC8969,FC8970},
+\#8987--\#8992~\cite{FC8987,FC8988,FC8989,FC8990,FC8991,FC8992}, and
+\#9014--\#9021~\cite{FC9014,FC9015,FC9016,FC9017,FC9018,FC9019,FC9020,FC9021})
+were consolidated into the standalone repository to keep pure library infrastructure
+separate from \texttt{formal-conjectures}'s open-conjecture scope.
+Portions of the Lean formalization, cleanup, and manuscript drafting were carried out with AI
+coding and formalization assistants under the author's direction; the author reviewed the
+statements, directed the proof architecture, verified all builds with the Lean~4 kernel, and
+takes full responsibility for the work.
+
+\begin{thebibliography}{99}
+
+\bibitem{AaronsonWigderson2009}
+S.~Aaronson and A.~Wigderson.
+\newblock Algebrization: A new barrier in complexity theory.
+\newblock \emph{ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009.
+
+\bibitem{Adleman1978}
+L.~Adleman.
+\newblock Two theorems on random polynomial time.
+\newblock In \emph{Proceedings of the 19th Annual Symposium on Foundations of Computer Science
+(FOCS)}, pages 75--83. IEEE, 1978.
+
+\bibitem{AroraBarak2009}
+S.~Arora and B.~Barak.
+\newblock \emph{Computational Complexity: A Modern Approach}.
+\newblock Cambridge University Press, 2009.
+\newblock (Definition~6.5, Theorem~6.6, Theorem~6.21, and Theorem~7.14.)
+
+\bibitem{Asperti2015}
+A.~Asperti.
+\newblock Reverse complexity.
+\newblock \emph{Journal of Automated Reasoning}, 55(4):373--388, 2015.
+
+\bibitem{BakerGillSolovay1975}
+T.~Baker, J.~Gill, and R.~Solovay.
+\newblock Relativizations of the $\Pclass =? \NP$ question.
+\newblock \emph{SIAM Journal on Computing}, 4(4):431--442, 1975.
+
+\bibitem{Balbach2023}
+F.~J.~Balbach.
+\newblock The Cook--Levin theorem.
+\newblock \emph{Archive of Formal Proofs}, January 2023.
+\newblock \url{https://isa-afp.org/entries/Cook_Levin.html}.
+
+\bibitem{BarrettEtAl2026}
+C.~W.~Barrett, S.~Chaudhuri, F.~Montesi, J.~Grundy, P.~Kohli, L.~de~Moura, A.~Rademaker,
+and S.~Yingchareonthawornchai.
+\newblock CSLib: The Lean Computer Science Library.
+\newblock \emph{arXiv preprint arXiv:2602.04846}, 2026.
+
+\bibitem{Barrington1989}
+D.~A.~Barrington.
+\newblock Bounded-width polynomial-size branching programs recognize exactly those languages in
+$\NCone$.
+\newblock \emph{Journal of Computer and System Sciences}, 38(1):150--164, 1989.
+
+\bibitem{Beame1994}
+P.~Beame.
+\newblock A switching lemma primer.
+\newblock Technical Report~UW-CSE-95-07-01, University of Washington, 1994.
+
+\bibitem{BenOrCleve1992}
+M.~Ben-Or and R.~Cleve.
+\newblock Computing algebraic formulas using a constant number of registers.
+\newblock \emph{SIAM Journal on Computing}, 21(1):54--58, 1992.
+
+\bibitem{BenSassonWigderson2001}
+E.~Ben-Sasson and A.~Wigderson.
+\newblock Short proofs are narrow---resolution made simple.
+\newblock \emph{Journal of the ACM}, 48(2):149--169, 2001.
+
+\bibitem{Blum1967}
+M.~Blum.
+\newblock A machine-independent theory of the complexity of recursive functions.
+\newblock \emph{Journal of the ACM}, 14(2):322--336, 1967.
+
+\bibitem{BlumImpagliazzo1987}
+M.~Blum and R.~Impagliazzo.
+\newblock Generic oracles and oracle classes.
+\newblock In \emph{Proceedings of the 28th Annual Symposium on Foundations of Computer Science
+(FOCS)}, pages 118--126. IEEE, 1987.
+
+\bibitem{Borodin1972}
+A.~Borodin.
+\newblock Computational complexity and the existence of complexity gaps.
+\newblock \emph{Journal of the ACM}, 19(1):158--174, 1972.
+
+\bibitem{BCKLS2014}
+H.~Buhrman, R.~Cleve, M.~Kouck\'y, B.~Loff, and F.~Speelman.
+\newblock Computing with a full memory: Catalytic space.
+\newblock In \emph{Proceedings of the 46th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 857--866. ACM, 2014.
+
+\bibitem{BuhrmanDeWolf2002}
+H.~Buhrman and R.~de~Wolf.
+\newblock Complexity measures and decision tree complexity: A survey.
+\newblock \emph{Theoretical Computer Science}, 288(1):21--43, 2002.
+
+\bibitem{Carneiro2019}
+M.~Carneiro.
+\newblock Formalizing computability theory via partial recursive functions.
+\newblock In \emph{10th International Conference on Interactive Theorem Proving (ITP 2019)},
+LIPIcs, volume~141, pages 12:1--12:17. Schloss Dagstuhl, 2019.
+
+\bibitem{CookReckhow1979}
+S.~A.~Cook and R.~A.~Reckhow.
+\newblock The relative efficiency of propositional proof systems.
+\newblock \emph{Journal of Symbolic Logic}, 44(1):36--50, 1979.
+
+\bibitem{Ehrenfeucht1961}
+A.~Ehrenfeucht.
+\newblock An application of games to the completeness problem for formalized theories.
+\newblock \emph{Fundamenta Mathematicae}, 49(2):129--141, 1961.
+
+\bibitem{FioriniEtAl2012}
+S.~Fiorini, S.~Massar, S.~Pokutta, H.~R.~Tiwary, and R.~de~Wolf.
+\newblock Linear vs.\ semidefinite extended formulations: Exponential separation and strong
+lower bounds.
+\newblock In \emph{Proceedings of the 44th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 95--106. ACM, 2012.
+
+\bibitem{FirschingEtAl2026}
+M.~Firsching, P.~Lezeau, S.~Mercuri, M.~Z.~Horv\'ath, Y.~Dillies, C.~S\"onne, E.~Wieser,
+F.~Zhang, T.~Hubert, B.~Ag\"uera~y~Arcas, and P.~Kohli.
+\newblock Formal Conjectures: An open and evolving benchmark for verified discovery in mathematics.
+\newblock \emph{arXiv preprint arXiv:2605.13171}, 2026. (Accepted at NeurIPS~2026 Datasets and Benchmarks.)
+
+\bibitem{Fischer1974}
+M.~J.~Fischer.
+\newblock The complexity of negation-limited networks---a brief survey.
+\newblock In \emph{Automata Theory and Formal Languages}, Lecture Notes in Computer Science,
+volume~33, pages 71--82. Springer, 1974.
+
+\bibitem{ForsterEtAl2020Undec}
+Y.~Forster, D.~Larchey-Wendling, A.~Dudenhefner, E.~Heiter, D.~Kirst, F.~Kunze, G.~Smolka,
+S.~Spies, D.~Wehr, and M.~Wuttke.
+\newblock A Coq library of undecidable problems.
+\newblock In \emph{6th International Workshop on Coq for Programming Languages (CoqPL 2020)}, 2020.
+
+\bibitem{ForsterKunzeWuttke2020}
+Y.~Forster, F.~Kunze, and M.~Wuttke.
+\newblock Verified programming of Turing machines in Coq.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020)}, pages 114--128. ACM, 2020.
+
+\bibitem{ForsterEtAl2021TimeInvariance}
+Y.~Forster, F.~Kunze, G.~Smolka, and M.~Wuttke.
+\newblock A mechanised proof of the time invariance thesis for the weak call-by-value
+$\lambda$-calculus.
+\newblock In \emph{12th International Conference on Interactive Theorem Proving (ITP 2021)},
+LIPIcs, volume~193, pages 19:1--19:20. Schloss Dagstuhl, 2021.
+
+\bibitem{ForsterKunzeLauermann2022}
+Y.~Forster, F.~Kunze, and N.~Lauermann.
+\newblock Synthetic Kolmogorov complexity in Coq.
+\newblock In \emph{13th International Conference on Interactive Theorem Proving (ITP 2022)},
+LIPIcs, volume~237, pages 12:1--12:18. Schloss Dagstuhl, 2022.
+
+\bibitem{Fraisse1954}
+R.~Fra\"iss\'e.
+\newblock Sur quelques classifications des syst\`emes de relations.
+\newblock \emph{Publications Scientifiques de l'Universit\'e d'Alger, S\'erie~A}, 1:35--182,
+1954.
+
+\bibitem{GaeherKunze2021}
+L.~G\"aher and F.~Kunze.
+\newblock Mechanising complexity theory: The Cook--Levin theorem in Coq.
+\newblock In \emph{12th International Conference on Interactive Theorem Proving (ITP 2021)},
+LIPIcs, volume~193, pages 20:1--20:18. Schloss Dagstuhl, 2021.
+
+\bibitem{GamboaCowles2004}
+R.~Gamboa and J.~Cowles.
+\newblock A mechanical proof of the Cook--Levin theorem.
+\newblock In \emph{Theorem Proving in Higher Order Logics (TPHOLs 2004)}, LNCS, volume~3223,
+pages 99--116. Springer, 2004.
+
+\bibitem{GarviaBosshard2024}
+A.~Garv\'ia~Bosshard, J.~Bootle, and C.~Sprenger.
+\newblock Formal verification of the sumcheck protocol.
+\newblock In \emph{37th IEEE Computer Security Foundations Symposium (CSF 2024)},
+pages 605--619. IEEE, 2024. (Full version: arXiv:2402.06093.)
+
+\bibitem{Goldreich2000}
+O.~Goldreich.
+\newblock Candidate one-way functions based on expander graphs.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, TR00-090, 2000.
+
+\bibitem{Goldreich2008}
+O.~Goldreich.
+\newblock \emph{Computational Complexity: A Conceptual Perspective}.
+\newblock Cambridge University Press, 2008.
+\newblock (Theorem~2.6.)
+
+\bibitem{GoldreichIzsak2012}
+O.~Goldreich and R.~Izsak.
+\newblock Monotone circuits: One-way functions versus pseudorandom generators.
+\newblock \emph{Theory of Computing}, 8(10):231--238, 2012.
+
+\bibitem{GoldreichLevin1989}
+O.~Goldreich and L.~A.~Levin.
+\newblock A hard-core predicate for all one-way functions.
+\newblock In \emph{Proceedings of the 21st Annual ACM Symposium on Theory of Computing (STOC)},
+pages 25--32. ACM, 1989.
+
+\bibitem{Hastad1986}
+J.~H\aa stad.
+\newblock Almost optimal lower bounds for small depth circuits.
+\newblock In \emph{Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 6--20. ACM, 1986.
+
+\bibitem{HILL1999}
+J.~H\aa stad, R.~Impagliazzo, L.~A.~Levin, and M.~Luby.
+\newblock A pseudorandom generator from any one-way function.
+\newblock \emph{SIAM Journal on Computing}, 28(4):1364--1396, 1999.
+
+\bibitem{Hennie1965}
+F.~C.~Hennie.
+\newblock One-tape, off-line Turing machine computations.
+\newblock \emph{Information and Control}, 8(6):553--578, 1965.
+
+\bibitem{HensonMontesi2026}
+C.~Henson and F.~Montesi.
+\newblock Computer science as infrastructure: The spine of the Lean Computer Science Library (CSLib).
+\newblock \emph{arXiv preprint arXiv:2602.15078}, 2026.
+
+\bibitem{Immerman1988}
+N.~Immerman.
+\newblock Nondeterministic space is closed under complementation.
+\newblock \emph{SIAM Journal on Computing}, 17(5):935--938, 1988.
+
+\bibitem{Impagliazzo1995}
+R.~Impagliazzo.
+\newblock Hard-core distributions for somewhat hard problems.
+\newblock In \emph{Proceedings of the 36th Annual Symposium on Foundations of Computer Science
+(FOCS)}, pages 538--545. IEEE, 1995.
+
+\bibitem{Jerabek2004}
+E.~Je\v{r}\'abek.
+\newblock Dual weak pigeonhole principle, Boolean complexity, and derandomization.
+\newblock \emph{Annals of Pure and Applied Logic}, 129(1--3):1--37, 2004.
+
+\bibitem{KappelmannEtAl2025}
+K.~Kappelmann, F.~Huch, L.~Stevens, and M.~Abdulaziz.
+\newblock Proof-producing translation of functional programs into a time \& space reasonable model.
+\newblock \emph{arXiv preprint arXiv:2503.02975}, 2025.
+
+\bibitem{KarchmerWigderson1988}
+M.~Karchmer and A.~Wigderson.
+\newblock Monotone circuits for connectivity require super-logarithmic depth.
+\newblock In \emph{Proceedings of the 20th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 539--550. ACM, 1988.
+
+\bibitem{KarpLipton1980}
+R.~M.~Karp and R.~J.~Lipton.
+\newblock Some connections between nonuniform and uniform complexity classes.
+\newblock In \emph{Proceedings of the 12th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 302--309. ACM, 1980.
+
+\bibitem{Korten2021}
+O.~Korten.
+\newblock The hardest explicit construction.
+\newblock In \emph{Proceedings of the 62nd Annual IEEE Symposium on Foundations of Computer
+Science (FOCS)}, pages 433--444. IEEE, 2021.
+
+\bibitem{Lautemann1983}
+C.~Lautemann.
+\newblock $\BPP$ and the polynomial hierarchy.
+\newblock \emph{Information Processing Letters}, 17(4):215--217, 1983.
+
+\bibitem{LFKN1992}
+C.~Lund, L.~Fortnow, H.~Karloff, and N.~Nisan.
+\newblock Algebraic methods for interactive proof systems.
+\newblock \emph{Journal of the ACM}, 39(4):859--868, 1992.
+
+\bibitem{Markov1957}
+A.~A.~Markov.
+\newblock On the inversion complexity of a system of functions.
+\newblock \emph{Doklady Akademii Nauk SSSR}, 116(6):917--919, 1957.
+
+\bibitem{FC8807}
+P.~McMorrow.
+\newblock \emph{State that $\Pclass$ is contained in $\Ppoly$}
+(\texttt{feat(Millennium/PvsNP)}).
+\newblock Pull Request~\#8807, \texttt{google-deepmind/formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8807}.
+
+\bibitem{FC8915}
+P.~McMorrow.
+\newblock \emph{Prove $\Pclass \subseteq \InPPoly$}
+(\texttt{feat(Millennium/PvsNP)}).
+\newblock Pull Request~\#8915, \texttt{google-deepmind/formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8915}.
+
+\bibitem{FC8942}
+P.~McMorrow.
+\newblock \emph{Prove Barrington's $S_5$ theorem ($\NCone \subseteq \BWBPfive$)}
+(\texttt{feat(Computability/\allowbreak Barrington)}).
+\newblock Pull Request~\#8942, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8942}.
+
+\bibitem{FC8943}
+P.~McMorrow.
+\newblock \emph{Prove clean 3-register $\mathrm{SL}_3(\mathbb{F}_2)$ catalytic formula
+simulation} (\texttt{feat(Computability/\allowbreak Catalytic)}).
+\newblock Pull Request~\#8943, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8943}.
+
+\bibitem{FC8944}
+P.~McMorrow.
+\newblock \emph{Shannon counting lower bound and $\InPPoly \neq \mathrm{univ}$}
+(\texttt{feat(Computability/\allowbreak CircuitLowerBound)}).
+\newblock Pull Request~\#8944, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8944}.
+
+\bibitem{FC8945}
+P.~McMorrow.
+\newblock \emph{$\AVOID$ totality and Korten's GGM-tree reduction}
+(\texttt{feat(Computability/\allowbreak RangeAvoidance)}).
+\newblock Pull Request~\#8945, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8945}.
+
+\bibitem{FC8946}
+P.~McMorrow.
+\newblock \emph{Prove Adleman's theorem ($\BPP \subseteq \InPPoly$)}
+(\texttt{feat(Computability/\allowbreak BPPSubsetInPPoly)}).
+\newblock Pull Request~\#8946, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8946}.
+
+\bibitem{FC8957}
+P.~McMorrow.
+\newblock \emph{\FinTM{} subroutine embedding, composition, and $\Pclass$ closures}
+(\texttt{feat(Computability/\allowbreak TM2Subroutine)}).
+\newblock Pull Request~\#8957, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8957}.
+
+\bibitem{FC8958}
+P.~McMorrow.
+\newblock \emph{Prove $\Pclass = \NP$ implies worst-case inversion}
+(\texttt{feat(Computability/\allowbreak SearchToDecision)}).
+\newblock Pull Request~\#8958, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8958}.
+
+\bibitem{FC8959}
+P.~McMorrow.
+\newblock \emph{Prove Impagliazzo's Hardcore Lemma for \CircuitGate{} circuits}
+(\texttt{feat(Computability/\allowbreak ImpagliazzoHardcore)}).
+\newblock Pull Request~\#8959, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8959}.
+
+\bibitem{FC8960}
+P.~McMorrow.
+\newblock \emph{Prove Parseval, Rackoff list-decoding, and \CircuitGate{} hardcore-bit reduction}
+(\texttt{feat(Computability/\allowbreak GoldreichLevin)}).
+\newblock Pull Request~\#8960, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8960}.
+
+\bibitem{FC8961}
+P.~McMorrow.
+\newblock \emph{$\NCzero_d$ $\AVOID$ bridge, Siegenthaler, Goldreich $P_5$, monotone rigidity}
+(\texttt{feat(Computability/\allowbreak LocalNC0)}).
+\newblock Pull Request~\#8961, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8961}.
+
+\bibitem{FC8968}
+P.~McMorrow.
+\newblock \emph{\v{Z}\'ak complement-free delayed diagonalization and abstract $\NTIME$ hierarchy}
+(\texttt{feat(Computability/\allowbreak ZakDelayedDiagonalization)}).
+\newblock Pull Request~\#8968, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8968}.
+
+\bibitem{FC8969}
+P.~McMorrow.
+\newblock \emph{Blum axioms, Borodin--Trakhtenbrot Gap, Recursive Relatedness, Rabin--Blum}
+(\texttt{feat(Computability/\allowbreak AbstractComplexity)}).
+\newblock Pull Request~\#8969, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8969}.
+
+\bibitem{FC8970}
+P.~McMorrow.
+\newblock \emph{General, monotone, and \CircuitGate{} Karchmer--Wigderson depth duality}
+(\texttt{feat(Computability/\allowbreak KarchmerWigderson)}).
+\newblock Pull Request~\#8970, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8970}.
+
+\bibitem{FC8987}
+P.~McMorrow.
+\newblock \emph{Mulmuley--Vazirani--Vazirani Isolation Lemma}
+(\texttt{feat(Computability/\allowbreak IsolationLemma)}).
+\newblock Pull Request~\#8987, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8987}.
+
+\bibitem{FC8988}
+P.~McMorrow.
+\newblock \emph{Valiant--Vazirani unique-witness isolation via $\mathbb{F}_2$-affine hashing}
+(\texttt{feat(Computability/\allowbreak ValiantVazirani)}).
+\newblock Pull Request~\#8988, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8988}.
+
+\bibitem{FC8989}
+P.~McMorrow.
+\newblock \emph{Leftover Hash Lemma and universal $\mathbb{F}_2$-linear hash extraction}
+(\texttt{feat(Computability/\allowbreak LeftoverHashLemma)}).
+\newblock Pull Request~\#8989, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8989}.
+
+\bibitem{FC8990}
+P.~McMorrow.
+\newblock \emph{Hennie--Rabin $\Omega(n^2)$ single-tape palindrome lower bound via crossing sequences}
+(\texttt{feat(Computability/\allowbreak OneTapeLowerBound)}).
+\newblock Pull Request~\#8990, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8990}.
+
+\bibitem{FC8991}
+P.~McMorrow.
+\newblock \emph{Ehrenfeucht--Fra\"iss\'e games, Hintikka completeness, and $\mathsf{EVEN}$ inexpressibility}
+(\texttt{feat(Computability/\allowbreak EhrenfeuchtFraisse)}).
+\newblock Pull Request~\#8991, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8991}.
+
+\bibitem{FC8992}
+P.~McMorrow.
+\newblock \emph{Markov's exact negation-limited circuit complexity theorem}
+(\texttt{feat(Computability/\allowbreak NegationLimitedCircuit)}).
+\newblock Pull Request~\#8992, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/8992}.
+
+\bibitem{FC9014}
+P.~McMorrow.
+\newblock \emph{Yao rectangle partition, fooling sets, log-rank, and tight $\mathsf{EQ}$/$\mathsf{DISJ}$ bounds}
+(\texttt{feat(Computability/\allowbreak CommunicationComplexity)}).
+\newblock Pull Request~\#9014, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9014}.
+
+\bibitem{FC9015}
+P.~McMorrow.
+\newblock \emph{Razborov--Rudich natural proofs barrier and Shannon hardness largeness}
+(\texttt{feat(Computability/\allowbreak NaturalProofs)}).
+\newblock Pull Request~\#9015, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9015}.
+
+\bibitem{FC9016}
+P.~McMorrow.
+\newblock \emph{H\aa stad--Razborov switching lemma via bijective encoding and depth-$2$ parity bounds}
+(\texttt{feat(Computability/\allowbreak SwitchingLemma)}).
+\newblock Pull Request~\#9016, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9016}.
+
+\bibitem{FC9017}
+P.~McMorrow.
+\newblock \emph{Nisan, Blum--Impagliazzo, Buhrman--de~Wolf query bounds and $\deg \le D$}
+(\texttt{feat(Computability/\allowbreak DecisionTreeComplexity)}).
+\newblock Pull Request~\#9017, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9017}.
+
+\bibitem{FC9018}
+P.~McMorrow.
+\newblock \emph{Yannakakis factorization theorem and exponential nonnegative-rank lower bounds}
+(\texttt{feat(Computability/\allowbreak ExtendedFormulations)}).
+\newblock Pull Request~\#9018, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9018}.
+
+\bibitem{FC9019}
+P.~McMorrow.
+\newblock \emph{Smolensky low-degree $\mathbb{F}_p$ parity inapproximability and multilinear degree bounds}
+(\texttt{feat(Computability/\allowbreak PolynomialMethod)}).
+\newblock Pull Request~\#9019, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9019}.
+
+\bibitem{FC9020}
+P.~McMorrow.
+\newblock \emph{Savitch $O(\log^2 n)$-space reachability and Immerman--Szelepcs\'enyi inductive counting}
+(\texttt{feat(Computability/\allowbreak ReachabilitySpace)}).
+\newblock Pull Request~\#9020, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9020}.
+
+\bibitem{FC9021}
+P.~McMorrow.
+\newblock \emph{Baker--Gill--Solovay relativization barrier}
+(\texttt{feat(Computability/\allowbreak RelativizationBarrier)}).
+\newblock Pull Request~\#9021, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9021}.
+
+\bibitem{MehlhornSchmidt1982}
+K.~Mehlhorn and E.~M.~Schmidt.
+\newblock Las Vegas is better than determinism in VLSI and distributed computing.
+\newblock In \emph{Proceedings of the 14th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 330--337. ACM, 1982.
+
+\bibitem{MVV1987}
+K.~Mulmuley, U.~V.~Vazirani, and V.~V.~Vazirani.
+\newblock Matching is as easy as matrix inversion.
+\newblock \emph{Combinatorica}, 7(1):105--113, 1987.
+
+\bibitem{Nisan1989}
+N.~Nisan.
+\newblock CREW PRAMs and decision trees.
+\newblock \emph{SIAM Journal on Computing}, 20(6):999--1007, 1991.
+\newblock (Preliminary version in STOC~1989.)
+
+\bibitem{Rabin1960}
+M.~O.~Rabin.
+\newblock Degree of difficulty of computing a function and a partial ordering of recursive sets.
+\newblock Technical Report~2, Hebrew University, Jerusalem, 1960.
+
+\bibitem{Rabin1963}
+M.~O.~Rabin.
+\newblock Real time computation.
+\newblock \emph{Israel Journal of Mathematics}, 1(4):203--211, 1963.
+
+\bibitem{Razborov1995}
+A.~A.~Razborov.
+\newblock Bounded arithmetic and lower bounds in Boolean complexity.
+\newblock In \emph{Feasible Mathematics II}, Progress in Computer Science and Applied Logic,
+volume~13, pages 344--386. Birkh\"auser, 1995.
+
+\bibitem{RazborovRudich1997}
+A.~A.~Razborov and S.~Rudich.
+\newblock Natural proofs.
+\newblock \emph{Journal of Computer and System Sciences}, 55(1):24--35, 1997.
+
+\bibitem{Savitch1970}
+W.~J.~Savitch.
+\newblock Relationships between nondeterministic and deterministic tape complexities.
+\newblock \emph{Journal of Computer and System Sciences}, 4(2):177--192, 1970.
+
+\bibitem{Schlesinger2026}
+S.~Schlesinger.
+\newblock Complexitylib: A Lean~4 formalization of computational complexity theory.
+\newblock \url{https://github.com/cslib-community/complexitylib}, 2025--2026.
+
+\bibitem{Schwartz1980}
+J.~T.~Schwartz.
+\newblock Fast probabilistic algorithms for verification of polynomial identities.
+\newblock \emph{Journal of the ACM}, 27(4):701--717, 1980.
+
+\bibitem{SenellartGnatenko2026}
+P.~Senellart and A.~Gnatenko.
+\newblock Descriptive complexity in Lean: Completeness by first-order reductions.
+\newblock \emph{arXiv preprint arXiv:2609.18261}, 2026.
+
+\bibitem{Shannon1949}
+C.~E.~Shannon.
+\newblock The synthesis of two-terminal switching circuits.
+\newblock \emph{Bell System Technical Journal}, 28(1):59--98, 1949.
+
+\bibitem{Siegenthaler1984}
+T.~Siegenthaler.
+\newblock Correlation-immunity of nonlinear combining functions for cryptographic applications.
+\newblock \emph{IEEE Transactions on Information Theory}, 30(5):776--780, 1984.
+
+\bibitem{Sipser1983}
+M.~Sipser.
+\newblock A complexity theoretic approach to randomness.
+\newblock In \emph{Proceedings of the 15th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 330--335. ACM, 1983.
+
+\bibitem{Smolensky1987}
+R.~Smolensky.
+\newblock Algebraic methods in the theory of lower bounds for Boolean circuit complexity.
+\newblock In \emph{Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 77--82. ACM, 1987.
+
+\bibitem{Szelepcsenyi1988}
+R.~Szelepcs\'enyi.
+\newblock The method of forced enumeration for nondeterministic automata.
+\newblock \emph{Acta Informatica}, 26(3):279--284, 1988.
+
+\bibitem{Tardos1989}
+G.~Tardos.
+\newblock Query complexity, or why is it difficult to separate $\mathrm{NP}^A \cap
+\mathrm{coNP}^A$ from $\mathrm{P}^A$ by random oracles $A$?
+\newblock \emph{Combinatorica}, 9(4):385--392, 1989.
+
+\bibitem{Thiemann2021Sunflowers}
+R.~Thiemann.
+\newblock The sunflower lemma of Erd\H{o}s and Rado.
+\newblock \emph{Archive of Formal Proofs}, February 2021.
+\newblock \url{https://isa-afp.org/entries/Sunflowers.html}.
+
+\bibitem{Thiemann2022Clique}
+R.~Thiemann.
+\newblock Clique is not solvable by monotone circuits of polynomial size.
+\newblock \emph{Archive of Formal Proofs}, May 2022.
+\newblock \url{https://isa-afp.org/entries/Clique_and_Monotone_Circuits.html}.
+
+\bibitem{Trakhtenbrot1967}
+B.~A.~Trakhtenbrot.
+\newblock \emph{Complexity of Algorithms and Computations}.
+\newblock Novosibirsk State University, 1967.
+
+\bibitem{ValiantVazirani1986}
+L.~G.~Valiant and V.~V.~Vazirani.
+\newblock $\NP$ is as easy as detecting unique solutions.
+\newblock \emph{Theoretical Computer Science}, 47(1):85--93, 1986.
+
+\bibitem{Wesonga2026}
+S.~Wesonga.
+\newblock Formalizing PARITY circuit lower bounds in Lean.
+\newblock \emph{arXiv preprint arXiv:2609.24188}, 2026.
+
+\bibitem{WoegingerPvsNP}
+G.~J.~Woeginger.
+\newblock The $\Pclass$-versus-$\NP$ page.
+\newblock \url{https://wscor.win.tue.nl/woeginger/P-versus-NP.htm}.
+
+\bibitem{XuZhangUrban2013}
+J.~Xu, X.~Zhang, and C.~Urban.
+\newblock Mechanising Turing machines and computability theory in Isabelle/HOL.
+\newblock In \emph{4th International Conference on Interactive Theorem Proving (ITP 2013)},
+LNCS, volume~7998, pages 147--162. Springer, 2013.
+
+\bibitem{Yannakakis1991}
+M.~Yannakakis.
+\newblock Expressing combinatorial optimization problems by linear programs.
+\newblock \emph{Journal of Computer and System Sciences}, 43(3):441--466, 1991.
+
+\bibitem{Yao1979}
+A.~C.-C.~Yao.
+\newblock Some complexity questions related to distributive computing.
+\newblock In \emph{Proceedings of the 11th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 209--213. ACM, 1979.
+
+\bibitem{Zak1983}
+S.~\v{Z}\'ak.
+\newblock A Turing machine time hierarchy.
+\newblock \emph{Theoretical Computer Science}, 26(3):327--333, 1983.
+
+\bibitem{Zippel1979}
+R.~Zippel.
+\newblock Probabilistic algorithms for sparse polynomials.
+\newblock In \emph{Symbolic and Algebraic Computation (EUROSAM '79)}, LNCS, volume~72,
+pages 216--226. Springer, 1979.
+
+\bibitem{LeanComplexityRepo}
+P.~McMorrow.
+\newblock \texttt{lean-complexity-theory}: A kernel-verified Lean~4 library for computational
+complexity theory (33 modules, 45{,}374 LoC), 2026.
+\newblock \url{https://github.com/mcmorrod-web/lean-complexity-theory}.
+
+\end{thebibliography}
+
+\end{document}

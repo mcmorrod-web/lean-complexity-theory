@@ -1,0 +1,25 @@
+name: Lean 4 Build & Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+
+      - name: Fetch Mathlib olean cache
+        run: lake exe cache get
+
+      - name: Check zero sorry/axiom and run lake --wfail build
+        run: ./scripts/verify.sh
