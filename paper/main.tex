@@ -18,7 +18,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={The Complete P-vs-NP Barrier Trinity, Proof Complexity, and Circuit/Structural Complexity in Lean 4: A 33-Module Verified Library},
+  pdftitle={The Complete P-vs.-NP Four-Barrier Tetrad, Algorithmic Lower Bounds, and Structural Complexity in Lean 4: A 44-Module Verified Library},
   pdfauthor={Patrick McMorrow}
 }
 
@@ -55,10 +55,10 @@
 \newcommand{\Int}{\mathbb{Z}}
 \newcommand{\Bool}{\mathsf{Bool}}
 
-\title{\textbf{The Complete $\Pclass$-vs.-$\NP$ Barrier Trinity, Proof Complexity,\\
-and Circuit/Structural Complexity in Lean~4:\\
-A 33-Module Verified Library from Relativization, Natural Proofs, and Algebrization\\
-to Resolution Size--Width, Sum-Check, Karp--Lipton, Yannakakis LPs, and $\Pclass/\mathrm{poly}$}}
+\title{\textbf{The Complete $\Pclass$-vs.-$\NP$ Four-Barrier Tetrad, Algorithmic Lower Bounds,\\
+and Structural Complexity in Lean~4:\\
+A 44-Module Verified Library from Relativization, Natural Proofs, Algebrization,\\
+and Locality to $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, and Impagliazzo--Wigderson}}
 
 \author{Patrick McMorrow}
 \date{December 2026}
@@ -339,12 +339,14 @@ surfaces concrete formalization subtleties that are typically glossed over on pa
         Schwartz--Zippel and Sum-Check arithmetize $\#\mathsf{SAT}$ and $\tilde{A}_n$;
         exact XOR covering and non-uniform circuit self-reduction prove Sipser--G\'acs--Lautemann
         and Karp--Lipton; and countable oracle/algebraic-oracle machines alongside exact rational
-        truth-table densities complete all three classical barriers (Baker--Gill--Solovay,
-        Razborov--Rudich, and Aaronson--Wigderson).
+        truth-table densities, and local-oracle anti-checkers complete all four modern barriers
+        (Baker--Gill--Solovay, Razborov--Rudich, all-finite-field Aaronson--Wigderson, and the
+        CHOPRS locality barrier).
 \end{itemize}
 
-This paper documents a unified thirty-three-module Lean~4 formalization addressing all
-thirty-two theorem families without altering any upstream complexity definition in
+This paper documents a unified forty-four-module Lean~4 formalization spanning the classical
+complexity spine, circuit and algebraic lower bounds, derandomization, interactive proofs, and
+all four modern barriers without altering any upstream complexity definition in
 \texttt{formal-conjectures}. We reiterate that every theorem proved here is classical or
 previously published; this work provides reusable verified complexity infrastructure rather
 than new separations or progress toward $\Pclass \neq \NP$.
@@ -2098,14 +2100,127 @@ builds together with zero warnings under \texttt{lake -{-}wfail build} and zero 
 \label{tab:verification}
 \end{table}
 
+\section{Upstream Ecosystem Contributions}
+\label{sec:ecosystem}
+
+To validate that our \texttt{lean-complexity-theory} infrastructure transfers cleanly to
+third-party specifications without altering upstream definitions, we contributed verified proofs,
+formal open-conjecture statements, and modular reductions across two public Lean~4 ecosystems:
+\texttt{google-deepmind/\allowbreak formal-conjectures} and
+\texttt{lefttosolve2/\allowbreak open-math-agents} (LeftToSolve).
+
+\subsection{Contributions to \texttt{google-deepmind/formal-conjectures}}
+
+Our upstream contributions to \texttt{google-deepmind/\allowbreak formal-conjectures} fall into
+three distinct categories:
+
+\begin{enumerate}
+  \item \textbf{Peer-reviewed foundational modules (24 open PRs: 16 approved, 8 review-hardened).}
+        Sixteen pull requests targeting \texttt{FormalConjectures/Millennium/PvsNP.lean} and
+        \texttt{FormalConjecturesForMathlib/Computability/}
+        (\#8807, \#8915, \#8942, \#8944--\#8946, \#8957--\#8961, \#8970, \#8987, \#8990--\#8991,
+        and \#9024~\cite{FC8807,FC8915,FC8942,FC8944,FC8945,FC8946,FC8957,FC8958,FC8959,FC8960,FC8961,FC8970,FC8987,FC8990,FC8991,FC9024})
+        received reviewer approval. All eight remaining review requests
+        (\#8943, \#8968, \#8969, \#8989, \#8992, \#9023, \#9026,
+        and \#9027~\cite{FC8943,FC8968,FC8969,FC8989,FC8992,FC9023,FC9026,FC9027})
+        were addressed and re-verified under \texttt{lake -{-}wfail build}, including three
+        substantive mathematical upgrades prompted by peer review: extending
+        \texttt{AlgebrizationBarrier.lean} (\#9023) from prime fields $\mathbb{F}_p$ to arbitrary
+        finite fields $\mathbb{F}_{p^e} \simeq \mathrm{AdjoinRoot}(f)$ with explicit coverage of
+        $\mathbb{F}_4$, refactoring \texttt{InteractiveProofs.lean} (\#9026) directly onto
+        Mathlib's \texttt{MvPolynomial.schwartz\_zippel\_totalDegree}, and requiring
+        \texttt{[Nonempty H]} in \texttt{IsAlmostUniversal} (\#8989) to rule out vacuous
+        empty-codomain hash families.
+  \item \textbf{Direct proof PRs inside existing \texttt{FormalConjectures/} files (3 staged PRs).}
+        Three self-contained proof patches (all verified under \texttt{lake -{-}wfail build} and
+        all 13 repository linters with zero new public helper leaks and standard axioms only)
+        discharge existing \texttt{sorry} theorems and formalize inter-conjecture reductions:
+        (i)~\texttt{ComplexityTheory.P\_subset\_BPP} ($\Pclass \subseteq \BPP$) in
+        \texttt{FormalConjectures/\allowbreak Wikipedia/\allowbreak ComplexityClasses.lean};
+        (ii)~\texttt{sat\_no\_p\_optimal\_proof\_system.variants.exists\_of\_P\_eq\_NP} in
+        \texttt{FormalConjectures/\allowbreak Paper/\allowbreak PudlakFiniteDomainConjectures.lean};
+        and (iii)~\texttt{isPolyTime\_squareRootSum\_of\_twoSided} linking the two-sum and
+        single-sum conjectures in \texttt{FormalConjectures/\allowbreak Wikipedia/\allowbreak SquareRootSum.lean}.
+  \item \textbf{Surgical open-conjecture portfolio (13 staged single-file PRs).}
+        Thirteen standalone conjecture files directly under \texttt{FormalConjectures/} (touching
+        zero files in \texttt{FormalConjecturesForMathlib/} and passing \texttt{lake -{-}wfail build}
+        plus all 13 repository linters) formalize core open complexity conjectures absent from
+        upstream: Log-Rank, ETH/SETH, Unique Games, Valiant $\mathsf{VP} \neq \mathsf{VNP}$, Aaronson--Ambainis,
+        Polynomial Hierarchy Infiniteness, $\mathsf{MCSP} \notin \Pclass$, Berman--Hartmanis
+        Isomorphism, $\NP \nsubseteq \mathrm{SIZE}(n^k)$, the Circuit-SAT Hypothesis,
+        $\Pclass \neq \mathsf{PSPACE}$ (via alternating polynomial-time games), Unconditional
+        $\mathrm{AM}$ Derandomization ($\mathrm{AM} \subseteq \Sigma_2^p$, $\mathrm{AM} = \NP$),
+        and Impagliazzo--Wigderson Hardness vs.\ Randomness.
+\end{enumerate}
+
+\subsection{Contributions to \texttt{lefttosolve2/open-math-agents}}
+
+The \texttt{lefttosolve2/\allowbreak open-math-agents} (LeftToSolve) repository provides an
+independent, adversarial validation target: every reduction and proof leaf must type-check against
+fixed third-party statements (\texttt{OMAStatements}/\texttt{OMAReductions}), remain under
+512~KiB with zero \texttt{sorry} and standard axioms only, and pass the repository's automated
+linter (\texttt{tools/lint.py}) and sandboxed Lean~4 checker. Our contributions span two
+verified \texttt{[batch]} submissions summarized in Table~\ref{tab:oma}:
+
+\begin{itemize}
+  \item \textbf{Merged batch PR~\#167253~\cite{OMA167253} (3 files, merged on \texttt{main}).}
+        Implements the McKay--Murray--Williams one-tape $\mathsf{MCSP}[2^{\lfloor\sqrt{n}\rfloor}]$
+        reduction \texttt{ComplexityTheory.P\_ne\_NP.R5} together with complete kernel-verified
+        proofs of both provable leaves: \texttt{R5.H1} (285~KiB, $\Pclass = \NP$ implies
+        poly($s(n)$)-space streaming $\mathsf{MCSP}$) and \texttt{R5.H2} (256~KiB, streaming
+        simulation on a deterministic 1-way input, 1-work-tape machine in $N \cdot \mathrm{poly}(s(n))$
+        steps).
+  \item \textbf{Open single-pass mega-batch PR~\#185134~\cite{OMA185134} (18 files, 25{,}005~lines).}
+        Bundles four direct zero-\texttt{sorry} proofs of open \texttt{main} leaves---most notably
+        a 5{,}355-line direct proof of \texttt{ComplexityTheory.P\_ne\_NP.R3.H2} (Oliveira--Pich--Santhanam
+        Gap-$\mathsf{MCSP}$ hardness magnification via non-uniform streaming exact $\mathsf{MCSP}[2^m]$
+        from $\NP \subseteq \Ppoly$)---together with seven classical single-level reductions and
+        verified proofs of their provable leaves, including a Hennie--Rabin/Maass block-local
+        crossing-sequence compression (\texttt{P\_ne\_NP.R5.H3.R1}+\texttt{H1}) stacked directly
+        atop our merged \texttt{R5.H3}, textbook $\Pclass \subseteq \Ppoly$ (\texttt{P\_ne\_NP.R6}+\texttt{H1}),
+        Impagliazzo--Wigderson PRG majority derandomization (\texttt{P\_eq\_BPP.R3}+\texttt{H1}),
+        K\"obler--Messner--Tor\'an (2003) many-one invariance for p-optimal proof systems and
+        $\mathsf{UP}$ downward closure, and both Square-Root Sum reductions.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Target / Benchmark & Contribution (PR) & Files & Status \\
+\midrule
+\texttt{ComplexityTheory.P\_ne\_NP.R5} & MMW 1-tape $\mathsf{MCSP}$ red.\ + \texttt{H1}/\texttt{H2} (\#167253) & 3 & Merged \\
+\texttt{ComplexityTheory.P\_ne\_NP.R3.H2} & Direct proof: OPS Gap-$\mathsf{MCSP}$ magnification (\#185134) & 1 & Open \\
+\texttt{opg-p-vs-pspace.R1.H1} & Direct proof: monomial games $\in \mathsf{PSPACE}$ (\#185134) & 1 & Open \\
+\texttt{opg-p-vs-np.R1.H1} & Direct proof: monomial verifiers $\in \NP$ (\#185134) & 1 & Open \\
+\texttt{opg-refuting-random-3sat...R2.H1} & Direct proof: \FinTM{} clause-prefix truncation (\#185134) & 1 & Open \\
+\texttt{ComplexityTheory.P\_ne\_NP.R5.H3.R1} & Crossing-sequence refutation + \texttt{H1} (\#185134) & 2 & Open \\
+\texttt{ComplexityTheory.P\_ne\_NP.R6} & $\Pclass \subseteq \Ppoly$ reduction + \texttt{H1} (\#185134) & 2 & Open \\
+\texttt{ComplexityTheory.P\_eq\_BPP.R3} & IW97 PRG majority derandomization + \texttt{H1} (\#185134) & 2 & Open \\
+\texttt{PudlakFiniteDomain.sat\_no\_p\_optimal...} & KMT03 many-one invariance + \texttt{H1} (\#185134) & 2 & Open \\
+\texttt{PudlakFiniteDomain.up\_no\_complete...} & $\mathsf{UP}$ downward closure + \texttt{H1} (\#185134) & 2 & Open \\
+\texttt{PolyTime.isPolyTime\_squareRootSum} & Two-sum reduction $(l,t)\mapsto(l,[t^2])$ + \texttt{H2} (\#185134) & 2 & Open \\
+\texttt{opg-complexity-of-square-root-sum} & Zero-radicand normalization + \texttt{H2} (\#185134) & 2 & Open \\
+\bottomrule
+\end{tabular}
+\caption{Kernel-verified contributions to \texttt{lefttosolve2/open-math-agents} (21 files total
+across merged PR~\#167253 and open single-pass \texttt{[batch]} PR~\#185134). Every entry proves
+a known theorem, classical reduction, or conditional implication; every open frontier leaf
+(\texttt{H2}/\texttt{H3}) remains explicitly unproved.}
+\label{tab:oma}
+\end{table}
+
 \paragraph{Repository links and provenance.}
 All forty-four authored modules (81{,}580~lines) together with the two Apache-2.0 base
 definition files (\texttt{BitstringEncoding.lean} and \texttt{Complexity.lean}, adapted from
 \texttt{google-deepmind/\allowbreak formal-conjectures}) are consolidated in the standalone
 Lean~4 repository \texttt{mcmorrod-web/\allowbreak lean-complexity-theory}~\cite{LeanComplexityRepo}
-(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where GitHub Actions CI verifies
-the entire library simultaneously in a single invocation of \texttt{lake -{-}wfail build} under
-Lean~v4.33.1 and Mathlib~v4.33.1 with zero warnings and zero \texttt{sorry}.
+(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where GitHub Actions CI
+(Run~\#2, commit~\texttt{9e66d99}) verifies all 46~modules simultaneously in a single invocation
+of \texttt{lake -{-}wfail build} under Lean~v4.33.1 and Mathlib~v4.33.1 with zero warnings and
+zero \texttt{sorry}.
 The straight-line circuit core (\texttt{Circuit.lean}, PR~\#8807~\cite{FC8807}) and the
 $\Pclass \subseteq \Ppoly$ proof (\texttt{PSubsetInPPoly.lean}, PR~\#8915~\cite{FC8915}),
 which directly add and prove statements in \texttt{FormalConjectures/Millennium/PvsNP.lean},
@@ -2115,8 +2230,9 @@ historical development pull requests for individual modules on
 (\#8942--\#8946~\cite{FC8942,FC8943,FC8944,FC8945,FC8946},
 \#8957--\#8961~\cite{FC8957,FC8958,FC8959,FC8960,FC8961},
 \#8968--\#8970~\cite{FC8968,FC8969,FC8970},
-\#8987--\#8992~\cite{FC8987,FC8988,FC8989,FC8990,FC8991,FC8992}, and
-\#9014--\#9021~\cite{FC9014,FC9015,FC9016,FC9017,FC9018,FC9019,FC9020,FC9021})
+\#8987--\#8992~\cite{FC8987,FC8988,FC8989,FC8990,FC8991,FC8992},
+\#9014--\#9021~\cite{FC9014,FC9015,FC9016,FC9017,FC9018,FC9019,FC9020,FC9021}, and
+\#9023--\#9027~\cite{FC9023,FC9024,FC9026,FC9027})
 were consolidated into the standalone repository to keep pure library infrastructure
 separate from \texttt{formal-conjectures}'s open-conjecture scope.
 Portions of the Lean formalization, cleanup, and manuscript drafting were carried out with AI
@@ -2887,6 +3003,46 @@ V.~Kaibel and S.~Weltge.
 T.~Rothvo\ss.
 \newblock Some $0/1$ polytopes need exponential size extended formulations.
 \newblock \emph{Mathematical Programming}, 142(1--2):255--268, 2013 (preprint 2011--2012).
+
+\bibitem{FC9023}
+P.~McMorrow.
+\newblock \emph{Aaronson--Wigderson algebrization barrier over arbitrary finite fields $\mathbb{F}_{p^e}$}
+(\texttt{feat(Computability/\allowbreak AlgebrizationBarrier)}).
+\newblock Pull Request~\#9023, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9023}.
+
+\bibitem{FC9024}
+P.~McMorrow.
+\newblock \emph{Ben-Sasson--Wigderson resolution width-size trade-off and $\mathsf{PHP}$ lower bound}
+(\texttt{feat(Computability/\allowbreak ProofComplexity)}).
+\newblock Pull Request~\#9024, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9024}.
+
+\bibitem{FC9026}
+P.~McMorrow.
+\newblock \emph{Schwartz--Zippel, LFKN Sum-Check, and interactive proof soundness}
+(\texttt{feat(Computability/\allowbreak InteractiveProofs)}).
+\newblock Pull Request~\#9026, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9026}.
+
+\bibitem{FC9027}
+P.~McMorrow.
+\newblock \emph{Abstract Sipser--G\'acs--Lautemann and Karp--Lipton over \texttt{PolyPredClass}, plus SAT self-reduction}
+(\texttt{feat(Computability/\allowbreak PolynomialHierarchy)}).
+\newblock Pull Request~\#9027, \texttt{google-deepmind/\allowbreak formal-conjectures}, 2026.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures/pull/9027}.
+
+\bibitem{OMA167253}
+P.~McMorrow.
+\newblock \emph{\texttt{[batch]} \texttt{ComplexityTheory.P\_ne\_NP.R5} and proofs of \texttt{H1} and \texttt{H2}}.
+\newblock Pull Request~\#167253 (merged), \texttt{lefttosolve2/\allowbreak open-math-agents}, 2026.
+\newblock \url{https://github.com/lefttosolve2/open-math-agents/pull/167253}.
+
+\bibitem{OMA185134}
+P.~McMorrow.
+\newblock \emph{\texttt{[batch]} 18 complexity files: \texttt{P\_ne\_NP}, \texttt{P\_eq\_BPP}, Pudl\'ak, Square-Root Sum, and \texttt{opg} leaves}.
+\newblock Pull Request~\#185134, \texttt{lefttosolve2/\allowbreak open-math-agents}, 2026.
+\newblock \url{https://github.com/lefttosolve2/open-math-agents/pull/185134}.
 
 \bibitem{LeanComplexityRepo}
 P.~McMorrow.
