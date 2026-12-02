@@ -1,8 +1,13 @@
 # Lean Complexity Theory
 
-A kernel-verified **Lean 4** (`v4.33.1`, Mathlib `v4.33.1`) library of foundational **computational complexity theory**: **33 authored modules (45,374 LoC)** compiling together under strict `lake --wfail build` with **zero `sorry`**, **zero custom axioms**, and **zero warnings**.
+[![Lean 4 Build & Verify](https://github.com/mcmorrod-web/lean-complexity-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/mcmorrod-web/lean-complexity-theory/actions/workflows/ci.yml)
+[![Lean](https://img.shields.io/badge/Lean-v4.33.1-blue.svg)](https://lean-lang.org/)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+[![Sorry](https://img.shields.io/badge/sorry-0-brightgreen.svg)](scripts/verify.sh)
 
-Highlights include the **complete $\mathsf{P}$-vs-$\mathsf{NP}$ Barrier Trinity** (Baker–Gill–Solovay **Relativization**, Razborov–Rudich **Natural Proofs**, and Aaronson–Wigderson **Algebrization**), **Ben-Sasson–Wigderson** Resolution size–width lower bounds, **Yannakakis** Extended Formulations, **Håstad–Razborov** Switching Lemma, **Smolensky** Polynomial Method, **Savitch** and **Immerman–Szelepcsényi** ($\mathsf{NL}=\mathsf{coNL}$), **LFKN Sum-Check** & **Schwartz–Zippel**, **Sipser–Gács–Lautemann** & **Karp–Lipton**, **Barrington** over $S_5$, **Ben-Or–Cleve / BCKLS** $\mathrm{SL}_3(\mathbb{F}_2)$ catalytic computing, **Impagliazzo Hardcore**, **Goldreich–Levin**, **Korten Range Avoidance**, **Karchmer–Wigderson**, **Blum Abstract Complexity**, **Hennie–Rabin** $\Omega(n^2)$ 1-tape lower bound, **Ehrenfeucht–Fraïssé**, and **Markov** negation-limited circuits.
+A kernel-verified **Lean 4** (`v4.33.1`, Mathlib `v4.33.1`) library of foundational **computational complexity theory**: **44 authored modules (81,580 LoC)** compiling together under strict `lake --wfail build` with **zero `sorry`**, **zero custom axioms**, and **zero warnings**.
+
+Highlights include the **complete 4-Barrier Tetrad of $\mathsf{P}$-vs-$\mathsf{NP}$** (Baker–Gill–Solovay **Relativization**, Razborov–Rudich **Natural Proofs**, Aaronson–Wigderson **All-Finite-Field Algebrization**, and Chen–Hirahara–Oliveira–Pich–Rajgopal–Santhanam **CHOPRS Locality Barrier** + Oliveira–Santhanam Hardness Magnification), **Ryan Williams's Non-Relativizing Algorithmic Method** (`Fast Circuit-SAT ⟹ NEXP ⊈ P/poly`, Nisan–Wigderson PRG, BFNW, IKW Easy Witness Lemma), **Impagliazzo–Wigderson (1997) Derandomization** (`E ⊈ SIZE(2^{εn}) ⟹ BPP = P`, Yao Next-Bit Test, Expander-Walk XOR Lemma, Multilinear LDE), **Hartmanis–Hopcroft (1976) Formal Oracle Independence** + **Ladner (1975)** + **Mahaney (1982)**, **Kannan (1982)** ($\Sigma_2^p \nsubseteq \mathrm{SIZE}(n^k)$) + **Kaibel–Weltge / Fiorini et al. / Rothvoß** asymmetric extended formulations, **Shamir's $\mathsf{IP} = \mathsf{PSPACE}$**, **Toda's $\mathsf{PH} \subseteq \mathsf{P}^{\#\mathsf{P}[1]}$**, **PCP Theorem Pillars** (BLR, Hadamard PCP, Dinur Gap Amplification), **Valiant's Algebraic Complexity** ($\mathsf{VP}$/$\mathsf{VNP}$, **Baur–Strassen Partial Derivative Theorem**, Bird $\det \in \mathsf{VP}$), **Full Iterated Håstad Depth-`d` $\mathsf{AC}^0 \subsetneq \mathsf{NC}^1$**, **Razborov / Alon–Boppana Monotone $\mathsf{CLIQUE}$**, **Ben-Sasson–Wigderson Resolution**, **Yannakakis Extended Formulations**, **Smolensky Polynomial Method**, **Savitch** & **Immerman–Szelepcsényi** ($\mathsf{NL}=\mathsf{coNL}$), **Barrington**, **Catalytic $\mathrm{SL}_3(\mathbb{F}_2)$**, **Impagliazzo Hardcore**, **Goldreich–Levin**, **Korten Range Avoidance**, **Karchmer–Wigderson**, **Blum Abstract Complexity**, **Hennie–Rabin**, **Ehrenfeucht–Fraïssé**, and **Markov (1957, 1963)** negation-limited circuits.
 
 > **Epistemic Hygiene Note:** Every theorem proved in this repository is a classical or previously published result in computational complexity theory (or a structural barrier / conditional implication). This repository provides verified formalization infrastructure and makes **no claim of progress** toward resolving $\mathsf{P} \stackrel{?}{=} \mathsf{NP}$.
 
@@ -19,35 +24,46 @@ lake exe cache get
 ./scripts/verify.sh
 ```
 
-`./scripts/verify.sh` checks that zero `sorry`, `admit`, or custom `axiom` declarations exist anywhere in `LeanComplexity/` or `LeanComplexity.lean`, and builds all 35 modules (`LeanComplexity.BitstringEncoding`, `LeanComplexity.Complexity`, and all 33 authored modules) with `lake --wfail build`.
+`./scripts/verify.sh` checks that zero `sorry`, `admit`, or custom `axiom` declarations exist anywhere in `LeanComplexity/` or `LeanComplexity.lean`, and builds all 46 modules (`LeanComplexity.BitstringEncoding`, `LeanComplexity.Complexity`, and all 44 authored modules) with `lake --wfail build`.
 
 ---
 
 ## Companion Paper
 
-The full companion paper — [*A Kernel-Verified Lean 4 Library for Computational Complexity Theory: The Complete P-vs-NP Barrier Trinity, Proof Complexity, Circuit Lower Bounds, and Structural Theorems*](paper/main.pdf) ([LaTeX source](paper/main.tex)) — documents the formal architecture, theorem statements, Woeginger barrier/failure-mode taxonomy, verification metrics, and related work across Lean 4, Coq/Rocq, and Isabelle/HOL.
+The full companion paper — [*A Kernel-Verified Lean 4 Library for Computational Complexity Theory*](paper/main.pdf) ([LaTeX source](paper/main.tex)) — documents the formal architecture, theorem statements, Woeginger barrier/failure-mode taxonomy, verification metrics, and related work across Lean 4, Coq/Rocq, and Isabelle/HOL.
 
 ---
 
-## Module Inventory (33 Authored Modules — 45,374 LoC)
+## Module Inventory (44 Authored Modules — 81,580 LoC)
 
-### 1. The Complete $\mathsf{P}$-vs-$\mathsf{NP}$ Barrier Trinity `[BARRIER]`
+### 1. The Complete 4-Barrier Tetrad, Oracle Independence & Non-Relativizing Breakthrough `[BARRIER]`
 | Module | Lines | Core Verified Results |
 |---|---:|---|
 | [`RelativizationBarrier.lean`](LeanComplexity/RelativizationBarrier.lean) | 2,313 | Baker–Gill–Solovay (1975) over countable `OracleTM`: $\exists A,\;\mathsf{P}^A = \mathsf{NP}^A$ and $\exists B,\;\mathsf{P}^B \neq \mathsf{NP}^B$ |
 | [`NaturalProofs.lean`](LeanComplexity/NaturalProofs.lean) | 936 | Razborov–Rudich (1994/1997) exact, approximate & asymptotic barrier; concrete `SLCircuit` Shannon largeness & MCSP non-constructivity |
-| [`AlgebrizationBarrier.lean`](LeanComplexity/AlgebrizationBarrier.lean) | 3,444 | Aaronson–Wigderson (2009) over countable algebraic oracle machines with multilinear extensions $\tilde{A}_{m,p}$: $\exists A,\;\mathsf{NP}^A \subseteq \mathsf{P}^{\tilde{A}} \wedge \mathsf{P}^{\tilde{A}} = \mathsf{NP}^{\tilde{A}}$ and $\exists B,\;\mathsf{NP}^B \nsubseteq \mathsf{P}^{\tilde{B}}$ |
+| [`AlgebrizationBarrier.lean`](LeanComplexity/AlgebrizationBarrier.lean) | 4,233 | Aaronson–Wigderson (2009) over countable algebraic oracle machines querying **all finite fields $\mathbb{F}_{p^e} \simeq \mathrm{AdjoinRoot}(f)$** (including $\mathbb{F}_4$): collapsing & separating oracles |
+| [`LocalityBarrier.lean`](LeanComplexity/LocalityBarrier.lean) | 3,052 | **CHOPRS (2020/2022) Locality Barrier** + **Oliveira–Santhanam (2018) Hardness Magnification**: unconditional zero-error `[t, 2N]`-local oracle circuit for `GapMCSP`, anti-naturalization, local-oracle robustness, and barrier impossibility |
+| [`OracleIndependence.lean`](LeanComplexity/OracleIndependence.lean) | 1,953 | **Hartmanis–Hopcroft (1976) Formal Oracle Independence** (Kleene recursion theorem + lockstep finite-patch invariance atop `RelativizationBarrier`), **Ladner's Theorem (1975)** ($\mathsf{NP}$-intermediate languages), and **Mahaney's Theorem (1982)** (no sparse $\mathsf{NP}$-complete set unless $\mathsf{P}=\mathsf{NP}$) |
+| [`WilliamsCircuitLowerBound.lean`](LeanComplexity/WilliamsCircuitLowerBound.lean) | 3,473 | **Ryan Williams (2011/2014)** Non-Relativizing Algorithmic Method: Nisan–Wigderson PRG, BFNW, IKW Easy Witness Lemma ($\mathsf{NEXP}\subseteq\mathsf{P/poly}\implies\mathsf{NEXP}=\mathsf{MA}$), exponential Žák $\mathsf{NTIME}$ hierarchy, and `Fast Circuit-SAT ⟹ NEXP ⊈ P/poly` |
 
-### 2. Proof Complexity, Interactive Proofs & Polynomial Hierarchy
+### 2. Proof Complexity, Interactive Proofs, PCP, $\mathsf{IP}=\mathsf{PSPACE}$, Polynomial Hierarchy, Toda & Derandomization
 | Module | Lines | Core Verified Results |
 |---|---:|---|
 | [`ProofComplexity.lean`](LeanComplexity/ProofComplexity.lean) | 2,813 | Ben-Sasson–Wigderson (2001) tree-like & DAG Resolution size–width trade-offs, subadditive measure $\mu$, exponential Tseitin DAG lower bound, $\mathsf{PHP}$/$\mathsf{EPHP}$ bounds, Cook–Reckhow equivalence |
-| [`InteractiveProofs.lean`](LeanComplexity/InteractiveProofs.lean) | 1,638 | Schwartz–Zippel Lemma, LFKN Sum-Check completeness & $nd/\|F\|$ soundness, $\#\mathsf{SAT}$/$\mathsf{UNSAT}$ arithmetization, positive algebrizing Sum-Check over $\tilde{A}_n$, optimal-prover recurrence |
-| [`PolynomialHierarchy.lean`](LeanComplexity/PolynomialHierarchy.lean) | 3,422 | Lautemann XOR covering + integer Chernoff amplification, Sipser–Gács–Lautemann ($\mathsf{BPP} \subseteq \Sigma_2^p \cap \Pi_2^p$), assumption-free $(2+v(s+2))$-gate SAT witness-circuit self-reduction, Karp–Lipton ($\mathsf{SAT} \in \mathsf{P/poly} \implies \mathsf{PH} = \Sigma_2^p$) |
+| [`InteractiveProofs.lean`](LeanComplexity/InteractiveProofs.lean) | 1,565 | Schwartz–Zippel (via Mathlib `schwartz_zippel_totalDegree`), LFKN Sum-Check completeness & $nd/\|F\|$ soundness, $\#\mathsf{SAT}$/$\mathsf{UNSAT}$ arithmetization, positive algebrizing Sum-Check over $\tilde{A}_n$, optimal-prover recurrence |
+| [`IPeqPSPACE.lean`](LeanComplexity/IPeqPSPACE.lean) | 2,469 | Shamir (1992) $\mathsf{IP}=\mathsf{PSPACE}$: QBF → multilinear prenex compilation, Shamir linearization $L_{x_i}$ keeping degree $\le 2$ in every round, completeness $1$ & adaptive soundness $\le 2R/\|F\|$, Bertrand prime-field instantiation ($\le 1/3$), and bounded-stack $\mathsf{IP}\subseteq\mathsf{PSPACE}$ evaluator |
+| [`PCPTheorem.lean`](LeanComplexity/PCPTheorem.lean) | 4,159 | BLR linearity testing & self-correction, Hadamard PCP ($\mathsf{NP}\subseteq\mathsf{PCP}[\mathrm{poly}(n), O(1)]$, completeness $1$ & constant soundness), Spectral Expander Mixing Lemma, Dinur (2007) quantitative gap amplification, and Gap-2CSP ↔ 2-query PCP equivalence |
+| [`PolynomialHierarchy.lean`](LeanComplexity/PolynomialHierarchy.lean) | 3,456 | Lautemann XOR covering + integer Chernoff amplification, abstract Sipser–Gács–Lautemann ($\mathsf{BPP} \subseteq \Sigma_2^p \cap \Pi_2^p$), assumption-free $(2+v(s+2))$-gate SAT witness-circuit self-reduction, abstract Karp–Lipton ($\mathsf{SAT} \in \mathsf{P/poly} \implies \mathsf{PH} = \Sigma_2^p$) |
+| [`TodaTheorem.lean`](LeanComplexity/TodaTheorem.lean) | 3,501 | Toda (1991) $\mathsf{PH} \subseteq \mathsf{BP}\cdot\oplus\mathsf{P} \subseteq \mathsf{P}^{\#\mathsf{P}[1]}$: nonnegative polynomial lifting $P(x)=3x^4+4x^3$ mod $2^{2^m}$, concrete `TodaTree` $\#\mathsf{P}$ witness algebra, amplified Valiant–Vazirani collapse, single-query $\#\mathsf{P}$ threshold extraction |
+| [`HardnessVsRandomness.lean`](LeanComplexity/HardnessVsRandomness.lean) | 5,879 | **Impagliazzo–Wigderson (1997) Derandomization**: Yao Next-Bit Test, greedy `O(log M)`-seed NW designs, Yao XOR Lemma, Expander-Walk XOR Lemma, multilinear LDE Lagrange self-correction, and `E ⊈ SIZE(2^{εn}) ⟹ BPP = P` |
 
-### 3. Non-Uniform Boolean Circuits, Switching, Polynomial Method & Extended Formulations
+### 3. Non-Uniform Boolean, Monotone, Constant-Depth, Algebraic Circuits & Extended Formulations
 | Module | Lines | Core Verified Results |
 |---|---:|---|
+| [`KannanAndAsymmetricLP.lean`](LeanComplexity/KannanAndAsymmetricLP.lean) | 2,745 | **Kannan's Theorem (1982)** ($\forall k,\;\Sigma_2^p \nsubseteq \mathrm{SIZE}(n^k)$ via Karp–Lipton + Shannon) + **Kaibel–Weltge (2015) / Fiorini et al. (2012) / Rothvoß (2012)** asymmetric extended formulation lower bounds ($\mathsf{COR}(n) \simeq \mathsf{CUT}(n+1)$, exact $(3/2)^n$ bound + counting bound) |
+| [`AC0ParityLowerBound.lean`](LeanComplexity/AC0ParityLowerBound.lean) | 2,166 | Full iterated Håstad (1986) depth-$d$ switching collapse atop `SwitchingLemma.lean`, proving explicit $2^{n^{1/(d-1)}/64}$ size lower bounds for $\mathsf{PARITY}$, $\mathsf{PARITY} \notin \mathsf{AC}^0$, and unconditional $\mathsf{AC}^0 \subsetneq \mathsf{NC}^1$ |
+| [`MonotoneCircuitClique.lean`](LeanComplexity/MonotoneCircuitClique.lean) | 2,221 | Erdős–Rado (1960) Sunflower Lemma + Razborov (1985) / Alon–Boppana (1987) Approximation Method proving explicit $2^{\Omega(n^{1/8})}$ and superpolynomial monotone DAG circuit lower bounds for $\mathsf{CLIQUE}$ |
+| [`AlgebraicComplexity.lean`](LeanComplexity/AlgebraicComplexity.lean) | 3,754 | Valiant's (1979) $\mathsf{VP}$/$\mathsf{VNP}$, Strassen homogenization, **Baur–Strassen (1983) partial derivative theorem** ($\le 5s$ size + power-sum lower bound), Ryser's formula, $\mathrm{perm} \in \mathsf{VNP}$, and division-free Bird $O(n^4)$ circuit proving $\det \in \mathsf{VP}$ |
 | [`Circuit.lean`](LeanComplexity/Circuit.lean) | 78 | Straight-line Boolean circuit core (`CircuitGate`, `InPPoly`); upstream PR `#8807` (approved on `google-deepmind/formal-conjectures`) |
 | [`PSubsetInPPoly.lean`](LeanComplexity/PSubsetInPPoly.lean) | 3,833 | $\mathsf{P} \subseteq \mathsf{P/poly}$ (Arora–Barak Theorem 6.6) via pinned `FinTM2` simulation; upstream PR `#8915` (approved on `google-deepmind/formal-conjectures`) |
 | [`CircuitLowerBound.lean`](LeanComplexity/CircuitLowerBound.lean) | 412 | Shannon counting lower bound and $\mathsf{P/poly} \neq \mathcal{P}(\{0,1\}^*)$ |

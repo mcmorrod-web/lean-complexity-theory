@@ -15,7 +15,9 @@ limitations under the License.
 -/
 module
 
+public import LeanComplexity.AC0ParityLowerBound
 public import LeanComplexity.AbstractComplexity
+public import LeanComplexity.AlgebraicComplexity
 public import LeanComplexity.AlgebrizationBarrier
 public import LeanComplexity.BPPSubsetInPPoly
 public import LeanComplexity.Barrington
@@ -29,15 +31,22 @@ public import LeanComplexity.DecisionTreeComplexity
 public import LeanComplexity.EhrenfeuchtFraisse
 public import LeanComplexity.ExtendedFormulations
 public import LeanComplexity.GoldreichLevin
+public import LeanComplexity.HardnessVsRandomness
+public import LeanComplexity.IPeqPSPACE
 public import LeanComplexity.ImpagliazzoHardcore
 public import LeanComplexity.InteractiveProofs
 public import LeanComplexity.IsolationLemma
+public import LeanComplexity.KannanAndAsymmetricLP
 public import LeanComplexity.KarchmerWigderson
 public import LeanComplexity.LeftoverHashLemma
 public import LeanComplexity.LocalNC0
+public import LeanComplexity.LocalityBarrier
+public import LeanComplexity.MonotoneCircuitClique
 public import LeanComplexity.NaturalProofs
 public import LeanComplexity.NegationLimitedCircuit
 public import LeanComplexity.OneTapeLowerBound
+public import LeanComplexity.OracleIndependence
+public import LeanComplexity.PCPTheorem
 public import LeanComplexity.PSubsetInPPoly
 public import LeanComplexity.PolynomialHierarchy
 public import LeanComplexity.PolynomialMethod
@@ -48,5 +57,7 @@ public import LeanComplexity.RelativizationBarrier
 public import LeanComplexity.SearchToDecision
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
+public import LeanComplexity.TodaTheorem
 public import LeanComplexity.ValiantVazirani
+public import LeanComplexity.WilliamsCircuitLowerBound
 public import LeanComplexity.ZakDelayedDiagonalization

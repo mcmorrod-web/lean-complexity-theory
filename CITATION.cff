@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "lean-complexity-theory: A Kernel-Verified Lean 4 Library for Computational Complexity Theory"
+message: "If you use this software or formalization in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: McMorrow
+    given-names: Patrick
+repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
+url: "https://github.com/mcmorrod-web/lean-complexity-theory"
+license: Apache-2.0
+version: "0.4.0"
+date-released: "2026-12-02"
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - computational-complexity
+  - p-vs-np-barriers
+  - locality-barrier
+  - hardness-magnification
+  - oracle-independence
+  - hardness-vs-randomness
+  - impagliazzo-wigderson
+  - kannan-theorem
+  - asymmetric-extended-formulations
+  - proof-complexity
+  - circuit-complexity
+  - interactive-proofs
+  - pcp-theorem
+  - algebraic-complexity
+  - baur-strassen
+  - williams-algorithmic-method
+  - toda-theorem
+  - shamir-theorem
+  - razborov-clique
+  - ac0-parity
