@@ -27,9 +27,12 @@ public import LeanComplexity.Circuit
 public import LeanComplexity.CircuitLowerBound
 public import LeanComplexity.CommunicationComplexity
 public import LeanComplexity.Complexity
+public import LeanComplexity.ConcretePolynomialHierarchy
+public import LeanComplexity.CookLevin
 public import LeanComplexity.DecisionTreeComplexity
 public import LeanComplexity.EhrenfeuchtFraisse
 public import LeanComplexity.ExtendedFormulations
+public import LeanComplexity.FaginTheorem
 public import LeanComplexity.GoldreichLevin
 public import LeanComplexity.HardnessVsRandomness
 public import LeanComplexity.IPeqPSPACE
@@ -55,9 +58,12 @@ public import LeanComplexity.RangeAvoidance
 public import LeanComplexity.ReachabilitySpace
 public import LeanComplexity.RelativizationBarrier
 public import LeanComplexity.SearchToDecision
+public import LeanComplexity.SmolenskyAC0p
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
+public import LeanComplexity.TimeSpaceHierarchy
 public import LeanComplexity.TodaTheorem
+public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
 public import LeanComplexity.WilliamsCircuitLowerBound
 public import LeanComplexity.ZakDelayedDiagonalization

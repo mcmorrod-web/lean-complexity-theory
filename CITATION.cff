@@ -8,14 +8,22 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "0.4.0"
-date-released: "2026-12-02"
+version: "0.5.0"
+date-released: "2026-12-03"
 keywords:
   - lean4
   - mathlib
   - formal-verification
   - computational-complexity
   - p-vs-np-barriers
+  - cook-levin
+  - karp-lipton
+  - sipser-gacs-lautemann
+  - valiant-permanent
+  - sharp-p
+  - time-space-hierarchy
+  - fagin-theorem
+  - smolensky-ac0p
   - locality-barrier
   - hardness-magnification
   - oracle-independence
