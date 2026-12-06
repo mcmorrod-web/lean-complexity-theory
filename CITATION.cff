@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "0.7.0"
+version: "0.8.0"
 date-released: "2026-12-06"
 keywords:
   - lean4
@@ -29,6 +29,9 @@ keywords:
   - oracle-independence
   - hardness-vs-randomness
   - impagliazzo-wigderson
+  - yao-one-way-functions
+  - arthur-merlin
+  - kahn-permanent
   - kannan-theorem
   - asymmetric-extended-formulations
   - proof-complexity

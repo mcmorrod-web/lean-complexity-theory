@@ -8,6 +8,6 @@ if grep -rnE '\b(sorry|admit)\b|^axiom\b' LeanComplexity LeanComplexity.lean; th
 fi
 echo "Zero sorry/admit/custom axioms found."
 
-echo "=== Building all 62 modules (60 authored + 2 base) with lake --wfail build ==="
+echo "=== Building all 65 modules (63 authored + 2 base) with lake --wfail build ==="
 lake --wfail build
 echo "ALL MODULES BUILT CLEANLY WITH ZERO ERRORS AND ZERO WARNINGS."

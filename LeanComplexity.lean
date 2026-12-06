@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import LeanComplexity.AC0ParityLowerBound
+public import LeanComplexity.AMPerfectCompleteness
 public import LeanComplexity.AbstractComplexity
 public import LeanComplexity.AlgebraicComplexity
 public import LeanComplexity.AlgebrizationBarrier
@@ -40,6 +41,7 @@ public import LeanComplexity.IPeqPSPACE
 public import LeanComplexity.ImpagliazzoHardcore
 public import LeanComplexity.InteractiveProofs
 public import LeanComplexity.IsolationLemma
+public import LeanComplexity.KahnPermanentPolarization
 public import LeanComplexity.KannanAndAsymmetricLP
 public import LeanComplexity.KarchmerWigderson
 public import LeanComplexity.LeftoverHashLemma
@@ -76,4 +78,5 @@ public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
 public import LeanComplexity.WilliamsCircuitLowerBound
 public import LeanComplexity.XorSatClustering
+public import LeanComplexity.YaoOWFAmplification
 public import LeanComplexity.ZakDelayedDiagonalization
