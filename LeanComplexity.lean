@@ -42,6 +42,7 @@ public import LeanComplexity.IsolationLemma
 public import LeanComplexity.KannanAndAsymmetricLP
 public import LeanComplexity.KarchmerWigderson
 public import LeanComplexity.LeftoverHashLemma
+public import LeanComplexity.LocalConsistency
 public import LeanComplexity.LocalNC0
 public import LeanComplexity.LocalityBarrier
 public import LeanComplexity.MonotoneCircuitClique
@@ -54,11 +55,15 @@ public import LeanComplexity.PSubsetInPPoly
 public import LeanComplexity.PolynomialHierarchy
 public import LeanComplexity.PolynomialMethod
 public import LeanComplexity.ProofComplexity
+public import LeanComplexity.PudlakProofSystemOptimal
+public import LeanComplexity.QuantumQueryLowerBounds
 public import LeanComplexity.RangeAvoidance
 public import LeanComplexity.ReachabilitySpace
 public import LeanComplexity.RelativizationBarrier
 public import LeanComplexity.SearchToDecision
 public import LeanComplexity.SmolenskyAC0p
+public import LeanComplexity.SquareRootSumReduction
+public import LeanComplexity.StableSetExtendedFormulation
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
 public import LeanComplexity.TimeSpaceHierarchy
@@ -66,4 +71,5 @@ public import LeanComplexity.TodaTheorem
 public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
 public import LeanComplexity.WilliamsCircuitLowerBound
+public import LeanComplexity.XorSatClustering
 public import LeanComplexity.ZakDelayedDiagonalization

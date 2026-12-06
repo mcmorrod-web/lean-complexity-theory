@@ -2,19 +2,20 @@
 
 > Drop this file at the root of `mcmorrod-web/lean-complexity-theory` (or symlink `CLAUDE.md -> AGENTS.md`) or paste it at the start of any Claude Code / OpenAI Codex / Cursor session.
 
-## 1. Project Snapshot (as of `v0.5.0`, 2026-12-03)
+## 1. Project Snapshot (as of `v0.6.0`, 2026-12-05)
 
 - **Standalone Library (`https://github.com/mcmorrod-web/lean-complexity-theory`)**:
-  - **Release `v0.5.0`** (`26dd9b5`, **GitHub Actions CI PASSING**): **52 Lean 4.33.1 modules** (**50 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **122,249 authored LoC**, **3,571 proved theorems/lemmas**, **46-page companion paper** (`paper/main.pdf`, 0 LaTeX warnings).
-  - Local VM also has **Module 51** (`QuantumQueryLowerBounds.lean`, 517 LoC, BBCMW polynomial method + Deutsch witness, `./scripts/verify.sh` 2,643/2,643 green) ready to bundle into `v0.6.0` (not yet pushed).
-  - Covers the complete **4-Barrier Tetrad** (Relativization, Natural Proofs, All-Finite-Field $\mathbb{F}_{p^e}$ Algebrization, CHOPRS Locality + Magnification), Concrete Cook–Levin (`SAT`/`3-SAT`), Concrete `PH`/Sipser–Gács–Lautemann/Karp–Lipton, Valiant's `#P`-complete Permanent, Concrete Time & Space Hierarchies (`P ⊊ EXP`, `L ⊊ PSPACE ⊊ EXPSPACE`), Fagin's Theorem (`NP = ∃SO`), Full Smolensky (`PARITY ∉ AC⁰[p]`), Shamir (`IP = PSPACE`), Toda (`PH ⊆ P^{#P[1]}`), PCP/Dinur, Williams `Circuit-SAT → NEXP ⊈ P/poly`, Impagliazzo–Wigderson (`E` hardness `→ BPP = P`), Hartmanis–Hopcroft/Ladner/Mahaney, Kannan & Asymmetric LP, Håstad depth-$d$ `AC⁰ ⊊ NC¹`, Razborov `CLIQUE`, Valiant `VP`/`VNP` + Baur–Strassen, and more.
+  - **Release `v0.6.0`** (staged & verified `./scripts/verify.sh` 3,255/3,255 jobs, 0 warnings, standard axioms only): **58 Lean 4.33.1 modules** (**56 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **127,047 authored LoC**, **3,656 proved theorems/lemmas**, **46-page companion paper** (`paper/main.pdf`, 0 LaTeX warnings).
+  - **Wave 11 (`v0.6.0`) +6 Authored Modules**: `QuantumQueryLowerBounds.lean` (517 LoC, BBCMW polynomial method + Deutsch witness), `StableSetExtendedFormulation.lean` (539 LoC, FMPTW concrete $2n^2$-vertex stable-set polytope barrier), `XorSatClustering.lean` (744 LoC, $\mathbb{F}_2$ Gaussian elimination + Hadamard 3-XOR clustering counterexample to Deolalikar), `LocalConsistency.lean` (503 LoC, Atserias–Dalmau $k$-consistency ↔ Resolution width + $K_4$ Tseitin barrier), `PudlakProofSystemOptimal.lean` (663 LoC, external proof for `formal-conjectures` `#9218`), and `SquareRootSumReduction.lean` (1,851 LoC, external proof for `formal-conjectures` `#9219`).
+  - Also covers the complete **4-Barrier Tetrad** (Relativization, Natural Proofs, All-Finite-Field $\mathbb{F}_{p^e}$ Algebrization, CHOPRS Locality + Magnification), Concrete Cook–Levin (`SAT`/`3-SAT`), Concrete `PH`/Sipser–Gács–Lautemann/Karp–Lipton, Valiant's `#P`-complete Permanent, Concrete Time & Space Hierarchies (`P ⊊ EXP`, `L ⊊ PSPACE ⊊ EXPSPACE`), Fagin's Theorem (`NP = ∃SO`), Full Smolensky (`PARITY ∉ AC⁰[p]`), Shamir (`IP = PSPACE`), Toda (`PH ⊆ P^{#P[1]}`), PCP/Dinur, Williams `Circuit-SAT → NEXP ⊈ P/poly`, Impagliazzo–Wigderson (`E` hardness `→ BPP = P`), Hartmanis–Hopcroft/Ladner/Mahaney, Kannan & Asymmetric LP, Håstad depth-$d$ `AC⁰ ⊊ NC¹`, Razborov `CLIQUE`, Valiant `VP`/`VNP` + Baur–Strassen, and more.
 - **DeepMind (`google-deepmind/formal-conjectures`)**:
-  - **30 open PRs** (`#8807`–`#9027` + `#9217`–`#9222`): **19 approved** by `@bocowgill` + **5 final follow-ups pushed & replied** (`#8943`, `#8969`, `#8992`, `#9023`, `#9027`, awaiting re-review for 24/24) + **6 new Wave 10 PRs open** (`#9217`–`#9219` Tier 1 direct proofs; `#9220`–`#9222` Tier 2 open conjectures).
-  - **10 earlier staged conjecture PRs** remain on the shelf in local bundles — hold until current PRs merge.
-- **LeftToSolve (`lefttosolve2/open-math-agents`)**:
+  - **19 `@bocowgill`-approved PRs** (`#8807`–`#9026`) — keep untouched.
+  - **6 Wave 10 PRs (`#9217`–`#9222`)**: `@bocowgill` reviewed all 6 on 2026-12-04 and requested keeping all 6 (`#9217`–`#9219` as pinned `formal_proof` links to `lean-complexity-theory@v0.6.0`; `#9220`–`#9222` with source/metadata alignment). All 6 updated, verified under `lake --wfail build`, and packaged in `fc_wave10_all6_reviews_bundle.tar.xz` (which also politely withdraws the 4 standalone `ForMathlib` PRs `#8969`, `#8992`, `#9023`, `#9027` with links to `lean-complexity-theory`).
+  - **10 earlier staged conjecture PRs** remain on the shelf — dedupe against `@henrykmichalewski` `#5421`–`#5430` before pushing (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis` are duplicate-free).
+- **LeftToSolve (`lefttosolve2/open-math-agents` & `lefttosolve.com`)**:
   - **Merged**: `#167253` (`ComplexityTheory.P_ne_NP.R5` + `H1` + `H2`, 3 files).
-  - **Open in queue**: `#185134` (18 files, 25,005 LoC, single-pass `[batch]`) and **`#187636`** (Wave 11: 16 files, 16,270 LoC, 603 problem pts, `0/16` competing claims): Pudlák `TFNP`, Disjoint `NP`/`coNP`, Černý $n \le 4$ + rank pruning, Separating Words, $2 \times 2$ Matrix Mortality, Exponential Knapsack, $X+Y$ Sorting.
-  - Direct SSH-signed site lane (`lefttosolve.com/api/submit`) is now live (requires adding `~/.ssh/id_ed25519.pub` to GitHub).
+  - **Wave 11 (`#187636`, 16 files, 603 pts, `0/16` competing claims)**: **LIVE RECEIPTED** via `lefttosolve.com/api/submit` (`submission a4242388768281378308aff5`, receipts `#32513`–`#32528`, `0 rejected`). SSH key is live on `github.com/mcmorrod-web.keys`.
+  - **Wave 10 (`#185134`, 18 files)**: 4 files landed on `main` via other authors; remaining **14 open files** packaged in `oma_wave10_unclaimed_submit.tar.xz` for direct site submission.
 - **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative).
 
 ---
