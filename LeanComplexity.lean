@@ -31,6 +31,7 @@ public import LeanComplexity.ConcretePolynomialHierarchy
 public import LeanComplexity.CookLevin
 public import LeanComplexity.DecisionTreeComplexity
 public import LeanComplexity.EhrenfeuchtFraisse
+public import LeanComplexity.ExactExponentialAlgorithms
 public import LeanComplexity.ExtendedFormulations
 public import LeanComplexity.FaginTheorem
 public import LeanComplexity.GoldreichLevin
@@ -59,13 +60,16 @@ public import LeanComplexity.PudlakProofSystemOptimal
 public import LeanComplexity.QuantumQueryLowerBounds
 public import LeanComplexity.RangeAvoidance
 public import LeanComplexity.ReachabilitySpace
+public import LeanComplexity.RelaxationGaps
 public import LeanComplexity.RelativizationBarrier
 public import LeanComplexity.SearchToDecision
+public import LeanComplexity.SliceFunctions
 public import LeanComplexity.SmolenskyAC0p
 public import LeanComplexity.SquareRootSumReduction
 public import LeanComplexity.StableSetExtendedFormulation
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
+public import LeanComplexity.ThresholdCircuitLowerBounds
 public import LeanComplexity.TimeSpaceHierarchy
 public import LeanComplexity.TodaTheorem
 public import LeanComplexity.ValiantSharpP

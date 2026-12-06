@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "0.6.0"
-date-released: "2026-12-05"
+version: "0.7.0"
+date-released: "2026-12-06"
 keywords:
   - lean4
   - mathlib
@@ -33,6 +33,10 @@ keywords:
   - asymmetric-extended-formulations
   - proof-complexity
   - circuit-complexity
+  - slice-functions
+  - threshold-circuits
+  - exact-exponential-algorithms
+  - relaxation-gaps
   - interactive-proofs
   - pcp-theorem
   - algebraic-complexity
