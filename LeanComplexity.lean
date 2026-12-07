@@ -26,6 +26,7 @@ public import LeanComplexity.BitstringEncoding
 public import LeanComplexity.Catalytic
 public import LeanComplexity.Circuit
 public import LeanComplexity.CircuitLowerBound
+public import LeanComplexity.CliqueHeuristicCounterexamples
 public import LeanComplexity.CommunicationComplexity
 public import LeanComplexity.Complexity
 public import LeanComplexity.ConcretePolynomialHierarchy
@@ -35,7 +36,9 @@ public import LeanComplexity.EhrenfeuchtFraisse
 public import LeanComplexity.ExactExponentialAlgorithms
 public import LeanComplexity.ExtendedFormulations
 public import LeanComplexity.FaginTheorem
+public import LeanComplexity.FineGrainedComplexity
 public import LeanComplexity.GoldreichLevin
+public import LeanComplexity.GoldwasserSipser
 public import LeanComplexity.HardnessVsRandomness
 public import LeanComplexity.IPeqPSPACE
 public import LeanComplexity.ImpagliazzoHardcore
@@ -55,6 +58,7 @@ public import LeanComplexity.OneTapeLowerBound
 public import LeanComplexity.OracleIndependence
 public import LeanComplexity.PCPTheorem
 public import LeanComplexity.PSubsetInPPoly
+public import LeanComplexity.PolynomialCalculusColoring
 public import LeanComplexity.PolynomialHierarchy
 public import LeanComplexity.PolynomialMethod
 public import LeanComplexity.ProofComplexity
@@ -64,6 +68,7 @@ public import LeanComplexity.RangeAvoidance
 public import LeanComplexity.ReachabilitySpace
 public import LeanComplexity.RelaxationGaps
 public import LeanComplexity.RelativizationBarrier
+public import LeanComplexity.SchaeferDichotomy
 public import LeanComplexity.SearchToDecision
 public import LeanComplexity.SliceFunctions
 public import LeanComplexity.SmolenskyAC0p
@@ -71,11 +76,14 @@ public import LeanComplexity.SquareRootSumReduction
 public import LeanComplexity.StableSetExtendedFormulation
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
+public import LeanComplexity.TSPExtendedFormulation
+public import LeanComplexity.TardosMonotoneGap
 public import LeanComplexity.ThresholdCircuitLowerBounds
 public import LeanComplexity.TimeSpaceHierarchy
 public import LeanComplexity.TodaTheorem
 public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
+public import LeanComplexity.WeisfeilerLemanCFI
 public import LeanComplexity.WilliamsCircuitLowerBound
 public import LeanComplexity.XorSatClustering
 public import LeanComplexity.YaoOWFAmplification

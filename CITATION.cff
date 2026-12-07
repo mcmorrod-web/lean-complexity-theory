@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "0.8.0"
-date-released: "2026-12-06"
+version: "1.0.0"
+date-released: "2026-12-07"
 keywords:
   - lean4
   - mathlib
@@ -31,6 +31,14 @@ keywords:
   - impagliazzo-wigderson
   - yao-one-way-functions
   - arthur-merlin
+  - goldwasser-sipser
+  - weisfeiler-leman
+  - schaefer-dichotomy
+  - fine-grained-complexity
+  - tardos-monotone-gap
+  - tsp-extended-formulations
+  - clique-heuristics
+  - polynomial-calculus
   - kahn-permanent
   - kannan-theorem
   - asymmetric-extended-formulations

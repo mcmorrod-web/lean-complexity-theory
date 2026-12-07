@@ -18,7 +18,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={The Complete P-vs.-NP Four-Barrier Tetrad, Algorithmic Lower Bounds, and Structural Complexity in Lean 4: A 63-Module Verified Library},
+  pdftitle={The Complete P-vs.-NP Four-Barrier Tetrad, Algorithmic Lower Bounds, and Structural Complexity in Lean 4: A 67-Module Verified Library},
   pdfauthor={Patrick McMorrow}
 }
 
@@ -57,8 +57,8 @@
 
 \title{\textbf{The Complete $\Pclass$-vs.-$\NP$ Four-Barrier Tetrad, Algorithmic Lower Bounds,\\
 and Structural Complexity in Lean~4:\\
-A 63-Module Verified Library from Cook--Levin, Hierarchies, Fagin, and Valiant\\
-to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Yao OWF, and $\mathsf{AM}$}}
+A 71-Module Verified Library from Cook--Levin, Hierarchies, Fagin, and Valiant\\
+to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Tardos, Concrete TSP EF, and Polynomial Calculus}}
 
 \author{Patrick McMorrow}
 \date{December 2026}
@@ -67,26 +67,41 @@ to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Yao OW
 \maketitle
 
 \begin{abstract}
-We present a kernel-checked Lean~4 library formalizing sixty-two foundational theorem
-families across sixty-three authored modules spanning the \emph{complete four-barrier tetrad} of
+We present a kernel-checked Lean~4 library formalizing seventy foundational theorem
+families across seventy-one authored modules spanning the \emph{complete four-barrier tetrad} of
 $\Pclass$-versus-$\NP$ (relativization, Natural Proofs, all-finite-field algebrization, and the
-CHOPRS locality barrier with hardness magnification), the \emph{concrete Cook--Levin theorem}
-($\mathsf{SAT}$ and $3\text{-}\mathsf{SAT}$ $\NP$-completeness for \FinTM{}), \emph{concrete
-Sipser--G\'acs--Lautemann and Karp--Lipton} over \FinTM{}, \emph{Valiant's $\#\Pclass$-completeness
-of the permanent} and \emph{Kahn's permanent cubic-ideal polarization}, \emph{concrete deterministic
-time and space hierarchy theorems} ($\Pclass \subsetneq \mathsf{EXP}$, $\mathsf{L} \subsetneq
-\mathsf{PSPACE} \subsetneq \mathsf{EXPSPACE}$), \emph{Fagin's theorem} ($\NP = \exists\mathsf{SO}$,
-$\mathsf{coNP} = \forall\mathsf{SO}$), \emph{full end-to-end Razborov--Smolensky}
-($\mathsf{PARITY} \notin \mathsf{AC}^0[p]$, $\mathsf{AC}^0[2] \nsubseteq \mathsf{AC}^0[p]$),
-\emph{Yao's weak-to-strong one-way function amplification}, \emph{FGMZS $\mathsf{AM}$ perfect
-completeness} ($\mathsf{AM} \subseteq \Pi_2^p$), \emph{HMPST depth-$2$ threshold circuit lower
-bounds} ($\mathsf{IP}_2 \notin \mathsf{MAJ} \circ \mathsf{THR}$), \emph{Berkowitz--Wegener slice
-transfer}, \emph{BBCMW quantum query polynomial bounds}, \emph{exact exponential algorithms}
-(Held--Karp TSP, Horowitz--Sahni Subset-Sum, Bellman pseudo-polynomial trap), \emph{LP/SDP
-integrality gaps} (SAT-LP, Vertex Cover, Goemans--Williamson $C_5$ SDP), \emph{Atserias--Dalmau
-local consistency} and \emph{XORSAT clustering}, \emph{Ryan Williams's non-relativizing
-algorithmic method} ($\mathsf{Circuit\text{-}SAT}$ speedup $\implies \mathsf{NEXP} \nsubseteq
-\Ppoly$), Impagliazzo--Wigderson derandomization ($\mathsf{E} \nsubseteq
+CHOPRS locality barrier with hardness magnification), \emph{Tardos's exponential monotone-vs-general
+circuit gap} (Lov\'asz $\vartheta$ sandwich, exact $\bar{\vartheta}(C_5) = \sqrt{5}$, and
+$2^{\Omega(n^{1/8})}$ lower bounds for all clique-vs-coloring separators), \emph{FMPTW concrete
+$\mathsf{ATSP}(K_N)$ and symmetric $\mathsf{TSP}(K_{3N})$ extended-formulation lower bounds}
+($3^n \le 2^n \cdot \mathrm{xc}$ over all Hamiltonian cycles of $K_{3N}$), \emph{algebraic proof
+complexity in Polynomial Calculus over $\mathbb{F}_3$} ($K_4$ degree-$3$ refutation, Haj\'os
+degree accounting, kernel-checked degree-$1$ transfer $x_v \mapsto y_{v,1} - y_{v,2}$ to
+Lauria--Nordstr\"om $0/1$ PC, and generalized Mycielskian non-$3$-colorability), \emph{unbounded-gap
+graph heuristic counterexamples and the hypohamiltonian Petersen barrier}, the \emph{concrete
+Cook--Levin theorem} ($\mathsf{SAT}$ and $3\text{-}\mathsf{SAT}$ $\NP$-completeness for \FinTM{}),
+\emph{concrete Sipser--G\'acs--Lautemann and Karp--Lipton} over \FinTM{}, \emph{Valiant's
+$\#\Pclass$-completeness of the permanent} and \emph{Kahn's permanent cubic-ideal polarization},
+\emph{concrete deterministic time and space hierarchy theorems} ($\Pclass \subsetneq \mathsf{EXP}$,
+$\mathsf{L} \subsetneq \mathsf{PSPACE} \subsetneq \mathsf{EXPSPACE}$), \emph{Fagin's theorem}
+($\NP = \exists\mathsf{SO}$, $\mathsf{coNP} = \forall\mathsf{SO}$), \emph{full end-to-end
+Razborov--Smolensky} ($\mathsf{PARITY} \notin \mathsf{AC}^0[p]$, $\mathsf{AC}^0[2] \nsubseteq
+\mathsf{AC}^0[p]$),
+\emph{Goldwasser--Sipser private-to-public coins ($\mathsf{GNI} \in \mathsf{AM}$) and Babai's
+$\mathsf{MA} \subseteq \mathsf{AM}$}, \emph{1-WL color refinement and the Cai--F\"urer--Immerman
+Graph Isomorphism barrier}, \emph{Schaefer's Boolean CSP dichotomy} (all six polymorphism-closed
+tractable solvers plus linear-size $3\text{-}\mathsf{SAT} \le_p \text{1-in-3 SAT}$ and
+$\mathsf{NAE\text{-}3SAT}$), \emph{fine-grained complexity} (Williams's $\mathsf{SETH} \to
+\mathsf{OV}$, Roditty--Vassilevska Williams's $\mathsf{OV} \to \text{Diameter } 2 \text{ vs.\ } 3$,
+and the IPZ sparsification tree core), \emph{Yao's weak-to-strong one-way function amplification},
+\emph{FGMZS $\mathsf{AM}$ perfect completeness} ($\mathsf{AM} \subseteq \Pi_2^p$), \emph{HMPST
+depth-$2$ threshold circuit lower bounds} ($\mathsf{IP}_2 \notin \mathsf{MAJ} \circ \mathsf{THR}$),
+\emph{Berkowitz--Wegener slice transfer}, \emph{BBCMW quantum query polynomial bounds}, \emph{exact
+exponential algorithms} (Held--Karp TSP, Horowitz--Sahni Subset-Sum, Bellman pseudo-polynomial
+trap), \emph{LP/SDP integrality gaps} (SAT-LP, Vertex Cover, Goemans--Williamson $C_5$ SDP),
+\emph{Atserias--Dalmau local consistency} and \emph{XORSAT clustering}, \emph{Ryan Williams's
+non-relativizing algorithmic method} ($\mathsf{Circuit\text{-}SAT}$ speedup $\implies
+\mathsf{NEXP} \nsubseteq \Ppoly$), Impagliazzo--Wigderson derandomization ($\mathsf{E} \nsubseteq
 \mathrm{SIZE}(2^{\varepsilon n}) \implies \BPP = \Pclass$), Hartmanis--Hopcroft formal oracle
 independence, Ladner and Mahaney theorems, Kannan's $\Sigma_2^p \nsubseteq \mathrm{SIZE}(n^k)$
 and asymmetric/stable-set extended-formulation lower bounds (Kaibel--Weltge, Fiorini et~al.,
@@ -305,20 +320,55 @@ Turing machine model (\FinTM{}), and Mathlib's partial recursive code numbering
   \item Kahn's permanent cubic-ideal polarization theorem over arbitrary integral domains
         (covering both $\mathrm{char}(R) = 2$ via $\mathrm{perm} = \det$ and
         $\mathrm{char}(R) \neq 2$ via the $2 \cdot \mathrm{perm}$ ideal) with an explicit
-        $2 \times 2$ Hadamard matrix witness.
+        $2 \times 2$ Hadamard matrix witness,
+  \item Goldwasser--Sipser (1986) private-to-public coin simulation (pairwise-independent
+        \texttt{AffineHash} Bonferroni set lower-bound protocol, genuine $r$-blind
+        \texttt{PrivateCoinIP2} for Graph Non-Isomorphism with completeness~$1$ and soundness~$1/2$,
+        and Orbit--Stabilizer $\mathsf{GNI} \in \mathsf{AM}$) together with Babai's (1985)
+        $\mathsf{MA} \subseteq \mathsf{AM}$ collapse,
+  \item 1-dimensional Weisfeiler--Leman color refinement (isomorphism invariance, regular-graph
+        collapse, $C_6$ vs.\ $K_3 \sqcup K_3$) and the Cai--F\"urer--Immerman (1992) parity-gadget
+        Graph Isomorphism barrier (twist invariance, single-vertex/edge local indistinguishability,
+        uncolored 3-regular separation, and a 40-vertex $K_4$ CFI witness),
+  \item Schaefer's (1978) Boolean CSP dichotomy: all six polymorphism-closed polynomial-time
+        solvers (0-valid, 1-valid, Horn, Dual-Horn, Baker--Pixley 2-SAT Bijunctive, and
+        Affine/XOR atop \texttt{XorSatClustering.lean}) alongside linear-size reductions
+        $3\text{-}\mathsf{SAT} \le_p \text{1-in-3 SAT}$ and $\mathsf{NAE\text{-}3SAT}$, and
+  \item fine-grained complexity lower bounds: Williams's (2005) Split-and-List reduction
+        $\mathsf{SETH} \to \mathsf{OV}$ ($N^{2-\delta} \mapsto 2^{(1-\delta/2)n}$),
+        Roditty--Vassilevska Williams's (2013) sparse $\mathsf{OV} \to \text{Graph Diameter }
+        2 \text{ vs.\ } 3$ barrier, and the Impagliazzo--Paturi--Zane (2001) sparsification tree
+        core,
+  \item Tardos's (1988) exponential monotone-vs-general circuit gap: Lov\'asz $\vartheta$ sandwich
+        ($\omega \le \bar{\vartheta} \le \chi$), product inequality $n \le \vartheta \cdot \bar{\vartheta}$,
+        exact $3$D umbrella $\bar{\vartheta}(C_5) = \sqrt{5}$, and $2^{\Omega(n^{1/8})}$ monotone
+        circuit lower bounds for every clique-vs-coloring separator,
+  \item Fiorini--Massar--Pokutta--Tiwary--de~Wolf (2012, \S 5) concrete $\mathsf{ATSP}(K_N)$ and
+        symmetric $\mathsf{TSP}(K_{3N})$ extended-formulation lower bounds ($3^n \le 2^n \cdot
+        \mathrm{xc}$ over all Hamiltonian cycles of $K_N$ and $K_{3N}$ with $3N = O(n^2)$),
+  \item unbounded-gap graph heuristic counterexample families (max-degree Clique, min-degree
+        core-peeling Clique, min-degree MIS, connected $t$-swap local-search Clique, and
+        Chv\'atal--Johnson harmonic greedy Vertex Cover) plus algebraic non-Hamiltonicity of the
+        3-regular, girth-5, 2-factor-admitting, hypohamiltonian Petersen graph, and
+  \item algebraic proof complexity for $3$-coloring in Polynomial Calculus over $\mathbb{F}_3$:
+        exact degree-$3$ $K_4$ refutation, Haj\'os join degree accounting + Moser spindle,
+        kernel-checked degree-$1$ substitution transfer $x_v \mapsto y_{v,1} - y_{v,2}$ to
+        Lauria--Nordstr\"om's (2023) $0/1$ encoding (closing the characteristic-$3$ gap), and
+        generalized Mycielskian non-$3$-colorability instantiating the 22-vertex, 42-edge
+        $M_3(C_7)$ witness.
 \end{enumerate}
-All sixty-three authored modules (144{,}624~lines, 4{,}219 proved theorems/lemmas, plus two
+All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas, plus two
 Apache-2.0 base definition files adapted from \texttt{google-deepmind/\allowbreak
 formal-conjectures}) are consolidated in the self-contained repository \texttt{mcmorrod-web/\allowbreak
-lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v0.8.0}), where all 65~modules
+lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v1.0.0}), where all 73~modules
 build together in a single invocation of \texttt{lake -{-}wfail build} on Lean~v4.33.1 with zero
 warnings, zero \texttt{sorry}, and only standard Lean axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}; our main catalytic simulation theorem omits
 \texttt{Classical.choice}, and Ehrenfeucht--Fra\"iss\'e soundness depends only on \texttt{propext}).
-Nineteen foundational modules targeting \texttt{google-deepmind/\allowbreak formal-conjectures}
+Twenty-four foundational modules and proof PRs targeting \texttt{google-deepmind/\allowbreak formal-conjectures}
 (\#8807, \#8915, \#8942, \#8944--\#8946, \#8957--\#8961, \#8968, \#8970, \#8987, \#8989--\#8991,
-\#9024, and \#9026) have received reviewer approval, alongside six Wave~10 PRs (\#9217--\#9222) and
-active verified submissions on \texttt{lefttosolve2/\allowbreak open-math-agents}.
+\#9024, \#9026, \#9217--\#9220, and \#9222) have received reviewer approval, alongside active
+verified submissions on \texttt{lefttosolve2/\allowbreak open-math-agents}.
 Every theorem proved here is a classical or previously published result; this work contributes
 verified formalization infrastructure and makes no progress toward $\Pclass \neq \NP$.
 \end{abstract}
@@ -423,12 +473,14 @@ surfaces concrete formalization subtleties that are typically glossed over on pa
         CHOPRS locality barrier).
 \end{itemize}
 
-This paper documents a unified sixty-three-module Lean~4 formalization spanning the classical
+This paper documents a unified seventy-one-module Lean~4 formalization spanning the classical
 complexity spine, concrete Cook--Levin and hierarchy theorems, descriptive and counting
-complexity, circuit, threshold, slice, quantum-query, and algebraic lower bounds, cryptographic
-amplification, exact exponential algorithms and LP/SDP relaxation gaps, interactive proofs and
-derandomization, and all four modern barriers without altering any upstream complexity definition
-in \texttt{formal-conjectures}. We reiterate that every theorem proved here is classical or
+complexity, circuit, monotone, threshold, slice, quantum-query, and algebraic lower bounds,
+algebraic and propositional proof complexity, cryptographic amplification, exact exponential and
+fine-grained complexity, Boolean CSP dichotomy, Graph Isomorphism and graph-heuristic barriers,
+concrete $\mathsf{STAB}$/$\mathsf{TSP}$ extended formulations and LP/SDP relaxation gaps,
+interactive proofs and derandomization, and all four modern barriers without altering any upstream
+complexity definition in \texttt{formal-conjectures}. We reiterate that every theorem proved here is classical or
 previously published; this work provides reusable verified complexity infrastructure rather
 than new separations or progress toward $\Pclass \neq \NP$.
 
@@ -2093,12 +2145,12 @@ bound (\nolinkurl{smolensky_ac0p_size_lower_bound}, $p^{\Omega(n^{1/(2d)})}$),
 \nolinkurl{AC02_not_subset_AC0p} ($\mathsf{AC}^0[2] \nsubseteq \mathsf{AC}^0[p]$ for every odd
 prime~$p$).
 
-\section{Waves~11--13 Extensions: Quantum Queries, Slice and Threshold Lower Bounds, Relaxation Gaps, Yao Amplification, and \texorpdfstring{$\mathsf{AM}$}{AM} Perfect Completeness}
+\section{Waves~11--15 Extensions: Quantum Queries, Threshold and Slice Bounds, Yao Amplification, \texorpdfstring{$\mathsf{AM}/\mathsf{GNI}$}{AM/GNI}, CFI, Schaefer, Fine-Grained \texorpdfstring{$\mathsf{SETH}$}{SETH}, Tardos, Concrete TSP EF, and Polynomial Calculus}
 
 To extend our library across the remaining recurring themes in Woeginger's archive and upstream
 complexity benchmarks while keeping every module self-contained under \texttt{lake -{-}wfail build},
-Waves~11--13 (\texttt{v0.6.0}--\texttt{v0.8.0}) add thirteen authored modules totaling 22{,}375
-lines and 648 proved theorems/lemmas.
+Waves~11--15 (\texttt{v0.6.0}--\texttt{v1.0.0}) add twenty-one authored modules totaling 40{,}690
+lines and 1{,}463 proved theorems/lemmas.
 
 \paragraph{Wave~11 (\texttt{v0.6.0}): Quantum Queries, Concrete Stable-Set EF, XORSAT Clustering, Local Consistency, and Upstream Reductions.}
 \begin{itemize}
@@ -2180,6 +2232,85 @@ lines and 648 proved theorems/lemmas.
         every $k \times k$ minor of $A^3$ vanishes (handling both $\mathrm{char}(R) = 2$ via
         $\mathrm{perm} = \det$ and $\mathrm{char}(R) \neq 2$ via the $2 \cdot \mathrm{perm}$
         ideal), together with a concrete $2 \times 2$ Hadamard matrix witness.
+\end{itemize}
+
+\paragraph{Wave~14 (\texttt{v0.9.0}): Goldwasser--Sipser ($\mathsf{GNI} \in \mathsf{AM}$), 1-WL/CFI GI Barrier, Schaefer CSP Dichotomy, and Fine-Grained Complexity.}
+\begin{itemize}
+  \item \texttt{GoldwasserSipser.lean} (2{,}145~lines) mechanizes the Goldwasser--Sipser (1986)
+        Set Lower-Bound Protocol~\cite{GoldwasserSipser1986} (pairwise-independent
+        \texttt{AffineHash} Bonferroni inclusion--exclusion, $4$-fold product $+$ $6$-fold OR
+        amplification to $\ge 2/3$ vs.\ $\le 1/3$), genuine $r$-blind 1-round private-coin
+        $\mathsf{IP}[2]$ for Graph Non-Isomorphism (\nolinkurl{gni_private_coin_ip2}: completeness
+        $1$, exact soundness $1/2$ against all $r$-blind provers), Orbit--Stabilizer
+        $\mathsf{GNI} \in \mathsf{AM}$ (\nolinkurl{gni_in_am}, $|S(G_0,G_1)| = 2n!$ vs.\ $n!$),
+        and Babai's (1985) $\mathsf{MA} \subseteq \mathsf{AM}$ collapse~\cite{Babai1985}
+        (\nolinkurl{ma_subset_am} via $O(\log |W|)$ majority trials), with concrete $n=3$ GNI,
+        $2\times 2$ hash, and $\mathsf{MA}$ witnesses.
+  \item \texttt{WeisfeilerLemanCFI.lean} (2{,}335~lines) formalizes 1-dimensional
+        Weisfeiler--Leman color refinement (isomorphism invariance, regular-graph collapse,
+        concrete $C_6$ vs.\ $K_3 \sqcup K_3$ separation) and the Cai--F\"urer--Immerman (1992)
+        Graph Isomorphism barrier~\cite{CFI1992} (Woeginger~\#39): general CFI parity gadgets,
+        twist invariance on connected graphs, single-vertex and single-edge local
+        indistinguishability (\nolinkurl{cfi_local_iso}, \nolinkurl{cfi_local_iso_deleteEdge}),
+        uncolored 3-regular separation (\nolinkurl{cfi_not_iso_of_ne_parity_three_regular}), and
+        a 40-vertex $K_4$ CFI witness (\nolinkurl{cfi_even_not_iso_odd}).
+  \item \texttt{SchaeferDichotomy.lean} (3{,}469~lines) proves the tractable half and canonical
+        NP-hard reductions of Schaefer's (1978) Boolean CSP dichotomy~\cite{Schaefer1978}: all six
+        polymorphism-closed polynomial-time deciders (0-valid, 1-valid, Horn, Dual-Horn,
+        Baker--Pixley 2-SAT Bijunctive, and Affine/XOR atop \texttt{XorSatClustering.lean})
+        unified in \nolinkurl{schaefer_tractable_solver}, paired with non-Schaefer proofs and
+        linear-size reductions $3\text{-}\mathsf{SAT} \le_p \text{1-in-3 SAT}$ and
+        $\mathsf{NAE\text{-}3SAT}$ plus eight concrete witnesses.
+  \item \texttt{FineGrainedComplexity.lean} (1{,}772~lines) formalizes Williams's (2005)
+        Split-and-List reduction $\mathsf{SETH} \to \mathsf{OV}$~\cite{Williams2005}
+        (\nolinkurl{seth_implies_ov_lb}: $N^{2-\delta}\mathrm{poly}(d) \mapsto
+        2^{(1-\delta/2)n}\mathrm{poly}(m)$), Roditty--Vassilevska Williams's (2013) sparse
+        $\mathsf{OV} \to \text{Graph Diameter } 2 \text{ vs.\ } 3$
+        barrier~\cite{RodittyWilliams2013} (\nolinkurl{ovh_implies_diameter_lb}, $O(Nd)$ edges),
+        and the Impagliazzo--Paturi--Zane (2001) sparsification tree core~\cite{IPZ2001}
+        (\nolinkurl{ipz_branching_sound}, \nolinkurl{sparsification_tree_leaves}), with concrete
+        $n=4, m=3$ witnesses.
+\end{itemize}
+
+\paragraph{Wave~15 (\texttt{v1.0.0}): Tardos Monotone Gap, Concrete $\mathsf{ATSP}/\mathsf{TSP}$ Extended Formulations, Graph Heuristic Counterexamples, and Polynomial Calculus over $\mathbb{F}_3$.}
+\begin{itemize}
+  \item \texttt{TardosMonotoneGap.lean} (1{,}508~lines, 78 theorems) mechanizes Tardos's (1988)
+        exponential monotone-vs-general circuit gap~\cite{Tardos1988} atop
+        \texttt{MonotoneCircuitClique.lean}: Lov\'asz's (1979) orthonormal-representation
+        $\vartheta$-function~\cite{Lovasz1979}, the sandwich theorem
+        $\omega(G) \le \bar{\vartheta}(G) \le \chi(G)$ (\nolinkurl{lovasz_sandwich}), the product
+        bound $n \le \vartheta(G)\cdot\bar{\vartheta}(G)$ (\nolinkurl{card_le_lovaszTheta_mul_thetaBar}),
+        an explicit $3$D radical umbrella proving $\bar{\vartheta}(C_5) = \sqrt{5}$ with strict
+        sandwich $2 < \bar{\vartheta}(C_5) < 3$ (\nolinkurl{thetaBar_cycle5_eq_sqrt5}), and a
+        general $2^{\Omega(n^{1/8})}$ monotone circuit lower bound for every clique-vs-coloring
+        separator (\nolinkurl{monotone_circuit_lb_of_separates}, \nolinkurl{tardos_monotone_circuit_lb}).
+  \item \texttt{TSPExtendedFormulation.lean} (2{,}296~lines, 111 theorems) completes the concrete
+        Fiorini--Massar--Pokutta--Tiwary--de~Wolf (2012, \S 5) extended-formulation lower
+        bounds~\cite{FioriniEtAl2012,KaibelWeltge2015} for both $\mathsf{ATSP}(K_N)$ and symmetric
+        $\mathsf{TSP}(K_{3N})$ atop \texttt{StableSetExtendedFormulation.lean}: a Karp-buffer
+        directed rail graph $D_n$ ($N = 55n^2 - 42n + 3$) and $3$-vertex undirected expansion $H_n$
+        ($3N = 165n^2 - 126n + 9$), penalized valid inequalities over \emph{all} Hamiltonian cycles
+        of $K_N$ and $K_{3N}$ (\nolinkurl{atsp_valid}, \nolinkurl{tsp_valid}), exact correlation
+        submatrix embeddings, and $3^n \le 2^n \cdot \mathrm{xc}$ (\nolinkurl{atsp_xc_ge_graph},
+        \nolinkurl{tsp_xc_ge_quadratic}) with concrete $n=0,1,2$ ($K_{417}$/$K_{139}$) witnesses.
+  \item \texttt{CliqueHeuristicCounterexamples.lean} (2{,}777~lines, 87 theorems) formalizes
+        parametric unbounded-gap counterexample families (over arbitrary tie-breaking rules) for
+        max-degree greedy Clique ($2$ vs.\ $k$), min-degree/core-peeling Clique ($K_{k,k} \sqcup K_k$,
+        $2$ vs.\ $k$), min-degree greedy MIS ($2$ vs.\ $d$), connected $t$-swap local-search Clique
+        ($t+1$ vs.\ $k$), and Chv\'atal--Johnson harmonic greedy Vertex Cover~\cite{Chvatal1979}
+        (ratio $\ge C$ for every $C \in \mathbb{N}$), together with an algebraic non-Hamiltonicity
+        proof for the $3$-regular, girth-$5$, $2$-factor-admitting, hypohamiltonian Petersen
+        graph~\cite{Petersen1898} (\nolinkurl{petersen_hamiltonian_heuristic_barrier}).
+  \item \texttt{PolynomialCalculusColoring.lean} (2{,}013~lines, 87 theorems) initiates algebraic
+        proof complexity for $3$-coloring in Polynomial Calculus over $\mathbb{F}_3$~\cite{CEI1996}:
+        soundness, exact degree-$3$ $K_4$ refutation (\nolinkurl{pc1_K4_deg3}), graph homomorphism
+        invariance and Haj\'os~\cite{Hajos1961} join degree accounting with a 7-vertex Moser spindle
+        witness, a kernel-checked proof of the degree-$1$ substitution $x_v \mapsto y_{v,1} - y_{v,2}$
+        transferring every degree-$D$ ($D \ge 3$) $1$-variable $\mathbb{F}_3$ PC refutation to the
+        $0/1$ encoding of Lauria--Nordstr\"om~\cite{LauriaNordstrom2023} (\nolinkurl{pc1_to_pc01_transfer},
+        closing the characteristic-$3$ gap), and generalized Mycielskian~\cite{Stiebitz1985}
+        non-$3$-colorability (\nolinkurl{generalizedMyc_not_threeColorable}) instantiating the
+        22-vertex, 42-edge $M_3(C_7)$ witness (\nolinkurl{a395Graph_not_threeColorable}).
 \end{itemize}
 
 \subsection{Barriers and Failure-Mode Taxonomy (\texorpdfstring{Woeginger's $\Pclass$-vs.-$\NP$}{Woeginger's P-vs-NP} Archive)}
@@ -2321,12 +2452,12 @@ generalized sum-check protocol in Isabelle/HOL.
 
 \section{Artifacts and Verification}
 
-All sixty-three authored modules (144{,}624~lines, 4{,}219 proved theorems/lemmas, plus two
-Apache-2.0 base definition files = 65 total modules) build simultaneously in a single invocation of
+All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas, plus two
+Apache-2.0 base definition files = 73 total modules) build simultaneously in a single invocation of
 \texttt{lake -{-}wfail build} on Lean~v4.33.1 and Mathlib~v4.33.1 under strict CI settings
 (\texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, module system enabled,
 zero \texttt{sorry}, zero custom axioms), verified via \texttt{./scripts/verify.sh}
-(3{,}264/3{,}264 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
+(3{,}278/3{,}278 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
 summarize every authored module and its kernel axiom footprint.
 
 \begin{table}[ht]
@@ -2432,14 +2563,24 @@ Yao Weak-to-Strong OWF Amplification & \texttt{YaoOWFAmplification.lean} & 7{,}4
 FGMZS $\mathsf{AM}$ Perfect Completeness & \texttt{AMPerfectCompleteness.lean} & 4{,}943 & 13 & Standard 3 \\
 Kahn Permanent Cubic-Ideal Polarization & \texttt{KahnPermanentPolarization.lean} & 487 & 13 & Standard 3 \\
 \midrule
-\textbf{Combined Library (\texttt{v0.8.0})} & \textbf{63 authored modules (65 total)} & \textbf{144{,}624} & \textbf{1--13} & \textbf{4{,}219 thms} \\
+Goldwasser--Sipser ($\mathsf{GNI}\in\mathsf{AM}$) / Babai & \texttt{GoldwasserSipser.lean} & 2{,}145 & 14 & Standard 3 \\
+1-WL Color Refinement \& CFI GI Barrier & \texttt{WeisfeilerLemanCFI.lean} & 2{,}335 & 14 & Standard 3 \\
+Schaefer Boolean CSP Dichotomy & \texttt{SchaeferDichotomy.lean} & 3{,}469 & 14 & Standard 3 \\
+Fine-Grained $\mathsf{SETH}\to\mathsf{OV}\to\text{Diam}$ / IPZ & \texttt{FineGrainedComplexity.lean} & 1{,}772 & 14 & Standard 3 \\
+\midrule
+Tardos Monotone Gap \& Lov\'asz $\vartheta$ & \texttt{TardosMonotoneGap.lean} & 1{,}508 & 15 & Standard 3 \\
+FMPTW Concrete $\mathsf{ATSP}$/$\mathsf{TSP}$ EF & \texttt{TSPExtendedFormulation.lean} & 2{,}296 & 15 & Standard 3 \\
+Clique/VC/Petersen Heuristic Barriers & \texttt{CliqueHeuristicCounterexamples.lean} & 2{,}777 & 15 & Standard 3 \\
+Polynomial Calculus ($\mathbb{F}_3$) / Mycielskian & \texttt{PolynomialCalculusColoring.lean} & 2{,}013 & 15 & Standard 3 \\
+\midrule
+\textbf{Combined Library (\texttt{v1.0.0})} & \textbf{71 authored modules (73 total)} & \textbf{162{,}939} & \textbf{1--15} & \textbf{5{,}035 thms} \\
 \bottomrule
 \end{tabular}
-\caption{Waves~11--13 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
-(13 authored modules, 22{,}375~lines, 648 proved theorems/lemmas), bringing the unified library
-(\texttt{v0.8.0}) to 63 authored modules (65 total with 2 base files), 144{,}624~authored lines,
-and 4{,}219 proved theorems/lemmas. Every module builds together with zero warnings under
-\texttt{lake -{-}wfail build} (3{,}264/3{,}264 jobs) and zero \texttt{sorry}.}
+\caption{Waves~11--15 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
+(21 authored modules, 40{,}690~lines, 1{,}463 proved theorems/lemmas), bringing the unified library
+(\texttt{v1.0.0}) to 71 authored modules (73 total with 2 base files), 162{,}939~authored lines,
+and 5{,}035 proved theorems/lemmas. Every module builds together with zero warnings under
+\texttt{lake -{-}wfail build} (3{,}278/3{,}278 jobs) and zero \texttt{sorry}.}
 \label{tab:verification-ext}
 \end{table}
 
@@ -2553,12 +2694,12 @@ conditional implication; every open frontier leaf remains explicitly unproved.}
 \end{table}
 
 \paragraph{Repository links and provenance.}
-All sixty-three authored modules (144{,}624~lines, 4{,}219 proved theorems/lemmas) together with
+All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas) together with
 the two Apache-2.0 base definition files (\texttt{BitstringEncoding.lean} and
 \texttt{Complexity.lean}, adapted from \texttt{google-deepmind/\allowbreak formal-conjectures}) are
 consolidated in the standalone Lean~4 repository \texttt{mcmorrod-web/\allowbreak
 lean-complexity-theory}~\cite{LeanComplexityRepo}
-(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 65~modules build
+(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 73~modules build
 simultaneously in a single invocation of \texttt{lake -{-}wfail build} under Lean~v4.33.1 and
 Mathlib~v4.33.1 with zero warnings and zero \texttt{sorry}.
 The straight-line circuit core (\texttt{Circuit.lean}, PR~\#8807~\cite{FC8807}) and the
@@ -3469,10 +3610,91 @@ M.~F\"urer, O.~Goldreich, Y.~Mansour, M.~Sipser, and S.~Zachos.
 \newblock On completeness and soundness in interactive proof systems.
 \newblock \emph{Advances in Computing Research}, 5:429--442, 1989.
 
+\bibitem{GoldwasserSipser1986}
+S.~Goldwasser and M.~Sipser.
+\newblock Private coins versus public coins in interactive proof systems.
+\newblock In \emph{Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 59--68. ACM, 1986.
+
+\bibitem{Babai1985}
+L.~Babai.
+\newblock Trading group theory for randomness.
+\newblock In \emph{Proceedings of the 17th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 421--429. ACM, 1985.
+
+\bibitem{CFI1992}
+J.-Y.~Cai, M.~F\"urer, and N.~Immerman.
+\newblock An optimal lower bound on the number of variables for graph identification.
+\newblock \emph{Combinatorica}, 12(4):389--410, 1992.
+
+\bibitem{Schaefer1978}
+T.~J.~Schaefer.
+\newblock The complexity of satisfiability problems.
+\newblock In \emph{Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 216--226. ACM, 1978.
+
+\bibitem{Williams2005}
+R.~Williams.
+\newblock A new algorithm for optimal 2-constraint satisfaction and its implications.
+\newblock \emph{Theoretical Computer Science}, 348(2--3):357--365, 2005.
+
+\bibitem{RodittyWilliams2013}
+L.~Roditty and V.~Vassilevska~Williams.
+\newblock Fast approximation algorithms for the diameter and radius of sparse graphs.
+\newblock In \emph{Proceedings of the 45th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 515--524. ACM, 2013.
+
+\bibitem{IPZ2001}
+R.~Impagliazzo, R.~Paturi, and F.~Zane.
+\newblock Which problems have strongly exponential complexity?
+\newblock \emph{Journal of Computer and System Sciences}, 63(4):512--530, 2001.
+
+\bibitem{Tardos1988}
+\'E.~Tardos.
+\newblock The gap between monotone and non-monotone circuit complexity is exponential.
+\newblock \emph{Combinatorica}, 8(1):141--142, 1988.
+
+\bibitem{Lovasz1979}
+L.~Lov\'asz.
+\newblock On the {S}hannon capacity of a graph.
+\newblock \emph{IEEE Transactions on Information Theory}, 25(1):1--7, 1979.
+
+\bibitem{Chvatal1979}
+V.~Chv\'atal.
+\newblock A greedy heuristic for the set-covering problem.
+\newblock \emph{Mathematics of Operations Research}, 4(3):233--235, 1979.
+
+\bibitem{Petersen1898}
+J.~Petersen.
+\newblock Sur le th\'eor\`eme de {T}ait.
+\newblock \emph{L'Interm\'ediaire des Math\'ematiciens}, 5:225--227, 1898.
+
+\bibitem{CEI1996}
+M.~Clegg, J.~Edmonds, and R.~Impagliazzo.
+\newblock Using the {G}roebner basis algorithm to find proofs of unsatisfiability.
+\newblock In \emph{Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC)},
+pages 174--183. ACM, 1996.
+
+\bibitem{Hajos1961}
+G.~Haj\'os.
+\newblock \"Uber eine {K}onstruktion nicht $n$-f\"arbbarer {G}raphen.
+\newblock \emph{Wiss.\ Z.\ Martin-Luther-Univ.\ Halle-Wittenberg Math.-Natur.\ Reihe},
+10:116--117, 1961.
+
+\bibitem{Stiebitz1985}
+M.~Stiebitz.
+\newblock \emph{Beitr\"age zur {T}heorie der f\"arbungskritischen {G}raphen}.
+\newblock Habilitationsschrift, TH Ilmenau, 1985.
+
+\bibitem{LauriaNordstrom2023}
+M.~Lauria and J.~Nordstr\"om.
+\newblock Graph colouring is hard on average for polynomial calculus and {N}ullstellensatz.
+\newblock \emph{arXiv preprint arXiv:2306.00125v1}, 2023.
+
 \bibitem{LeanComplexityRepo}
 P.~McMorrow.
 \newblock \texttt{lean-complexity-theory}: A kernel-verified Lean~4 library for computational
-complexity theory (63 authored modules, 144{,}624 LoC, release \texttt{v0.8.0}), 2026.
+complexity theory (71 authored modules, 162{,}939 LoC, release \texttt{v1.0.0}), 2026.
 \newblock \url{https://github.com/mcmorrod-web/lean-complexity-theory}.
 
 \end{thebibliography}
