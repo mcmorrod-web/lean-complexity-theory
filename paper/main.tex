@@ -57,8 +57,8 @@
 
 \title{\textbf{The Complete $\Pclass$-vs.-$\NP$ Four-Barrier Tetrad, Algorithmic Lower Bounds,\\
 and Structural Complexity in Lean~4:\\
-A 71-Module Verified Library from Cook--Levin, Hierarchies, Fagin, and Valiant\\
-to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Tardos, Concrete TSP EF, and Polynomial Calculus}}
+A 73-Module Verified Library from Cook--Levin, Hierarchies, Fagin, and Valiant\\
+to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Tardos, TSP EF, and Algebraic Proof Complexity}}
 
 \author{Patrick McMorrow}
 \date{December 2026}
@@ -67,26 +67,31 @@ to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Tardos
 \maketitle
 
 \begin{abstract}
-We present a kernel-checked Lean~4 library formalizing seventy foundational theorem
-families across seventy-one authored modules spanning the \emph{complete four-barrier tetrad} of
+We present a kernel-checked Lean~4 library formalizing seventy-two foundational theorem
+families across seventy-three authored modules spanning the \emph{complete four-barrier tetrad} of
 $\Pclass$-versus-$\NP$ (relativization, Natural Proofs, all-finite-field algebrization, and the
-CHOPRS locality barrier with hardness magnification), \emph{Tardos's exponential monotone-vs-general
-circuit gap} (Lov\'asz $\vartheta$ sandwich, exact $\bar{\vartheta}(C_5) = \sqrt{5}$, and
-$2^{\Omega(n^{1/8})}$ lower bounds for all clique-vs-coloring separators), \emph{FMPTW concrete
-$\mathsf{ATSP}(K_N)$ and symmetric $\mathsf{TSP}(K_{3N})$ extended-formulation lower bounds}
-($3^n \le 2^n \cdot \mathrm{xc}$ over all Hamiltonian cycles of $K_{3N}$), \emph{algebraic proof
-complexity in Polynomial Calculus over $\mathbb{F}_3$} ($K_4$ degree-$3$ refutation, Haj\'os
-degree accounting, kernel-checked degree-$1$ transfer $x_v \mapsto y_{v,1} - y_{v,2}$ to
-Lauria--Nordstr\"om $0/1$ PC, and generalized Mycielskian non-$3$-colorability), \emph{unbounded-gap
-graph heuristic counterexamples and the hypohamiltonian Petersen barrier}, the \emph{concrete
-Cook--Levin theorem} ($\mathsf{SAT}$ and $3\text{-}\mathsf{SAT}$ $\NP$-completeness for \FinTM{}),
-\emph{concrete Sipser--G\'acs--Lautemann and Karp--Lipton} over \FinTM{}, \emph{Valiant's
-$\#\Pclass$-completeness of the permanent} and \emph{Kahn's permanent cubic-ideal polarization},
-\emph{concrete deterministic time and space hierarchy theorems} ($\Pclass \subsetneq \mathsf{EXP}$,
-$\mathsf{L} \subsetneq \mathsf{PSPACE} \subsetneq \mathsf{EXPSPACE}$), \emph{Fagin's theorem}
-($\NP = \exists\mathsf{SO}$, $\mathsf{coNP} = \forall\mathsf{SO}$), \emph{full end-to-end
-Razborov--Smolensky} ($\mathsf{PARITY} \notin \mathsf{AC}^0[p]$, $\mathsf{AC}^0[2] \nsubseteq
-\mathsf{AC}^0[p]$),
+CHOPRS locality barrier with hardness magnification), \emph{unconditional Polynomial Calculus
+degree and exponential PCR monomial-size lower bounds} (Razborov / Mik\v{s}a--Nordstr\"om linear
+reduction operators, sharpened degree-$2n$ $\mathbb{F}_3$ PC completeness, universal triangle-free
+degree-$3$ barrier, Grigoriev/BGIP Tseitin PC degree bounds on 2D/3D tori and expanders, and the
+Impagliazzo--Pudl\'ak--Sgall / ABRW PCR size--degree trade-off yielding unconditional
+$2^{\Omega(N^{1/3})}$ and $2^{\Omega(N)}$ size bounds over every field of $\mathrm{char}\neq 2$),
+\emph{Tardos's exponential monotone-vs-general circuit gap} (Lov\'asz $\vartheta$ sandwich, exact
+$\bar{\vartheta}(C_5) = \sqrt{5}$, and $2^{\Omega(n^{1/8})}$ lower bounds for all clique-vs-coloring
+separators), \emph{FMPTW concrete $\mathsf{ATSP}(K_N)$ and symmetric $\mathsf{TSP}(K_{3N})$
+extended-formulation lower bounds} ($3^n \le 2^n \cdot \mathrm{xc}$ over all Hamiltonian cycles of
+$K_{3N}$), \emph{algebraic proof complexity in Polynomial Calculus over $\mathbb{F}_3$} ($K_4$
+degree-$3$ refutation, Haj\'os degree accounting, kernel-checked degree-$1$ transfer
+$x_v \mapsto y_{v,1} - y_{v,2}$ to Lauria--Nordstr\"om $0/1$ PC, and generalized Mycielskian
+non-$3$-colorability), \emph{unbounded-gap graph heuristic counterexamples and the hypohamiltonian
+Petersen barrier}, the \emph{concrete Cook--Levin theorem} ($\mathsf{SAT}$ and $3\text{-}\mathsf{SAT}$
+$\NP$-completeness for \FinTM{}), \emph{concrete Sipser--G\'acs--Lautemann and Karp--Lipton} over
+\FinTM{}, \emph{Valiant's $\#\Pclass$-completeness of the permanent} and \emph{Kahn's permanent
+cubic-ideal polarization}, \emph{concrete deterministic time and space hierarchy theorems}
+($\Pclass \subsetneq \mathsf{EXP}$, $\mathsf{L} \subsetneq \mathsf{PSPACE} \subsetneq
+\mathsf{EXPSPACE}$), \emph{Fagin's theorem} ($\NP = \exists\mathsf{SO}$, $\mathsf{coNP} =
+\forall\mathsf{SO}$), \emph{full end-to-end Razborov--Smolensky} ($\mathsf{PARITY} \notin
+\mathsf{AC}^0[p]$, $\mathsf{AC}^0[2] \nsubseteq \mathsf{AC}^0[p]$),
 \emph{Goldwasser--Sipser private-to-public coins ($\mathsf{GNI} \in \mathsf{AM}$) and Babai's
 $\mathsf{MA} \subseteq \mathsf{AM}$}, \emph{1-WL color refinement and the Cai--F\"urer--Immerman
 Graph Isomorphism barrier}, \emph{Schaefer's Boolean CSP dichotomy} (all six polymorphism-closed
@@ -355,12 +360,22 @@ Turing machine model (\FinTM{}), and Mathlib's partial recursive code numbering
         kernel-checked degree-$1$ substitution transfer $x_v \mapsto y_{v,1} - y_{v,2}$ to
         Lauria--Nordstr\"om's (2023) $0/1$ encoding (closing the characteristic-$3$ gap), and
         generalized Mycielskian non-$3$-colorability instantiating the 22-vertex, 42-edge
-        $M_3(C_7)$ witness.
+        $M_3(C_7)$ witness,
+  \item general Polynomial Calculus reduction operators (Razborov~1998; Mik\v{s}a--Nordstr\"om
+        2015), sharpened degree-$2n$ completeness of $1$-variable $\mathbb{F}_3$ PC, a universal
+        closed-form degree-$3$ lower bound for all triangle-free graphs (certifying $M_2(C_5)$ and
+        $M_3(C_7)$), and unconditional Grigoriev (1998) / BGIP (2001) Tseitin PC degree lower bounds
+        over every field of characteristic $\neq 2$ ($\Omega(\sqrt{N})$ on 2D tori,
+        $\Omega(N^{2/3})$ on 3D tori, and $\Omega(N)$ on linear expanders), and
+  \item the Impagliazzo--Pudl\'ak--Sgall (1999) / ABRW (2002) PCR size--degree trade-off and
+        degree-$1$ transfer from $0/1$-PCR to $\pm 1$-PC, yielding unconditional exponential PCR
+        monomial-size lower bounds ($2^{\Omega(N^{1/3})}$ on explicit unsatisfiable 3D torus Tseitin
+        contradictions and $2^{\Omega(N)}$ on bounded-degree edge expanders).
 \end{enumerate}
-All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas, plus two
+All seventy-three authored modules (168{,}877~lines, 5{,}193 proved theorems/lemmas, plus two
 Apache-2.0 base definition files adapted from \texttt{google-deepmind/\allowbreak
 formal-conjectures}) are consolidated in the self-contained repository \texttt{mcmorrod-web/\allowbreak
-lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v1.0.0}), where all 73~modules
+lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v1.1.0}), where all 75~modules
 build together in a single invocation of \texttt{lake -{-}wfail build} on Lean~v4.33.1 with zero
 warnings, zero \texttt{sorry}, and only standard Lean axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}; our main catalytic simulation theorem omits
@@ -473,7 +488,7 @@ surfaces concrete formalization subtleties that are typically glossed over on pa
         CHOPRS locality barrier).
 \end{itemize}
 
-This paper documents a unified seventy-one-module Lean~4 formalization spanning the classical
+This paper documents a unified seventy-three-module Lean~4 formalization spanning the classical
 complexity spine, concrete Cook--Levin and hierarchy theorems, descriptive and counting
 complexity, circuit, monotone, threshold, slice, quantum-query, and algebraic lower bounds,
 algebraic and propositional proof complexity, cryptographic amplification, exact exponential and
@@ -2032,7 +2047,7 @@ lower bound~\cite{Rothvoss2012} (\nolinkurl{nonnegRank_counting_lower_bound},
 \label{sec:wave10}
 
 Wave~10 brings the standalone repository to the \textbf{50-authored-module milestone}
-(122{,}249~lines of Lean~4.33.1, 3{,}571 proved theorems/lemmas), discharging the remaining
+(122{,}249~lines of Lean~4.33.1, 3{,}491 proved theorems/lemmas), discharging the remaining
 concrete textbook cornerstones directly against Mathlib's \FinTM{}, \CircuitGate{},
 \texttt{PolynomialHierarchy.PolyPredClass}, \texttt{EhrenfeuchtFraisse.FOFormula},
 \texttt{PolynomialMethod.MultilinearPoly}, and \texttt{Matrix.permanent}.
@@ -2145,12 +2160,12 @@ bound (\nolinkurl{smolensky_ac0p_size_lower_bound}, $p^{\Omega(n^{1/(2d)})}$),
 \nolinkurl{AC02_not_subset_AC0p} ($\mathsf{AC}^0[2] \nsubseteq \mathsf{AC}^0[p]$ for every odd
 prime~$p$).
 
-\section{Waves~11--15 Extensions: Quantum Queries, Threshold and Slice Bounds, Yao Amplification, \texorpdfstring{$\mathsf{AM}/\mathsf{GNI}$}{AM/GNI}, CFI, Schaefer, Fine-Grained \texorpdfstring{$\mathsf{SETH}$}{SETH}, Tardos, Concrete TSP EF, and Polynomial Calculus}
+\section{Waves~11--16 Extensions: Quantum Queries, Threshold and Slice Bounds, Yao Amplification, \texorpdfstring{$\mathsf{AM}/\mathsf{GNI}$}{AM/GNI}, CFI, Schaefer, Fine-Grained \texorpdfstring{$\mathsf{SETH}$}{SETH}, Tardos, Concrete TSP EF, and Algebraic Proof Complexity}
 
 To extend our library across the remaining recurring themes in Woeginger's archive and upstream
 complexity benchmarks while keeping every module self-contained under \texttt{lake -{-}wfail build},
-Waves~11--15 (\texttt{v0.6.0}--\texttt{v1.0.0}) add twenty-one authored modules totaling 40{,}690
-lines and 1{,}463 proved theorems/lemmas.
+Waves~11--16 (\texttt{v0.6.0}--\texttt{v1.1.0}) add twenty-three authored modules totaling 46{,}628
+lines and 1{,}702 proved theorems/lemmas.
 
 \paragraph{Wave~11 (\texttt{v0.6.0}): Quantum Queries, Concrete Stable-Set EF, XORSAT Clustering, Local Consistency, and Upstream Reductions.}
 \begin{itemize}
@@ -2313,6 +2328,41 @@ lines and 1{,}463 proved theorems/lemmas.
         22-vertex, 42-edge $M_3(C_7)$ witness (\nolinkurl{a395Graph_not_threeColorable}).
 \end{itemize}
 
+\paragraph{Wave~16 (\texttt{v1.1.0}): Unconditional Polynomial Calculus Degree Lower Bounds and Exponential PCR Size Lower Bounds.}
+\begin{itemize}
+  \item \texttt{PolynomialCalculusLowerBounds.lean} (3{,}150~lines, 116 theorems/lemmas) develops
+        general Polynomial Calculus (\texttt{PCDerives}) over arbitrary fields together with the
+        Razborov (1998) / Mik\v{s}a--Nordstr\"om (2015, Lemma~3.15) linear reduction operator
+        criterion~\cite{Razborov1998,MiksaNordstrom2015}
+        (\nolinkurl{pc_no_refutation_of_miksa_nordstrom}, closing the second unchecked remark of
+        OpenGoat \texttt{A-395} / \texttt{READING.md \S 5}), proves sharpened degree-$2n$
+        completeness of $1$-variable $\mathbb{F}_3$ PC via Lagrange indicators
+        (\nolinkurl{pc1_complete_deg_two_mul}, closing \texttt{READING.md \S 7.9}), establishes a
+        closed-form degree-$3$ lower bound for \emph{every} triangle-free graph
+        (\nolinkurl{triangleFree_no_pc1_deg3}, kernel-certifying both the 11-vertex Gr\"otzsch graph
+        $M_2(C_5)$ and the 22-vertex $M_3(C_7)$ without external solvers), and proves unconditional
+        Grigoriev (1998) / BGIP (2001) Tseitin PC degree lower
+        bounds~\cite{Grigoriev1998,BGIP2001} over every field of characteristic $\neq 2$: the
+        general cut-gap theorem (\nolinkurl{tseitin_pc_degree_lb}), linear $\Omega(n)$ bounds for
+        bounded-degree edge expanders (\nolinkurl{tseitin_expander_linear_degree_lb}), explicit
+        $\Omega(\sqrt{N})$ bounds on the 4-regular 2D torus $C_m \square C_m$, and explicit
+        $\Omega(N^{2/3})$ bounds ($D = \lfloor m^2/10 \rfloor$) on the 6-regular 3D torus
+        $C_m \square C_m \square C_m$ (\nolinkurl{torus3D_tseitin_unsat_and_hard}).
+  \item \texttt{PolynomialCalculusSizeDegree.lean} (2{,}788~lines, 124 theorems/lemmas) mechanizes
+        the Impagliazzo--Pudl\'ak--Sgall (1999) / Alekhnovich--Ben-Sasson--Razborov--Wigderson
+        (2002) size--degree trade-off~\cite{IPS1999,ABRW2002} for unrestricted (possibly
+        non-multilinear) $0/1$-PCR refutations (\nolinkurl{pcr_size_degree_tradeoff},
+        \nolinkurl{pcr_exp_monomialSize_lb_of_degree_lb}), proves the degree-$1$ linear transfer
+        $x_i \mapsto \frac{1-y_i}{2}, \bar{x}_i \mapsto \frac{1+y_i}{2}$ from $0/1$-PCR to
+        $\pm 1$-PC over any field of characteristic $\neq 2$
+        (\nolinkurl{pcr_refutation_transfer_pmOne}), and combines both with
+        \texttt{PolynomialCalculusLowerBounds.lean} to obtain \emph{unconditional exponential PCR
+        monomial-size lower bounds}: $2^{\lfloor m/4100 \rfloor} = 2^{\Omega(N^{1/3})}$ on the
+        explicit unsatisfiable 3D torus Tseitin family
+        (\nolinkurl{torus3D_tseitin_pcr_unsat_and_exp_hard}) and $2^{\Omega(N)}$ on bounded-degree
+        edge expanders (\nolinkurl{expander_tseitin_pcr_exp_size_lb}).
+\end{itemize}
+
 \subsection{Barriers and Failure-Mode Taxonomy (\texorpdfstring{Woeginger's $\Pclass$-vs.-$\NP$}{Woeginger's P-vs-NP} Archive)}
 
 Gerhard Woeginger's well-known $\Pclass$-versus-$\NP$ archive~\cite{WoegingerPvsNP} catalogs
@@ -2452,12 +2502,12 @@ generalized sum-check protocol in Isabelle/HOL.
 
 \section{Artifacts and Verification}
 
-All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas, plus two
-Apache-2.0 base definition files = 73 total modules) build simultaneously in a single invocation of
+All seventy-three authored modules (168{,}877~lines, 5{,}193 proved theorems/lemmas, plus two
+Apache-2.0 base definition files = 75 total modules) build simultaneously in a single invocation of
 \texttt{lake -{-}wfail build} on Lean~v4.33.1 and Mathlib~v4.33.1 under strict CI settings
 (\texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, module system enabled,
 zero \texttt{sorry}, zero custom axioms), verified via \texttt{./scripts/verify.sh}
-(3{,}278/3{,}278 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
+(3{,}280/3{,}280 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
 summarize every authored module and its kernel axiom footprint.
 
 \begin{table}[ht]
@@ -2530,7 +2580,7 @@ Full Razborov--Smolensky $\mathsf{AC}^0[p]$ & \texttt{SmolenskyAC0p.lean} & 1{,}
 \bottomrule
 \end{tabular}
 \caption{Waves~1--10 verified Lean~4 modules on \texttt{leanprover/lean4:v4.33.1} (50 authored
-modules, 122{,}249~lines, 3{,}571 proved theorems/lemmas). ``Standard~3'' denotes
+modules, 122{,}249~lines, 3{,}491 proved theorems/lemmas). ``Standard~3'' denotes
 \texttt{[propext, Classical.choice, Quot.sound]}, ``Constructive~2'' denotes
 \texttt{[propext, Quot.sound]} for \texttt{exists\_clean\_catalytic\_program} (while
 \texttt{commuting\_involutions\_\allowbreak commutator\_eq\_id} uses zero axioms), and
@@ -2573,14 +2623,17 @@ FMPTW Concrete $\mathsf{ATSP}$/$\mathsf{TSP}$ EF & \texttt{TSPExtendedFormulatio
 Clique/VC/Petersen Heuristic Barriers & \texttt{CliqueHeuristicCounterexamples.lean} & 2{,}777 & 15 & Standard 3 \\
 Polynomial Calculus ($\mathbb{F}_3$) / Mycielskian & \texttt{PolynomialCalculusColoring.lean} & 2{,}013 & 15 & Standard 3 \\
 \midrule
-\textbf{Combined Library (\texttt{v1.0.0})} & \textbf{71 authored modules (73 total)} & \textbf{162{,}939} & \textbf{1--15} & \textbf{5{,}035 thms} \\
+PC Degree LBs, Reduction Ops \& Tseitin & \texttt{PolynomialCalculusLowerBounds.lean} & 3{,}150 & 16 & Standard 3 \\
+IPS/ABRW PCR Size--Degree \& Exp.\ Size & \texttt{PolynomialCalculusSizeDegree.lean} & 2{,}788 & 16 & Standard 3 \\
+\midrule
+\textbf{Combined Library (\texttt{v1.1.0})} & \textbf{73 authored modules (75 total)} & \textbf{168{,}877} & \textbf{1--16} & \textbf{5{,}193 thms} \\
 \bottomrule
 \end{tabular}
-\caption{Waves~11--15 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
-(21 authored modules, 40{,}690~lines, 1{,}463 proved theorems/lemmas), bringing the unified library
-(\texttt{v1.0.0}) to 71 authored modules (73 total with 2 base files), 162{,}939~authored lines,
-and 5{,}035 proved theorems/lemmas. Every module builds together with zero warnings under
-\texttt{lake -{-}wfail build} (3{,}278/3{,}278 jobs) and zero \texttt{sorry}.}
+\caption{Waves~11--16 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
+(23 authored modules, 46{,}628~lines, 1{,}702 proved theorems/lemmas), bringing the unified library
+(\texttt{v1.1.0}) to 73 authored modules (75 total with 2 base files), 168{,}877~authored lines,
+and 5{,}193 proved theorems/lemmas. Every module builds together with zero warnings under
+\texttt{lake -{-}wfail build} (3{,}280/3{,}280 jobs) and zero \texttt{sorry}.}
 \label{tab:verification-ext}
 \end{table}
 
@@ -2694,12 +2747,12 @@ conditional implication; every open frontier leaf remains explicitly unproved.}
 \end{table}
 
 \paragraph{Repository links and provenance.}
-All seventy-one authored modules (162{,}939~lines, 5{,}035 proved theorems/lemmas) together with
+All seventy-three authored modules (168{,}877~lines, 5{,}193 proved theorems/lemmas) together with
 the two Apache-2.0 base definition files (\texttt{BitstringEncoding.lean} and
 \texttt{Complexity.lean}, adapted from \texttt{google-deepmind/\allowbreak formal-conjectures}) are
 consolidated in the standalone Lean~4 repository \texttt{mcmorrod-web/\allowbreak
 lean-complexity-theory}~\cite{LeanComplexityRepo}
-(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 73~modules build
+(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 75~modules build
 simultaneously in a single invocation of \texttt{lake -{-}wfail build} under Lean~v4.33.1 and
 Mathlib~v4.33.1 with zero warnings and zero \texttt{sorry}.
 The straight-line circuit core (\texttt{Circuit.lean}, PR~\#8807~\cite{FC8807}) and the
@@ -3691,10 +3744,42 @@ M.~Lauria and J.~Nordstr\"om.
 \newblock Graph colouring is hard on average for polynomial calculus and {N}ullstellensatz.
 \newblock \emph{arXiv preprint arXiv:2306.00125v1}, 2023.
 
+\bibitem{Razborov1998}
+A.~A. Razborov.
+\newblock Lower bounds for the polynomial calculus.
+\newblock \emph{Computational Complexity}, 7(4):291--324, 1998.
+
+\bibitem{Grigoriev1998}
+D.~Grigoriev.
+\newblock Tseitin's tautologies and lower bounds for {N}ullstellensatz proofs.
+\newblock In \emph{Proceedings of the 39th Annual IEEE Symposium on Foundations of Computer Science (FOCS)},
+pages 648--652. IEEE, 1998.
+
+\bibitem{IPS1999}
+R.~Impagliazzo, P.~Pudl\'ak, and J.~Sgall.
+\newblock Lower bounds for the polynomial calculus and the {G}r\"obner basis algorithm.
+\newblock \emph{Computational Complexity}, 8(2):127--144, 1999.
+
+\bibitem{BGIP2001}
+S.~Buss, D.~Grigoriev, R.~Impagliazzo, and T.~Pitassi.
+\newblock Linear gaps between degrees for the polynomial calculus modulo distinct primes.
+\newblock \emph{Journal of Computer and System Sciences}, 62(2):267--289, 2001.
+
+\bibitem{ABRW2002}
+M.~Alekhnovich, E.~Ben-Sasson, A.~A. Razborov, and A.~Wigderson.
+\newblock Space complexity in propositional calculus.
+\newblock \emph{SIAM Journal on Computing}, 31(4):1184--1211, 2002.
+
+\bibitem{MiksaNordstrom2015}
+M.~Mik\v{s}a and J.~Nordstr\"om.
+\newblock A generalized method for proving polynomial calculus degree lower bounds.
+\newblock In \emph{Proceedings of the 30th Conference on Computational Complexity (CCC)},
+LIPIcs, volume~33, pages 467--487. Schloss Dagstuhl, 2015.
+
 \bibitem{LeanComplexityRepo}
 P.~McMorrow.
 \newblock \texttt{lean-complexity-theory}: A kernel-verified Lean~4 library for computational
-complexity theory (71 authored modules, 162{,}939 LoC, release \texttt{v1.0.0}), 2026.
+complexity theory (73 authored modules, 168{,}877 LoC, release \texttt{v1.1.0}), 2026.
 \newblock \url{https://github.com/mcmorrod-web/lean-complexity-theory}.
 
 \end{thebibliography}

@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-07"
 keywords:
   - lean4
@@ -39,6 +39,9 @@ keywords:
   - tsp-extended-formulations
   - clique-heuristics
   - polynomial-calculus
+  - polynomial-calculus-lower-bounds
+  - pcr-size-degree
+  - tseitin-lower-bounds
   - kahn-permanent
   - kannan-theorem
   - asymmetric-extended-formulations

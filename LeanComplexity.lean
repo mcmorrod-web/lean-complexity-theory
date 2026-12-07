@@ -59,6 +59,8 @@ public import LeanComplexity.OracleIndependence
 public import LeanComplexity.PCPTheorem
 public import LeanComplexity.PSubsetInPPoly
 public import LeanComplexity.PolynomialCalculusColoring
+public import LeanComplexity.PolynomialCalculusLowerBounds
+public import LeanComplexity.PolynomialCalculusSizeDegree
 public import LeanComplexity.PolynomialHierarchy
 public import LeanComplexity.PolynomialMethod
 public import LeanComplexity.ProofComplexity
