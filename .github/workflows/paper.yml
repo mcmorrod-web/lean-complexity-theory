@@ -1,0 +1,58 @@
+name: Build & Sync Companion Paper PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/main.tex'
+      - '.github/workflows/paper.yml'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub release tag to update with main.pdf (defaults to latest release)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile paper/main.tex to paper/main.pdf
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper
+          root_file: main.tex
+          compiler: pdflatex
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Clean LaTeX auxiliary files
+        run: rm -f paper/main.aux paper/main.log paper/main.out paper/main.toc
+
+      - name: Commit updated paper/main.pdf if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/main.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(paper): sync compiled paper/main.pdf from paper/main.tex [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload main.pdf to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          TAG="${INPUT_TAG}"
+          if [ -z "${TAG}" ]; then
+            TAG="$(gh release list -L 1 --json tagName -q '.[0].tagName')"
+          fi
+          if [ -n "${TAG}" ]; then
+            gh release upload "${TAG}" "paper/main.pdf#main.pdf" --clobber
+          fi
