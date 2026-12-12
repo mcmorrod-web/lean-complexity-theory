@@ -20,6 +20,7 @@ public import LeanComplexity.AMPerfectCompleteness
 public import LeanComplexity.AbstractComplexity
 public import LeanComplexity.AlgebraicComplexity
 public import LeanComplexity.AlgebrizationBarrier
+public import LeanComplexity.ApproximationHardness
 public import LeanComplexity.BPPSubsetInPPoly
 public import LeanComplexity.Barrington
 public import LeanComplexity.BitstringEncoding
@@ -28,6 +29,7 @@ public import LeanComplexity.Circuit
 public import LeanComplexity.CircuitLowerBound
 public import LeanComplexity.CliqueHeuristicCounterexamples
 public import LeanComplexity.CommunicationComplexity
+public import LeanComplexity.CommunicationRandomized
 public import LeanComplexity.Complexity
 public import LeanComplexity.ConcretePolynomialHierarchy
 public import LeanComplexity.CookLevin
@@ -76,6 +78,7 @@ public import LeanComplexity.SliceFunctions
 public import LeanComplexity.SmolenskyAC0p
 public import LeanComplexity.SquareRootSumReduction
 public import LeanComplexity.StableSetExtendedFormulation
+public import LeanComplexity.StreamingComplexity
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
 public import LeanComplexity.TSPExtendedFormulation

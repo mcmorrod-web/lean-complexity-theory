@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "1.1.0"
-date-released: "2026-12-07"
+version: "1.2.0"
+date-released: "2026-12-12"
 keywords:
   - lean4
   - mathlib
@@ -42,6 +42,12 @@ keywords:
   - polynomial-calculus-lower-bounds
   - pcr-size-degree
   - tseitin-lower-bounds
+  - randomized-communication
+  - newman-theorem
+  - approximation-hardness
+  - fglss-clique
+  - streaming-complexity
+  - alon-matias-szegedy
   - kahn-permanent
   - kannan-theorem
   - asymmetric-extended-formulations
