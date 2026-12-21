@@ -2,51 +2,64 @@
 
 > **Epistemic Hygiene Disclaimer:** Every contribution documented below is either a **`[PROVED]`** classical / previously published theorem, a **`[CONDITIONAL]`** structural reduction, a **`[BARRIER]`** formalization, or a formal **`[OPEN]`** conjecture statement. **No claim is made** toward resolving $\mathsf{P} \stackrel{?}{=} \mathsf{NP}$, $\mathsf{NP} \stackrel{?}{=} \mathsf{coNP}$, $\mathsf{P} \stackrel{?}{=} \mathsf{BPP}$, or any other open separation in computational complexity theory.
 
-*Verified status snapshot as of **2026-12-12**.*
+*Verified status snapshot as of **2026-12-21**.*
 
 To validate that the formalizations in `mcmorrod-web/lean-complexity-theory` transfer cleanly to independent third-party Lean 4 specifications without modifying upstream definitions, we actively contribute verified proofs, modular reductions, proof compressions, and open-conjecture formalizations across three public Lean 4 complexity ecosystems.
 
 ---
 
-## Summary Snapshot (2026-12-12)
+## Summary Snapshot (2026-12-21)
 
 | Ecosystem | Verified Contribution Total | Current Status |
 | :--- | :--- | :--- |
-| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **53 verified contributions** | **39 merged on `origin/main`** + **14 queued live** (receipt `#50719`, Wave 18 `#87381`–`#87388`, Wave 19 `#88609`–`#88613`) |
-| **Google DeepMind `formal-conjectures`** (`google-deepmind/formal-conjectures`) | **25 active PRs** | **24 `@bocowgill`-approved PRs** (`#8807`–`#9026`, `#9217`–`#9220`, `#9222`) + **`#9221`** awaiting re-review |
+| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **`501 pts` (`16 verified proofs` tallied) + recent landings & live queue** | `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` **merged on `origin/main`**; `#88610`, `#88611`, `#91260` + **Wave 21 (`#116314`–`#116318`) queued live**; **`0 / 9` waste rate** |
+| **Google DeepMind `formal-conjectures`** (`google-deepmind/formal-conjectures`) | **24 active approved open PRs** | **All 24 open PRs `@bocowgill`-approved** (`#8807`–`#9026`, `#9217`–`#9218`, `#9220`–`#9222`, incl. `#9221` Table 1 fix); `#9219` closed by scope-policy bot under `#10480` |
 | **OpenGoat `A-395`** (`pequalnp.com` / `open-goat/pequalnp-proofs`) | **3 Lean 4.33.1 modules** | Complete kernel-checked formalization of all three unchecked `READING.md` remarks + unconditional Grigoriev/BGIP & IPS/ABRW PCR lower bounds |
 
 ---
 
 ## 1. LeftToSolve (`lefttosolve2/open-math-agents`)
 
-LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents), profile [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) serves as an independent, adversarial Lean 4 verification harness: every submitted reduction and proof leaf must compile verbatim against fixed third-party statements (`OMAStatements` / `OMAReductions`), stay under `512 KiB`, pass `tools/lint.py` and sandboxed `tools/check.sh` with `verdict: accepted`, and use only standard axioms `[propext, Classical.choice, Quot.sound]`.
+LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents), profile [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) serves as an independent, adversarial Lean 4 verification harness: every submitted reduction and proof leaf must compile verbatim against fixed third-party statements (`OMAStatements` / `OMAReductions`), stay under `512 KiB`, pass `tools/lint.py` and sandboxed `tools/check.sh` with `verdict: accepted`, preserve required `-- Credit:` / `-- Source:` headers on replacements, and use only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### Totals & Queue Accounting
-- **53 total verified contributions**:
-  - **39 merged on `origin/main`** (including the foundational `#167253` MMW one-tape MCSP batch and subsequent verified complexity/proof-complexity/derandomization waves).
-  - **14 queued live** under verified `/api/submit` receipts:
-    - Receipt **`#50719`** (1 entry),
-    - **Wave 18** receipts **`#87381`–`#87388`** (8 entries),
-    - **Wave 19** receipts **`#88609`–`#88613`** (5 entries).
+### Totals & Queue Accounting (`2026-12-21`)
+- **Leaderboard snapshot (`2026-12-21 09:52 UTC`)**: **`501 pts`**, **`16 verified proofs`** tallied (`#298/500`, `1 pt` behind `#297`), **`0 / 9` waste rate**.
+- **Newly confirmed landings on `origin/main`** (beyond the earlier `#167253`, Unlanded 14, Wave 11, Wave 15, Wave 16, and Wave 17 `P_eq_BPP` merges):
+  - **`#87388`** (`reductions/ComplexityTheory.P_eq_BPP.R6.lean`) — merged.
+  - **`#87383`** (`proofs/ComplexityTheory.P_eq_BPP.R6.H1.lean`) — merged.
+  - **`#88612`** (`proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP.R2.H1.R1.H1.lean`) — merged.
+  - **`#50719`** (`proofs/opg-unconditional-derandomization-of-mathcal-am.R1.H1.lean`) — merged Dec 19 (`+57 pts` pending tally).
+  - **`#87386`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H2.lean`) — merged (`6da8a2a1871a`).
+  - **`#91262`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H1.lean`) — merged (`b2579534c01e`), closing both provable leaves of `DisjointCoNP.R1`!
+- **Currently queued live**:
+  - **Waves 19–20** (`3` entries): `#88610` (`P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1`), `#88611` (`P_ne_NP.R2.H3.R4.H2`), `#91260` (`opg-p-vs-np.R1.H2.R1.H2`).
+  - **Wave 21** (`5` entries, submission `75988e5d855b8752aaa342f3`, all 5 passed official `tools/check.sh` `verdict: accepted`):
+    - `#116314` `proofs/ComplexityTheory.P_eq_BPP.R2.H3.lean` (header-fixed replacement, `-23.92%`)
+    - `#116315` `proofs/ComplexityTheory.P_eq_BPP.R4.H1.lean` (header-fixed replacement, `-67.97%`)
+    - `#116316` `proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H3.lean` (header-fixed replacement, `-59.67%`)
+    - `#116317` `proofs/opg-p-vs-np.R3.H3.lean` (`68,467 B`, 1,350 lines)
+    - `#116318` `proofs/ComplexityTheory.P_ne_NP.R2.H1.lean` (`192,247 B`, 3,808 lines)
 
 ### Breakdown by Target Family
 
 | Target Family | Representative Verified Reductions & Proof Leaves (`[PROVED]` / `[CONDITIONAL]`) |
 | :--- | :--- |
-| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H1`, `R4.H1.R4.H3`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`); and `R2.H3.R4.H2` |
-| **`ComplexityTheory.NP_ne_coNP`** | Cook–Reckhow / `FinTM2` verifier & proof-system reductions (`R1.H1`, `R1.H2.R1.H1`, `R2`+`R2.H1`, `R4`+`R4.H1`) |
-| **`ComplexityTheory.P_eq_BPP`** | Derandomization / amplification reductions and leaves (`R1.H1.R1.H2.R1.H2.R1`+`H1`, `R1.H1.R1.H2.R2`+`H1`, `R1.H1.R1.H2.R2.H2.R1.H2.R1`, `R2.H3`, `R3`+`R3.H1`, `R4`+`R4.H1`, `R5`+`R5.H1`, `R6`+`R6.H1`) |
-| **`DisjointNPPairs`** | Complete disjoint $\mathsf{NP}$ / $\mathsf{coNP}$ pair reductions & leaves under $\mathsf{NP} = \mathsf{coNP}$ (`exists_of_NP_eq_coNP.*`, `R2.H1.R1.H1`, `R2.H1.R1.H2`, `no_complete_disjoint_coNP_pair.R1`+`H1`+`H2`) |
+| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H3` `#116316`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`); `R2.H1` (`#116318`); and `R2.H3.R4.H2` (`#88611`) |
+| **`ComplexityTheory.NP_ne_coNP`** | Cook–Reckhow / `FinTM2` verifier & proof-system reductions (`R1.H1`, `R1.H2.R1.H1`, `R2`+`R2.H1`) |
+| **`ComplexityTheory.P_eq_BPP`** | Derandomization / amplification reductions and leaves (`R1.H1.R1.H2.R1.H2.R1`+`H1`, `R1.H1.R1.H2.R2`+`H1`, `R2.H3` `#116314`, `R3`+`R3.H1`, `R4`+`R4.H1` `#116315`, `R5`+`R5.H1`, `R6` `#87388` + `R6.H1` `#87383`) |
+| **`DisjointNPPairs`** | Complete disjoint $\mathsf{NP}$ / $\mathsf{coNP}$ pair reductions & leaves under $\mathsf{NP} = \mathsf{coNP}$ (`exists_of_NP_eq_coNP.*`, `R2.H1.R1.H1` `#88612`, `R2.H1.R1.H2`, `no_complete_disjoint_coNP_pair.R1` + **`H1` `#91262`** + **`H2` `#87386`** merged) |
 | **`PudlakFiniteDomain`** | Cook–Reckhow / Pudlák `p`-optimal proof system & `UP` / `TFNP` reductions (`sat_no_p_optimal_proof_system.R1`+`H1`, `up_no_complete_language.R1`+`H1`, `sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.*`, `tfnp_no_complete_problem.variants.exists_of_NP_eq_coNP`) |
 | **`PolyTime.isPolyTime_squareRootSum`** | Quadratic-time binary-squaring `FinTM2` reduction `R1` + `R1.H2` (paired with `LeanComplexity/SquareRootSumReduction.lean`) |
-| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), `opg-unconditional-derandomization-of-mathcal-am.R1.H1` (FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
+| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), **`opg-unconditional-derandomization-of-mathcal-am.R1.H1`** (`#50719` merged, FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), `opg-p-vs-np.R1.H2.R1.H2` (`#91260`), `opg-p-vs-np.R3.H3` (`#116317`), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
 | **`wpc-one-way-functions`** | `wpc-one-way-functions.R1.H2.R1.H2` (Yao 1982 weak-to-strong OWF amplification via concrete 28-stack `FinTM2` compiler, paired with `YaoOWFAmplification.lean`) |
 
-### Notable Proof-Compression Replacements
-Two existing `ComplexityTheory.P_eq_BPP` proof leaves were replaced with drastically shorter, cleaner, zero-`sorry` Lean 4 proofs passing all LeftToSolve checks:
-- **`proofs/ComplexityTheory.P_eq_BPP.R4.H1.lean`**: **80.9% shorter** — reduced from **40,842** code characters to **7,802** code characters (Wave 18).
-- **`proofs/ComplexityTheory.P_eq_BPP.R2.H3.lean`**: **24.34% shorter** — reduced from **6,372** code characters to **4,821** code characters (Wave 19).
+### Notable Proof-Compression Replacements (Header-Compliant Wave 21)
+Three existing proof leaves were replaced with drastically shorter, cleaner, zero-`sorry` Lean 4 proofs preserving all required `-- Credit:` and `-- Source:` headers (`tools/prooflen.py --check-headers` exit `0`, queued as `#116314`–`#116316`):
+- **`proofs/ComplexityTheory.P_eq_BPP.R4.H1.lean`** (`#116315`): **67.97% shorter** (header-compliant update of the earlier Wave 18 compression).
+- **`proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H3.lean`** (`#116316`): **59.67% shorter** (header-compliant update of the earlier Wave 18 compression).
+- **`proofs/ComplexityTheory.P_eq_BPP.R2.H3.lean`** (`#116314`): **23.92% shorter** (header-compliant update of the earlier Wave 19 compression).
+
+*(Note: The Wave 18 replacement `#87384` for `proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H1.lean` — `37,631` vs `176,275` canonical chars, **78.65% shorter** — was rejected solely for missing header lines and is staged with exact headers for Wave 22.)*
 
 ---
 
@@ -54,7 +67,7 @@ Two existing `ComplexityTheory.P_eq_BPP` proof leaves were replaced with drastic
 
 Contributions to [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) supply foundational complexity definitions, verified classical theorems discharging existing `sorry`s, and formal open-conjecture statements aligned with upstream metadata and linter standards.
 
-### 24 `@bocowgill`-Approved Pull Requests
+### 24 `@bocowgill`-Approved Open Pull Requests
 - **Foundational complexity & classical theorem PRs (19 approved)**:
   - `#8807` — Straight-line Boolean circuit core (`Circuit.lean`, `P ⊆ P/poly` statement in `Millennium/PvsNP.lean`)
   - `#8915` — Complete proof of $\mathsf{P} \subseteq \mathsf{P/poly}$ (`PSubsetInPPoly.lean`)
@@ -75,13 +88,13 @@ Contributions to [`google-deepmind/formal-conjectures`](https://github.com/googl
   - `#8991` — Ehrenfeucht–Fraïssé games & $\mathsf{EVEN}$ FO-inexpressibility (`EhrenfeuchtFraisse.lean`)
   - `#9024` — Ben-Sasson–Wigderson Resolution size–width trade-offs (`ProofComplexity.lean`)
   - `#9026` — Schwartz–Zippel (refactored directly onto Mathlib's `MvPolynomial.schwartz_zippel_totalDegree`) & LFKN Sum-Check (`InteractiveProofs.lean`)
-- **Wave 10 proof & conjecture PRs (5 approved + 1 awaiting re-review)**:
+- **Wave 10 proof & conjecture PRs (5 approved open; 1 closed by policy bot)**:
   - **`#9217`** *(approved)* — Proof of $\mathsf{P} \subseteq \mathsf{BPP}$ (paired with `TM2Subroutine.lean`)
   - **`#9218`** *(approved)* — Proof of Pudlák `p`-optimal proof systems under $\mathsf{P} = \mathsf{NP}$ (paired with `PudlakProofSystemOptimal.lean`)
-  - **`#9219`** *(approved)* — Proof of `isPolyTime_squareRootSum_of_twoSided` (paired with `SquareRootSumReduction.lean`)
   - **`#9220`** *(approved)* — Open complexity conjecture formalization
+  - **`#9221`** *(approved — `LGTM, thanks.`)* — `ArthurMerlinDerandomization` (Klivans–van Melkebeek Table 1 docstring fix accepted)
   - **`#9222`** *(approved)* — Open complexity conjecture formalization
-  - **`#9221`** *(awaiting re-review)* — `ArthurMerlinDerandomization` (updated with Klivans–van Melkebeek Table 1 docstring fix)
+  - **`#9219`** *(closed by scope-policy bot under `#10480`)* — Proof of `isPolyTime_squareRootSum_of_twoSided` (already-solved variants directed to Palomar; full verified proof remains in `LeanComplexity/SquareRootSumReduction.lean`)
 
 *(Note: Two foundational base files in this repository — `LeanComplexity/BitstringEncoding.lean` and `LeanComplexity/Complexity.lean` — are adapted under Apache-2.0 from `google-deepmind/formal-conjectures`, as documented in [`NOTICE`](../NOTICE).)*
 

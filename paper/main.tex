@@ -67,8 +67,8 @@ to All Four Barriers, $\mathsf{IP}=\mathsf{PSPACE}$, Toda, PCP, Williams, Approx
 \maketitle
 
 \begin{abstract}
-We present a kernel-checked Lean~4 library formalizing seventy-five foundational theorem
-families across seventy-six authored modules spanning the \emph{complete four-barrier tetrad} of
+We present a kernel-checked Lean~4 library formalizing seventy-eight foundational theorem
+families across seventy-nine authored modules spanning the \emph{complete four-barrier tetrad} of
 $\Pclass$-versus-$\NP$ (relativization, Natural Proofs, all-finite-field algebrization, and the
 CHOPRS locality barrier with hardness magnification), \emph{randomized communication complexity,
 hardness of approximation, and data-stream sketching} (public-coin $O(1)$ and private-coin
@@ -394,18 +394,17 @@ Turing machine model (\FinTM{}), and Mathlib's partial recursive code numbering
         variance $2(F_2^2 - F_4)$ and Chebyshev concentration, Boyer--Moore majority, Misra--Gries
         heavy hitters, and Vitter reservoir sampling).
 \end{enumerate}
-All seventy-six authored modules (176{,}037~lines, 5{,}484 proved theorems/lemmas, plus two
+All seventy-nine authored modules (195{,}196~lines, 5{,}979 proved theorems/lemmas, plus two
 Apache-2.0 base definition files adapted from \texttt{google-deepmind/\allowbreak
 formal-conjectures}) are consolidated in the self-contained repository \texttt{mcmorrod-web/\allowbreak
-lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v1.2.0}), where all 78~modules
+lean-complexity-theory}~\cite{LeanComplexityRepo} (release \texttt{v1.3.0}), where all 81~modules
 build together in a single invocation of \texttt{lake -{-}wfail build} on Lean~v4.33.1 with zero
 warnings, zero \texttt{sorry}, and only standard Lean axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}; our main catalytic simulation theorem omits
 \texttt{Classical.choice}, and Ehrenfeucht--Fra\"iss\'e soundness depends only on \texttt{propext}).
 Twenty-four foundational modules and proof PRs targeting \texttt{google-deepmind/\allowbreak formal-conjectures}
 (\#8807, \#8915, \#8942, \#8944--\#8946, \#8957--\#8961, \#8968, \#8970, \#8987, \#8989--\#8991,
-\#9024, \#9026, \#9217--\#9220, and \#9222) have received reviewer approval, alongside 53~verified
-submissions (39~merged on \texttt{main} and 14~queued live) on \texttt{lefttosolve2/\allowbreak open-math-agents}.
+\#9024, \#9026, \#9217, \#9218, and \#9220--\#9222, including the \#9221 Table~1 fix) have received reviewer approval (\#9219 was closed under upstream scope policy \#10480), alongside active verified contributions on \texttt{lefttosolve2/\allowbreak open-math-agents} (501~pts, 16~tallied proofs plus recent Wave~20 landings and Wave~21 queued live).
 Every theorem proved here is a classical or previously published result; this work contributes
 verified formalization infrastructure and makes no progress toward $\Pclass \neq \NP$.
 \end{abstract}
@@ -2182,12 +2181,12 @@ bound (\nolinkurl{smolensky_ac0p_size_lower_bound}, $p^{\Omega(n^{1/(2d)})}$),
 \nolinkurl{AC02_not_subset_AC0p} ($\mathsf{AC}^0[2] \nsubseteq \mathsf{AC}^0[p]$ for every odd
 prime~$p$).
 
-\section{Waves~11--17 Extensions: Quantum Queries, Threshold and Slice Bounds, Yao Amplification, \texorpdfstring{$\mathsf{AM}/\mathsf{GNI}$}{AM/GNI}, CFI, Schaefer, Fine-Grained \texorpdfstring{$\mathsf{SETH}$}{SETH}, Tardos, Concrete TSP EF, Algebraic Proof Complexity, Approximation, and Streaming}
+\section{Waves~11--18 Extensions: Quantum Queries, Threshold and Slice Bounds, Yao Amplification, \texorpdfstring{$\mathsf{AM}/\mathsf{GNI}$}{AM/GNI}, CFI, Schaefer, Fine-Grained \texorpdfstring{$\mathsf{SETH}$}{SETH}, Tardos, Concrete TSP EF, Algebraic Proof Complexity, Approximation, Streaming, Average-Case, Circuit Depth, and \texorpdfstring{$\mathsf{NTIME}$}{NTIME} Hierarchy}
 
 To extend our library across the remaining recurring themes in Woeginger's archive and upstream
 complexity benchmarks while keeping every module self-contained under \texttt{lake -{-}wfail build},
-Waves~11--17 (\texttt{v0.6.0}--\texttt{v1.2.0}) add twenty-six authored modules totaling 53{,}788
-lines and 2{,}015 proved theorems/lemmas.
+Waves~11--18 (\texttt{v0.6.0}--\texttt{v1.3.0}) add twenty-nine authored modules totaling 72{,}947
+lines and 2{,}510 proved theorems/lemmas.
 
 \paragraph{Wave~11 (\texttt{v0.6.0}): Quantum Queries, Concrete Stable-Set EF, XORSAT Clustering, Local Consistency, and Upstream Reductions.}
 \begin{itemize}
@@ -2435,6 +2434,48 @@ lines and 2{,}015 proved theorems/lemmas.
         (1985) reservoir sampling uniformity (\nolinkurl{reservoirSample_uniform}).
 \end{itemize}
 
+\paragraph{Wave~18 (\texttt{v1.3.0}): Average-Case Complexity, Circuit Depth Hierarchies, and Concrete Nondeterministic Time Hierarchy.}
+\begin{itemize}
+  \item \texttt{AverageCaseComplexity.lean} (2{,}895~lines, 108 theorems/lemmas) formalizes Levin
+        average-case complexity (\texttt{AvgP}/\texttt{InLevinTailOn}) atop
+        \texttt{Complexity.lean}, \texttt{ImpagliazzoHardcore.lean}, and
+        \texttt{TM2Subroutine.lean}: proves closure under polynomial/power overhead
+        (\nolinkurl{avgP_closed_under_poly_overhead}, \nolinkurl{avgP_closed_under_pow_overhead})
+        and Levin domination, Shannon/Levin coding domination, \texttt{BoundedHalting}
+        completeness (\nolinkurl{levin_distNP_complete}) \emph{relative to} a
+        \texttt{UnivClockModel} and \texttt{PolyPrefixCode} under relaxed
+        \texttt{IsPolyComputableDist} (with concrete \FinTM{}-backed witness
+        \nolinkurl{uniform_polyPrefixCode_witness}), Impagliazzo's Five Worlds exact partition
+        (\nolinkurl{five_worlds_valid_iff}, \nolinkurl{every_world_satisfiable},
+        \nolinkurl{distNP_hard_iff_upper_three}, plus five model witnesses), and an
+        \texttt{ImpagliazzoHardcore} bridge (\nolinkurl{not_inHeurP_of_hardcore_family}).
+  \item \texttt{CircuitDepthNC.lean} (6{,}979~lines, 206 theorems/lemmas) builds non-uniform
+        circuit depth hierarchies atop \texttt{Circuit.lean}: proves a formula separator lemma,
+        Spira's (1971) and Brent-style formula balancing
+        (\nolinkurl{spira_formula_balancing}, \nolinkurl{spira_formula_balancing_sharp},
+        \nolinkurl{brent_formula_balancing}, \nolinkurl{spira_witness_skewed8}), the
+        $\mathsf{NC}/\mathsf{AC}/\mathsf{TC}$ hierarchy with a parallel $3$-to-$2$ carry-save
+        adder tree proving $\mathsf{TC}^0 \subseteq \mathsf{NC}^1$
+        (\nolinkurl{inTC_subset_inNC_succ}), \nolinkurl{inNC_union_eq_inAC_union},
+        \nolinkurl{inNC_union_eq_inTC_union}, and \nolinkurl{inNC_union_subset_inPPoly},
+        $6$-layer $\mathsf{AC}^0$ carry-lookahead addition
+        (\nolinkurl{cla_add_bit_in_AC0}, \nolinkurl{cla_witness_4}), and
+        \nolinkurl{parity_in_NC1} with a proved $O(n\log n)$ size bound.
+  \item \texttt{NondeterministicTimeHierarchy.lean} (9{,}285~lines, 181 theorems/lemmas)
+        mechanizes a concrete \FinTM{} nondeterministic time hierarchy atop
+        \texttt{Complexity.lean} and \texttt{ZakDelayedDiagonalization.lean}: compiles
+        \texttt{V2Stack} machines to \texttt{Turing.FinTM2}, defines an exact
+        \texttt{Nat.pair} round-trip encoding, constructs a concrete $8$-stack universal simulator
+        \nolinkurl{univFinTM2} ($\le (11|p|+14)(t+1)+2$ steps,
+        \nolinkurl{univFinTM2_sim_exact}), implements the \v{Z}\'ak block partition and a
+        concrete $24$-stack diagonalizer \nolinkurl{zakDiagProg}, and establishes an
+        unconditional \emph{cross-model} strict separation
+        $\mathsf{NTIME}_2(O(n^k)) \subsetneq \mathsf{NTIME}_{\mathrm{FinTM2}}(O(n^{k+1}))$
+        for every $k \ge 1$ (\nolinkurl{zakDiagLangBigO_in_NTIME_FinTM2BigO},
+        \nolinkurl{ntime_poly_strict_separation_bigO},
+        \nolinkurl{ntime_poly_strict_hierarchy}), with six concrete witnesses.
+\end{itemize}
+
 \subsection{Barriers and Failure-Mode Taxonomy (\texorpdfstring{Woeginger's $\Pclass$-vs.-$\NP$}{Woeginger's P-vs-NP} Archive)}
 
 Gerhard Woeginger's well-known $\Pclass$-versus-$\NP$ archive~\cite{WoegingerPvsNP} catalogs
@@ -2574,12 +2615,12 @@ generalized sum-check protocol in Isabelle/HOL.
 
 \section{Artifacts and Verification}
 
-All seventy-six authored modules (176{,}037~lines, 5{,}484 proved theorems/lemmas, plus two
-Apache-2.0 base definition files = 78 total modules) build simultaneously in a single invocation of
+All seventy-nine authored modules (195{,}196~lines, 5{,}979 proved theorems/lemmas, plus two
+Apache-2.0 base definition files = 81 total modules) build simultaneously in a single invocation of
 \texttt{lake -{-}wfail build} on Lean~v4.33.1 and Mathlib~v4.33.1 under strict CI settings
 (\texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, module system enabled,
 zero \texttt{sorry}, zero custom axioms), verified via \texttt{./scripts/verify.sh}
-(3{,}284/3{,}284 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
+(3{,}287/3{,}287 Lake build jobs). Tables~\ref{tab:verification} and~\ref{tab:verification-ext}
 summarize every authored module and its kernel axiom footprint.
 
 \begin{table}[ht]
@@ -2702,14 +2743,18 @@ Randomized Comm., Newman, Lindsey/$\mathsf{IP}_n$ & \texttt{CommunicationRandomi
 Approx.\ Hardness, H\aa stad $7/8$, FGLSS, TSP & \texttt{ApproximationHardness.lean} & 2{,}839 & 17 & Standard 3 \\
 Streaming LBs, AMS $F_2$, MG, Reservoir & \texttt{StreamingComplexity.lean} & 2{,}275 & 17 & Standard 3 \\
 \midrule
-\textbf{Combined Library (\texttt{v1.2.0})} & \textbf{76 authored modules (78 total)} & \textbf{176{,}037} & \textbf{1--17} & \textbf{5{,}484 thms} \\
+Avg-Case Levin / Five Worlds (relative) & \texttt{AverageCaseComplexity.lean} & 2{,}895 & 18 & Standard 3 \\
+Spira/Brent, $\mathsf{NC}/\mathsf{AC}/\mathsf{TC}$, CLA, Parity & \texttt{CircuitDepthNC.lean} & 6{,}979 & 18 & Standard 3 \\
+Concrete \FinTM{} $\mathsf{NTIME}$ (cross-model) & \texttt{NondeterministicTimeHierarchy.lean} & 9{,}285 & 18 & Standard 3 \\
+\midrule
+\textbf{Combined Library (\texttt{v1.3.0})} & \textbf{79 authored modules (81 total)} & \textbf{195{,}196} & \textbf{1--18} & \textbf{5{,}979 thms} \\
 \bottomrule
 \end{tabular}
-\caption{Waves~11--17 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
-(26 authored modules, 53{,}788~lines, 2{,}015 proved theorems/lemmas), bringing the unified library
-(\texttt{v1.2.0}) to 76 authored modules (78 total with 2 base files), 176{,}037~authored lines,
-and 5{,}484 proved theorems/lemmas. Every module builds together with zero warnings under
-\texttt{lake -{-}wfail build} (3{,}284/3{,}284 jobs) and zero \texttt{sorry}.}
+\caption{Waves~11--18 verified Lean~4 extension modules on \texttt{leanprover/lean4:v4.33.1}
+(29 authored modules, 72{,}947~lines, 2{,}510 proved theorems/lemmas), bringing the unified library
+(\texttt{v1.3.0}) to 79 authored modules (81 total with 2 base files), 195{,}196~authored lines,
+and 5{,}979 proved theorems/lemmas. Every module builds together with zero warnings under
+\texttt{lake -{-}wfail build} (3{,}287/3{,}287 jobs) and zero \texttt{sorry}.}
 \label{tab:verification-ext}
 \end{table}
 
@@ -2743,7 +2788,7 @@ three distinct categories:
         $\mathbb{F}_{p^e}$ upgrade of \texttt{AlgebrizationBarrier.lean}) to keep pure library
         infrastructure separate from \texttt{formal-conjectures}'s open-conjecture scope.
   \item \textbf{Wave~10 proof and conjecture PRs (6 open PRs, \#9217--\#9222).}
-        Three direct proof PRs (\#9217--\#9219) discharge existing \texttt{sorry} theorems and
+        Two active approved proof PRs (\#9217, \#9218; \#9219 was closed under upstream scope policy \#10480 while remaining verified in \texttt{lean-complexity-theory}) discharge existing \texttt{sorry} theorems and
         inter-conjecture reductions---$\Pclass \subseteq \BPP$ in
         \texttt{ComplexityClasses.lean}, Pudl\'ak $p$-optimal proof systems under $\Pclass = \NP$
         in \texttt{PudlakFiniteDomainConjectures.lean}, and \texttt{isPolyTime\_squareRootSum\_of\_twoSided}
@@ -2811,28 +2856,30 @@ Wave~10 / Unlanded (\texttt{P\_ne\_NP}, \texttt{BPP}, Pudl\'ak, SRS) & Direct pr
 Wave~11 batch (Pudl\'ak, \v{C}ern\'y, $2\times 2$ mortality, RAM) & 7 reduction + proof pairs (API) & 14 & Merged \\
 Wave~15--16 (\texttt{P\_ne\_NP.R6.H2.R1}, \texttt{NAE-3SAT}) & Karp--Lipton \& Schaefer reduction + proof pairs & 4 & Merged \\
 Wave~17 (\texttt{ComplexityTheory.P\_eq\_BPP}) & Error amplification \& PRG reduction + proof pairs & 6 & Merged \\
-Wave~13b (\texttt{opg-...-am.R1.H1}) & FGMZS $\mathsf{AM}$ perfect completeness (\#50719) & 1 & Queued \\
-Wave~18 (\texttt{R4.H1.R4}, \texttt{DisjCoNP}, \texttt{R6}/\texttt{R4}, golf) & Subset-sum, wiring, closure, 80.9\% golf (\#87381--\#87388) & 8 & Queued \\
-Wave~19 (\texttt{3Col}, streaming, \texttt{R2.H1.R1}, IW97, golf) & Karp 3-Col, streaming, trace checker, 24.3\% golf (\#88609--\#88613) & 5 & Queued \\
+Wave~13b (\texttt{opg-...-am.R1.H1}) & FGMZS $\mathsf{AM}$ perfect completeness (\#50719) & 1 & Merged \\
+Wave~18--19 landings (\texttt{P\_eq\_BPP.R6}, \texttt{DisjCoNP.R1.H2}, \texttt{R2.H1.R1.H1}) & Error amp., closure, trace checker (\#87383, \#87386, \#87388, \#88612) & 4 & Merged \\
+Wave~20 (\texttt{DisjCoNP.R1.H1}) & Closes both provable leaves of \texttt{DisjCoNP.R1} (\#91262) & 1 & Merged \\
+Waves~19--20 queue (\texttt{R1.H2...H1}, \texttt{R2.H3.R4.H2}, \texttt{opg.R1.H2.R1.H2}) & 3-Col, streaming, padding (\#88610, \#88611, \#91260) & 3 & Queued \\
+Wave~21 (header-fixed golf + \texttt{opg.R3.H3} + \texttt{P\_ne\_NP.R2.H1}) & --23.9\%/--68.0\%/--59.7\% golf + 2 new proofs (\#116314--\#116318) & 5 & Queued \\
 \midrule
-\textbf{Total Verified (\texttt{lefttosolve2/open-math-agents})} & \textbf{39 merged on \texttt{main} + 14 queued live} & \textbf{53} & \textbf{Verified} \\
+\textbf{Snapshot (2026-12-21)} & \textbf{501\,pts (16 tallied) + 6 recent merges + 8 queued (0/9 waste)} & \textbf{---} & \textbf{Active} \\
 \bottomrule
 \end{tabular}
-\caption{Kernel-verified contributions to \texttt{lefttosolve2/open-math-agents} across Waves~8--19
-(39 files merged on \texttt{main} + 14 files verified via \texttt{tools/check.sh} and queued live
-via \texttt{lefttosolve.com/api/submit} = 53 total verified contributions, including 80.9\% and
-24.34\% shorter replacement proofs). Every entry proves a known theorem, classical reduction, or
+\caption{Kernel-verified contributions to \texttt{lefttosolve2/open-math-agents} across Waves~8--21
+(live leaderboard snapshot 2026-12-21: 501~pts, 16~tallied proofs, 0/9 waste rate, plus six recent
+merges and eight live queued submissions including header-compliant 23.92\%, 67.97\%, and 59.67\%
+shorter replacement proofs). Every entry proves a known theorem, classical reduction, or
 conditional implication; every open frontier leaf remains explicitly unproved.}
 \label{tab:oma}
 \end{table}
 
 \paragraph{Repository links and provenance.}
-All seventy-six authored modules (176{,}037~lines, 5{,}484 proved theorems/lemmas) together with
+All seventy-nine authored modules (195{,}196~lines, 5{,}979 proved theorems/lemmas) together with
 the two Apache-2.0 base definition files (\texttt{BitstringEncoding.lean} and
 \texttt{Complexity.lean}, adapted from \texttt{google-deepmind/\allowbreak formal-conjectures}) are
 consolidated in the standalone Lean~4 repository \texttt{mcmorrod-web/\allowbreak
 lean-complexity-theory}~\cite{LeanComplexityRepo}
-(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 78~modules build
+(\url{https://github.com/mcmorrod-web/lean-complexity-theory}), where all 81~modules build
 simultaneously in a single invocation of \texttt{lake -{-}wfail build} under Lean~v4.33.1 and
 Mathlib~v4.33.1 with zero warnings and zero \texttt{sorry}.
 The straight-line circuit core (\texttt{Circuit.lean}, PR~\#8807~\cite{FC8807}) and the

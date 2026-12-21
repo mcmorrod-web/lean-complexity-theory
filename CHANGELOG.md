@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.3.0] - 2026-12-21
+
+**81 Lean 4.33.1 modules** (**79 authored** + 2 Apache-2.0 base files), **195,196 authored LoC**, **5,979 proved theorems/lemmas**, **3,287/3,287 Lake jobs**, strict `lake --wfail build`, zero `sorry`, zero warnings, and zero custom axioms (`[propext, Classical.choice, Quot.sound]` only).
+
+### Added — Wave 18 (+3 Authored Modules, +19,159 LoC, +495 Theorems/Lemmas)
+- **`LeanComplexity/AverageCaseComplexity.lean`** (2,895 LoC, 108 theorems/lemmas) — Levin average-case complexity (`AvgP`/`InLevinTailOn`) atop `Complexity`, `ImpagliazzoHardcore`, and `TM2Subroutine`: closure under polynomial/power overhead & Levin domination, Shannon/Levin coding domination, `BoundedHalting` completeness (`levin_distNP_complete`) **relative to** `UnivClockModel` + `PolyPrefixCode` and relaxed `IsPolyComputableDist` (with concrete `FinTM2`-backed `uniform_polyPrefixCode_witness`), Impagliazzo's Five Worlds exact partition (`five_worlds_valid_iff`, `every_world_satisfiable`, `distNP_hard_iff_upper_three`, plus 5 model witnesses), and `ImpagliazzoHardcore` bridge (`not_inHeurP_of_hardcore_family`).
+- **`LeanComplexity/CircuitDepthNC.lean`** (6,979 LoC, 206 theorems/lemmas) — Non-uniform depth hierarchies atop `Circuit`: formula separator lemma, Spira (1971) & Brent-style formula balancing (`spira_formula_balancing`, `spira_formula_balancing_sharp`, `brent_formula_balancing`, `spira_witness_skewed8`), `InNC`/`InAC`/`InTC` hierarchy, parallel 3-to-2 carry-save adder tree proving `TC⁰ ⊆ NC¹` (`inTC_subset_inNC_succ`), `inNC_union_eq_inAC_union`, `inNC_union_eq_inTC_union`, `inNC_union_subset_inPPoly`, 6-layer `AC⁰` carry-lookahead addition (`cla_add_bit_in_AC0`, `cla_witness_4`), and `parity_in_NC1` (with proved $O(n \log n)$ size bound).
+- **`LeanComplexity/NondeterministicTimeHierarchy.lean`** (9,285 LoC, 181 theorems/lemmas) — Concrete `FinTM2` nondeterministic time hierarchy atop `Complexity` and `ZakDelayedDiagonalization`: `V2Stack` compiled to `Turing.FinTM2`, exact `Nat.pair` round-trip encoding, concrete 8-stack universal simulator `univFinTM2` (`≤ (11·|p| + 14)(t + 1) + 2` steps, `univFinTM2_sim_exact`), Žák block partition, concrete 24-stack diagonalizer `zakDiagProg k`, and unconditional **cross-model** strict hierarchy `InNTIME2BigO (n^k) ⊊ InNTIME_FinTM2BigO (n^{k+1})` (`k ≥ 1`: `zakDiagLangBigO_in_NTIME_FinTM2BigO`, `ntime_poly_strict_separation_bigO`, `ntime_poly_strict_hierarchy`) with 6 concrete witnesses.
+
+---
+
 ## [1.2.0] - 2026-12-12
 
 **78 Lean 4.33.1 modules** (**76 authored** + 2 Apache-2.0 base files), **176,037 authored LoC**, **5,484 proved theorems/lemmas**, **3,284/3,284 Lake jobs**, strict `lake --wfail build`, zero `sorry`, zero warnings, zero custom axioms (`[propext, Classical.choice, Quot.sound]` only), and synced companion paper (`paper/main.pdf`).

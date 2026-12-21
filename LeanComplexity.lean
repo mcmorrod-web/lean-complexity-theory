@@ -21,11 +21,13 @@ public import LeanComplexity.AbstractComplexity
 public import LeanComplexity.AlgebraicComplexity
 public import LeanComplexity.AlgebrizationBarrier
 public import LeanComplexity.ApproximationHardness
+public import LeanComplexity.AverageCaseComplexity
 public import LeanComplexity.BPPSubsetInPPoly
 public import LeanComplexity.Barrington
 public import LeanComplexity.BitstringEncoding
 public import LeanComplexity.Catalytic
 public import LeanComplexity.Circuit
+public import LeanComplexity.CircuitDepthNC
 public import LeanComplexity.CircuitLowerBound
 public import LeanComplexity.CliqueHeuristicCounterexamples
 public import LeanComplexity.CommunicationComplexity
@@ -56,6 +58,7 @@ public import LeanComplexity.LocalityBarrier
 public import LeanComplexity.MonotoneCircuitClique
 public import LeanComplexity.NaturalProofs
 public import LeanComplexity.NegationLimitedCircuit
+public import LeanComplexity.NondeterministicTimeHierarchy
 public import LeanComplexity.OneTapeLowerBound
 public import LeanComplexity.OracleIndependence
 public import LeanComplexity.PCPTheorem
