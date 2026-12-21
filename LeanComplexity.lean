@@ -25,6 +25,7 @@ public import LeanComplexity.AverageCaseComplexity
 public import LeanComplexity.BPPSubsetInPPoly
 public import LeanComplexity.Barrington
 public import LeanComplexity.BitstringEncoding
+public import LeanComplexity.BooleanFourierAnalysis
 public import LeanComplexity.Catalytic
 public import LeanComplexity.Circuit
 public import LeanComplexity.CircuitDepthNC
@@ -63,6 +64,7 @@ public import LeanComplexity.OneTapeLowerBound
 public import LeanComplexity.OracleIndependence
 public import LeanComplexity.PCPTheorem
 public import LeanComplexity.PSubsetInPPoly
+public import LeanComplexity.ParameterizedComplexity
 public import LeanComplexity.PolynomialCalculusColoring
 public import LeanComplexity.PolynomialCalculusLowerBounds
 public import LeanComplexity.PolynomialCalculusSizeDegree
@@ -89,6 +91,7 @@ public import LeanComplexity.TardosMonotoneGap
 public import LeanComplexity.ThresholdCircuitLowerBounds
 public import LeanComplexity.TimeSpaceHierarchy
 public import LeanComplexity.TodaTheorem
+public import LeanComplexity.TotalSearchTFNP
 public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
 public import LeanComplexity.WeisfeilerLemanCFI

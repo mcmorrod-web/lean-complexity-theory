@@ -2,14 +2,15 @@
 
 > Drop this file at the root of `mcmorrod-web/lean-complexity-theory` (or symlink `CLAUDE.md -> AGENTS.md`) or paste it at the start of any Claude Code / OpenAI Codex / Cursor session.
 
-## 1. Project Snapshot (as of `v1.3.0`, 2026-12-21)
+## 1. Project Snapshot (as of `v1.4.0`, 2026-12-21)
 
 - **Standalone Library (`https://github.com/mcmorrod-web/lean-complexity-theory`)**:
-  - **Release `v1.3.0`** (staged & verified `./scripts/verify.sh` 3,287/3,287 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, all 3 Wave 18 modules passed Stage-3 Judge with 0 remaining blockers; `v1.2.0` live on `main` with `paper.yml` auto-building `paper/main.pdf`): **81 Lean 4.33.1 modules** (**79 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **195,196 authored LoC**, **5,979 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
-  - **Wave 18 (`v1.3.0`) +3 Authored Modules (+19,159 LoC, +495 theorems/lemmas — Average-Case Complexity, Circuit Depth Hierarchies & Nondeterministic Time Hierarchy)**:
-    - `AverageCaseComplexity.lean` (2,895 LoC, 108 theorems/lemmas — Levin `AvgP`/`InLevinTailOn`, closure under poly/power overhead & Levin domination, `BoundedHalting` completeness relative to `UnivClockModel` + `PolyPrefixCode` & relaxed `IsPolyComputableDist` with concrete `FinTM2`-backed `uniform_polyPrefixCode_witness`, Impagliazzo's Five Worlds exact partition with 5 model witnesses, and `ImpagliazzoHardcore` bridge).
-    - `CircuitDepthNC.lean` (6,979 LoC, 206 theorems/lemmas — formula separator lemma, Spira 1971 & Brent-style formula balancing, non-uniform `InNC`/`InAC`/`InTC`, parallel 3-to-2 carry-save `TC⁰ ⊆ NC¹`, `NC = AC = TC ⊆ P/poly`, 6-layer `AC⁰` carry-lookahead addition, and `PARITY ∈ NC¹` with proved $O(n\log n)$ size).
-    - `NondeterministicTimeHierarchy.lean` (9,285 LoC, 181 theorems/lemmas — `V2Stack` compiled to `Turing.FinTM2`, exact `Nat.pair` round-trip encoding, concrete 8-stack universal simulator `univFinTM2`, Žák block partition, concrete 24-stack diagonalizer `zakDiagProg k`, and unconditional **cross-model** strict hierarchy `InNTIME2BigO (n^k) ⊊ InNTIME_FinTM2BigO (n^{k+1})` for `k ≥ 1` with 6 witnesses).
+  - **Release `v1.4.0`** (verified `./scripts/verify.sh` 3,290/3,290 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, all 3 Wave 19 modules passed Stage-3 Judge with 0 remaining blockers; `v1.3.0` live on `main` at `c332c928` with both CI workflows green and `main.pdf` `1,017,323 B` attached): **84 Lean 4.33.1 modules** (**82 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **204,043 authored LoC**, **6,238 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
+  - **Wave 19 (`v1.4.0`) +3 Authored Modules (+8,847 LoC, +259 theorems/lemmas — Boolean Fourier Analysis, Parameterized Complexity & TFNP)**:
+    - `BooleanFourierAnalysis.lean` (3,039 LoC, 137 theorems/lemmas — Walsh–Fourier inversion/Plancherel/Parseval/Poincaré + `PCPTheorem` bridge, `(2,4)`-Hypercontractivity, Bonami $9^d$, KKL, Kalai symmetric Arrow's Theorem, LMN decision-tree degree & restricted-$\rho$ $\mathsf{AC}^0$/width-$w$ DNF Fourier tails, 4 witnesses).
+    - `ParameterizedComplexity.lean` (2,950 LoC, 54 theorems/lemmas — abstract-cost `FPT`/`XP`/`fpt_iff_kernelizable`, Buss Vertex Cover kernel with exact $2k^2+k+2$ vertex bound & $O(2^k|E|)$ branching, Sunflower $d$-Hitting Set kernel, AYZ color-coding for $k$-Path, `W[1]`-style FPT reductions & conditional ETH bridges, 5 witnesses).
+    - `TotalSearchTFNP.lean` (2,858 LoC, 68 theorems/lemmas — concrete `FinTM2` `p_eq_np_implies_tfnp_eq_fp`, `tfnp_eq_fp_implies_np_inter_conp_eq_p`, Megiddo–Papadimitriou `np_eq_conp_of_tfnp_np_hard`, `PPAD`/`PPADS`/`PPA`/`PPP`/`PLS`/`EOPL` totality & inclusion web, 2D Sperner, Thomason second Hamiltonian cycle, weighted `LocalMaxCut` bridged to `ApproximationHardness`, adaptive query lower bounds, 6 witnesses).
+  - **Wave 18 (`v1.3.0`) +3 Authored Modules (+19,159 LoC, +495 theorems/lemmas)**: `AverageCaseComplexity.lean` (2,895 LoC, 108 thms), `CircuitDepthNC.lean` (6,979 LoC, 206 thms), `NondeterministicTimeHierarchy.lean` (9,285 LoC, 181 thms).
   - **Wave 17 (`v1.2.0`) +3 Authored Modules (+7,160 LoC, +313 theorems/lemmas)**: `CommunicationRandomized.lean` (2,046 LoC), `ApproximationHardness.lean` (2,839 LoC), `StreamingComplexity.lean` (2,275 LoC).
   - **Wave 16 (`v1.1.0`) +2 Authored Modules (+5,938 LoC, +240 theorems/lemmas)**: `PolynomialCalculusLowerBounds.lean` (3,150 LoC), `PolynomialCalculusSizeDegree.lean` (2,788 LoC).
   - **Wave 15 (`v1.0.0`) +4 Authored Modules (+8,594 LoC)**: `TardosMonotoneGap.lean` (1,508 LoC), `TSPExtendedFormulation.lean` (2,296 LoC), `CliqueHeuristicCounterexamples.lean` (2,777 LoC), `PolynomialCalculusColoring.lean` (2,013 LoC).
@@ -22,10 +23,10 @@
   - **24 `@bocowgill`-approved open PRs** (`#8807`–`#9026` + `#9217`, `#9218`, `#9220`, `#9221`, `#9222`, incl. `#9221` Table 1 fix `LGTM, thanks.`) — keep untouched! (`#9219` was closed by scope-policy bot under `#10480`.)
   - **10 earlier staged conjecture PRs** remain on the shelf — dedupe against `@henrykmichalewski` `#5421`–`#5430` before pushing (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis` are duplicate-free).
 - **LeftToSolve (`lefttosolve2/open-math-agents` & `lefttosolve.com/a/mcmorrod-web`)**:
-  - **`501 pts`, `16 verified proofs` tallied (`#298/500`, `0/9` waste rate as of `2026-12-21 09:52 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). Queued live: `#88610`, `#88611`, `#91260` + Wave 21 (`#116314`–`#116318`, header-fixed replacements + `opg-p-vs-np.R3.H3` + `P_ne_NP.R2.H1`). Wave 22 staged (`P_ne_NP.R4.H1.R4.H1` header-fixed -78.65%, `opg-p-vs-np.R8.H2`, `P_ne_NP.R4.H1.R1.H2.R2.H2`).
+  - **`501 pts`, `16 verified proofs` tallied (`#301/500`, `2026-12-21 21:45 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). **11 queued live**: `#88610`, `#88611`, `#91260`, Wave 21 (`#116314`–`#116318`, `#116318` still queued), Wave 22 (`#121596`–`#121598`, incl. `P_ne_NP.R4.H1.R4.H1` header-fixed `-78.65%`). Wave 23 in progress (`opg-p-vs-np.R10.H2`, `P_ne_NP.R1.H2.R2.H2.R2.H3`).
 - **OpenGoat (`pequalnp.com` / `open-goat/pequalnp-proofs`, `A-395`)**:
   - Complete Lean 4.33.1 formalization across `PolynomialCalculusColoring.lean`, `PolynomialCalculusLowerBounds.lean`, and `PolynomialCalculusSizeDegree.lean`.
-- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.3.0` (auto-built by `.github/workflows/paper.yml` on push).
+- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.4.0` (auto-built by `.github/workflows/paper.yml` on push).
 
 ---
 
@@ -60,17 +61,17 @@
 
 ## 3. Token-Efficient Next Workstreams (Pick ONE per Session)
 
-1. **LeftToSolve Monitoring & Wave 20**:
-   - Track runner merges of `#50719`, Wave 18 (`#87381`–`#87388`), and Wave 19 (`#88609`–`#88613`).
-   - Target newly opened leaves under our IW97 split (`P_eq_BPP.R1.H1.R1.H2.R2.H2.R1.H2.R1.{H1,H2}`) or remaining uncontested `DisjointCoNP.R1.H1` / `P_ne_NP` leaves.
+1. **LeftToSolve Monitoring & Wave 23+**:
+   - Track runner merges of Waves 19–22 (`#88610`, `#88611`, `#91260`, `#116314`–`#116318`, `#121596`–`#121598`) and submit Wave 23 (`opg-p-vs-np.R10.H2`, `P_ne_NP.R1.H2.R2.H2.R2.H3`).
+   - Scout newly opened provable leaves with zero pending GitHub claims (`by=other`).
 2. **DeepMind `formal-conjectures` Review Queue**:
    - Monitor merges on the 24 approved PRs + re-review of `#9221`.
    - Push the 3 duplicate-free shelf conjectures (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis`) once the queue clears.
-3. **`lean-complexity-theory` Wave 18 (`v1.3.0`, 76 → 79+ Authored Modules)**:
-   - High-impact next modules:
-     - `AverageCaseComplexity.lean`: Levin's `DistNP` / `AvgP` completeness + Impagliazzo's Five Worlds formal hierarchy.
-     - `CircuitDepthNC.lean`: Spira (1971) / Brent formula balancing, `NC^k` / `AC^k` / `TC^k` hierarchy, carry-lookahead addition in `AC^0`.
-     - `NondeterministicTimeHierarchy.lean`: Concrete Cook (1973) / Seiferas–Fischer–Meyer / Žák concrete `FinTM2` nondeterministic time hierarchy (`NTIME(n^k) ⊊ NTIME(n^{k+1})`).
+3. **`lean-complexity-theory` Wave 20 (`v1.5.0`, 82 → 85+ Authored Modules)**:
+   - Candidate next modules (building on Wave 19):
+     - `UniqueGamesAndSDP.lean`: UGC statement, Goemans–Williamson general rounding theorem, and Khot–Kindler–Mossel–O'Donnell (2007) majority-is-stablest bridge via `BooleanFourierAnalysis.lean`.
+     - `TreewidthAndCourcelle.lean`: Tree decompositions, dynamic programming for `k`-Coloring / Independent Set / Vertex Cover parameterized by treewidth, complementing `ParameterizedComplexity.lean`.
+     - `CryptographyFoundations.lean`: Concrete PRG-to-PRF (GGM) and OWF-to-hardcore-predicate reductions bridging `YaoOWFAmplification.lean`, `GoldreichLevin.lean`, and `LeftoverHashLemma.lean`.
 
 ---
 
