@@ -2,19 +2,19 @@
 
 > **Epistemic Hygiene Disclaimer:** Every contribution documented below is either a **`[PROVED]`** classical / previously published theorem, a **`[CONDITIONAL]`** structural reduction, a **`[BARRIER]`** formalization, or a formal **`[OPEN]`** conjecture statement. **No claim is made** toward resolving $\mathsf{P} \stackrel{?}{=} \mathsf{NP}$, $\mathsf{NP} \stackrel{?}{=} \mathsf{coNP}$, $\mathsf{P} \stackrel{?}{=} \mathsf{BPP}$, or any other open separation in computational complexity theory.
 
-*Verified status snapshot as of **2026-12-21**.*
+*Verified status snapshot as of **2026-12-22**.*
 
 To validate that the formalizations in `mcmorrod-web/lean-complexity-theory` transfer cleanly to independent third-party Lean 4 specifications without modifying upstream definitions, we actively contribute verified proofs, modular reductions, proof compressions, and open-conjecture formalizations across three public Lean 4 complexity ecosystems.
 
 ---
 
-## Summary Snapshot (2026-12-21)
+## Summary Snapshot (2026-12-22)
 
 | Ecosystem | Verified Contribution Total | Current Status |
 | :--- | :--- | :--- |
-| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **`501 pts` (`16 verified proofs` tallied) + recent landings & live queue** | `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` **merged on `origin/main`**; `#88610`, `#88611`, `#91260` + **Wave 21 (`#116314`–`#116318`) + Wave 22 (`#121596`–`#121598`) queued live** |
+| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **`501 pts` (`16 verified proofs` tallied) + recent landings & live queue** | `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` **merged on `origin/main`**; `#88610`, `#88611`, `#91260` + **Waves 21–23 (`#116314`–`#116318`, `#121596`–`#121598`, `#122072`–`#122073`) queued live** |
 | **Google DeepMind `formal-conjectures`** (`google-deepmind/formal-conjectures`) | **24 active approved open PRs** | **All 24 open PRs `@bocowgill`-approved** (`#8807`–`#9026`, `#9217`–`#9218`, `#9220`–`#9222`, incl. `#9221` Table 1 fix); `#9219` closed by scope-policy bot under `#10480` |
-| **OpenGoat `A-395`** (`pequalnp.com` / `open-goat/pequalnp-proofs`) | **3 Lean 4.33.1 modules** | Complete kernel-checked formalization of all three unchecked `READING.md` remarks + unconditional Grigoriev/BGIP & IPS/ABRW PCR lower bounds |
+| **OpenGoat `A-395`** (`pequalnp.com` / `open-goat/pequalnp-proofs`) | **4 Lean 4.33.1 modules** | Complete kernel-checked formalization of all three unchecked `READING.md` remarks, unconditional Grigoriev/BGIP & IPS/ABRW PCR lower bounds, plus $S_3$-equivariant pair-indicator LP/Farkas & KMS PSD analysis |
 
 ---
 
@@ -22,8 +22,8 @@ To validate that the formalizations in `mcmorrod-web/lean-complexity-theory` tra
 
 LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents), profile [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) serves as an independent, adversarial Lean 4 verification harness: every submitted reduction and proof leaf must compile verbatim against fixed third-party statements (`OMAStatements` / `OMAReductions`), stay under `512 KiB`, pass `tools/lint.py` and sandboxed `tools/check.sh` with `verdict: accepted`, preserve required `-- Credit:` / `-- Source:` headers on replacements, and use only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### Totals & Queue Accounting (`2026-12-21`)
-- **Leaderboard snapshot (`2026-12-21 21:45 UTC`)**: **`501 pts`**, **`16 verified proofs`** tallied (`#301/500`, `1 pt` behind `#300`, `2` proofs with points on hold).
+### Totals & Queue Accounting (`2026-12-22`)
+- **Leaderboard snapshot (`2026-12-21 23:20 UTC`)**: **`501 pts`**, **`16 verified proofs`** tallied (`#301/500`, `1 pt` behind `#300`, `2` proofs with points on hold).
 - **Newly confirmed landings on `origin/main`** (beyond the earlier `#167253`, Unlanded 14, Wave 11, Wave 15, Wave 16, and Wave 17 `P_eq_BPP` merges):
   - **`#87388`** (`reductions/ComplexityTheory.P_eq_BPP.R6.lean`) — merged.
   - **`#87383`** (`proofs/ComplexityTheory.P_eq_BPP.R6.H1.lean`) — merged.
@@ -31,7 +31,7 @@ LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/o
   - **`#50719`** (`proofs/opg-unconditional-derandomization-of-mathcal-am.R1.H1.lean`) — merged Dec 19 (`+57 pts` pending tally).
   - **`#87386`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H2.lean`) — merged (`6da8a2a1871a`).
   - **`#91262`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H1.lean`) — merged (`b2579534c01e`), closing both provable leaves of `DisjointCoNP.R1`!
-- **Currently queued live (`11` entries)**:
+- **Currently queued live (`13` entries)**:
   - **Waves 19–20** (`3` entries): `#88610` (`P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1`), `#88611` (`P_ne_NP.R2.H3.R4.H2`), `#91260` (`opg-p-vs-np.R1.H2.R1.H2`).
   - **Wave 21** (`5` entries, submission `75988e5d855b8752aaa342f3`, all 5 passed official `tools/check.sh` `verdict: accepted`):
     - `#116314` `proofs/ComplexityTheory.P_eq_BPP.R2.H3.lean` (header-fixed replacement, `-23.92%`)
@@ -43,18 +43,21 @@ LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/o
     - `#121596` `proofs/ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.H2.lean`
     - `#121597` `proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H1.lean` (header-fixed replacement, `-78.65%`)
     - `#121598` `proofs/opg-p-vs-np.R8.H2.lean`
+  - **Wave 23** (`2` entries, both passed official `tools/check.sh` `verdict: accepted`):
+    - `#122072` `proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean` (`157,319 B`, 3,111 lines)
+    - `#122073` `proofs/opg-p-vs-np.R10.H2.lean` (`177,464 B`, 3,512 lines)
 
 ### Breakdown by Target Family
 
 | Target Family | Representative Verified Reductions & Proof Leaves (`[PROVED]` / `[CONDITIONAL]`) |
 | :--- | :--- |
-| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H3` `#116316`, `R4.H1.R4.H1` `#121597`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`); `R4.H1.R1.H2.R2.H2` (`#121596`); `R2.H1` (`#116318`, queued); and `R2.H3.R4.H2` (`#88611`) |
+| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H3` `#116316`, `R4.H1.R4.H1` `#121597`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2.R2.H3` `#122072`); `R4.H1.R1.H2.R2.H2` (`#121596`); `R2.H1` (`#116318`, queued); and `R2.H3.R4.H2` (`#88611`) |
 | **`ComplexityTheory.NP_ne_coNP`** | Cook–Reckhow / `FinTM2` verifier & proof-system reductions (`R1.H1`, `R1.H2.R1.H1`, `R2`+`R2.H1`) |
 | **`ComplexityTheory.P_eq_BPP`** | Derandomization / amplification reductions and leaves (`R1.H1.R1.H2.R1.H2.R1`+`H1`, `R1.H1.R1.H2.R2`+`H1`, `R2.H3` `#116314`, `R3`+`R3.H1`, `R4`+`R4.H1` `#116315`, `R5`+`R5.H1`, `R6` `#87388` + `R6.H1` `#87383`) |
 | **`DisjointNPPairs`** | Complete disjoint $\mathsf{NP}$ / $\mathsf{coNP}$ pair reductions & leaves under $\mathsf{NP} = \mathsf{coNP}$ (`exists_of_NP_eq_coNP.*`, `R2.H1.R1.H1` `#88612`, `R2.H1.R1.H2`, `no_complete_disjoint_coNP_pair.R1` + **`H1` `#91262`** + **`H2` `#87386`** merged) |
 | **`PudlakFiniteDomain`** | Cook–Reckhow / Pudlák `p`-optimal proof system & `UP` / `TFNP` reductions (`sat_no_p_optimal_proof_system.R1`+`H1`, `up_no_complete_language.R1`+`H1`, `sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.*`, `tfnp_no_complete_problem.variants.exists_of_NP_eq_coNP`) |
 | **`PolyTime.isPolyTime_squareRootSum`** | Quadratic-time binary-squaring `FinTM2` reduction `R1` + `R1.H2` (paired with `LeanComplexity/SquareRootSumReduction.lean`) |
-| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), **`opg-unconditional-derandomization-of-mathcal-am.R1.H1`** (`#50719` merged, FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), `opg-p-vs-np.R1.H2.R1.H2` (`#91260`), `opg-p-vs-np.R3.H3` (`#116317`), `opg-p-vs-np.R8.H2` (`#121598`), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
+| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), **`opg-unconditional-derandomization-of-mathcal-am.R1.H1`** (`#50719` merged, FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), `opg-p-vs-np.R1.H2.R1.H2` (`#91260`), `opg-p-vs-np.R3.H3` (`#116317`), `opg-p-vs-np.R8.H2` (`#121598`), `opg-p-vs-np.R10.H2` (`#122073`), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
 | **`wpc-one-way-functions`** | `wpc-one-way-functions.R1.H2.R1.H2` (Yao 1982 weak-to-strong OWF amplification via concrete 28-stack `FinTM2` compiler, paired with `YaoOWFAmplification.lean`) |
 
 ### Notable Proof-Compression Replacements (Header-Compliant Waves 21–22)
@@ -105,7 +108,7 @@ Contributions to [`google-deepmind/formal-conjectures`](https://github.com/googl
 
 ## 3. OpenGoat (`pequalnp.com` / `open-goat/pequalnp-proofs` — Article `A-395`)
 
-OpenGoat article `A-395` (*"The posted claim that P = NP: what its Lean proves, and a 22-vertex graph its method cannot decide"*, backed by `READING.md`) identified three mathematical remarks about Polynomial Calculus over $\mathbb{F}_3$ for 3-coloring that were checked by hand or external solvers rather than machine-checked. All three remarks — plus unconditional exponential PCR size lower bounds — are now completely kernel-verified in **Lean 4.33.1** across three modules in this library:
+OpenGoat article `A-395` (*"The posted claim that P = NP: what its Lean proves, and a 22-vertex graph its method cannot decide"*, backed by `READING.md`) identified three mathematical remarks about Polynomial Calculus over $\mathbb{F}_3$ for 3-coloring that were checked by hand or external solvers rather than machine-checked. All three remarks — plus unconditional exponential PCR size lower bounds — are now completely kernel-verified in **Lean 4.33.1** across four modules in this library:
 
 | `READING.md` Item / Result | Mathematical Content | Verified Lean 4.33.1 Module & Key Theorems |
 | :--- | :--- | :--- |
@@ -116,3 +119,4 @@ OpenGoat article `A-395` (*"The posted claim that P = NP: what its Lean proves, 
 | **`§7.9`** (`[PROVED]`) | Lagrange-indicator completeness of 1-variable $\mathbb{F}_3$ PC sharpened to degree $2n$ (and hence $2n + 1$) | [`PolynomialCalculusLowerBounds.lean`](../LeanComplexity/PolynomialCalculusLowerBounds.lean) (`sum_lagrangeIndicator`, `pc1_complete_deg_two_mul`, `pc1_complete_deg_two_mul_add_one`) |
 | **Unconditional Tseitin PC Degree Lower Bounds** (`[PROVED]`, `[BARRIER]`) | Grigoriev (1998) / BGIP (2001) cut-gap lower bounds over every field of $\mathrm{char}\neq 2$: expanders $\Omega(n)$, 2D torus $\Omega(\sqrt{N})$, and 3D torus $\Omega(N^{2/3})$ | [`PolynomialCalculusLowerBounds.lean`](../LeanComplexity/PolynomialCalculusLowerBounds.lean) (`tseitin_pc_degree_lb`, `tseitin_expander_linear_degree_lb`, `torus2D_tseitin_unsat_and_hard`, `torus3D_tseitin_unsat_and_hard`) |
 | **Unconditional Exponential PCR Size Lower Bounds** (`[PROVED]`, `[BARRIER]`) | Impagliazzo–Pudlák–Sgall (1999) / ABRW (2002) size–degree trade-off + $0/1$-PCR $\to \pm 1$-PC transfer yielding $2^{\Omega(N^{1/3})}$ (3D torus) and $2^{\Omega(N)}$ (expanders) monomial-size lower bounds over every field of $\mathrm{char}\neq 2$ | [`PolynomialCalculusSizeDegree.lean`](../LeanComplexity/PolynomialCalculusSizeDegree.lean) (`pcr_size_degree_tradeoff`, `pcr_refutation_transfer_pmOne`, `torus3D_tseitin_pcr_unsat_and_exp_hard`, `expander_tseitin_pcr_exp_size_lb`) |
+| **$S_3$-Equivariant Pair-Indicator 3-Coloring LP & KMS SDP** (`[PROVED]`, `[BARRIER]`) | Nested $A_0 \supseteq A_1 \supseteq A_2$ relaxations, universal triangle-free $q=2/5$ ghost barrier (`grotzsch_A0_feasible`, `a395Graph_A0_feasible`), rational Farkas dual refutations of $K_4$, Moser spindle & 11-vertex Grötzsch (`grotzsch_A0_vs_A1_separation`), plus exact KMS $3Q - J \succeq 0$ PSD separation (`psd_separates_fractional_ghost`) | [`EquivariantColoringLP.lean`](../LeanComplexity/EquivariantColoringLP.lean) (`triangleFree_A0_feasible_ghost`, `farkas_dual_unsat`, `grotzsch_A0_vs_A1_separation`, `three_Q_sub_J_psd_of_coloring`, `psd_separates_fractional_ghost`) |

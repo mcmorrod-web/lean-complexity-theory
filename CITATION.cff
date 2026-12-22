@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/mcmorrod-web/lean-complexity-theory"
 url: "https://github.com/mcmorrod-web/lean-complexity-theory"
 license: Apache-2.0
-version: "1.4.0"
-date-released: "2026-12-21"
+version: "1.5.0"
+date-released: "2026-12-22"
 keywords:
   - lean4
   - mathlib
@@ -84,3 +84,9 @@ keywords:
   - ppad
   - sperner-lemma
   - thomason-lollipop
+  - weak-eth
+  - surviving-hardness
+  - equivariant-coloring-lp
+  - farkas-certificates
+  - kms-sdp
+  - model-fidelity-audit

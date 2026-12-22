@@ -2,14 +2,15 @@
 
 > Drop this file at the root of `mcmorrod-web/lean-complexity-theory` (or symlink `CLAUDE.md -> AGENTS.md`) or paste it at the start of any Claude Code / OpenAI Codex / Cursor session.
 
-## 1. Project Snapshot (as of `v1.4.0`, 2026-12-21)
+## 1. Project Snapshot (as of `v1.5.0`, 2026-12-22)
 
 - **Standalone Library (`https://github.com/mcmorrod-web/lean-complexity-theory`)**:
-  - **Release `v1.4.0`** (verified `./scripts/verify.sh` 3,290/3,290 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, all 3 Wave 19 modules passed Stage-3 Judge with 0 remaining blockers; `v1.3.0` live on `main` at `c332c928` with both CI workflows green and `main.pdf` `1,017,323 B` attached): **84 Lean 4.33.1 modules** (**82 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **204,043 authored LoC**, **6,238 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
-  - **Wave 19 (`v1.4.0`) +3 Authored Modules (+8,847 LoC, +259 theorems/lemmas — Boolean Fourier Analysis, Parameterized Complexity & TFNP)**:
-    - `BooleanFourierAnalysis.lean` (3,039 LoC, 137 theorems/lemmas — Walsh–Fourier inversion/Plancherel/Parseval/Poincaré + `PCPTheorem` bridge, `(2,4)`-Hypercontractivity, Bonami $9^d$, KKL, Kalai symmetric Arrow's Theorem, LMN decision-tree degree & restricted-$\rho$ $\mathsf{AC}^0$/width-$w$ DNF Fourier tails, 4 witnesses).
-    - `ParameterizedComplexity.lean` (2,950 LoC, 54 theorems/lemmas — abstract-cost `FPT`/`XP`/`fpt_iff_kernelizable`, Buss Vertex Cover kernel with exact $2k^2+k+2$ vertex bound & $O(2^k|E|)$ branching, Sunflower $d$-Hitting Set kernel, AYZ color-coding for $k$-Path, `W[1]`-style FPT reductions & conditional ETH bridges, 5 witnesses).
-    - `TotalSearchTFNP.lean` (2,858 LoC, 68 theorems/lemmas — concrete `FinTM2` `p_eq_np_implies_tfnp_eq_fp`, `tfnp_eq_fp_implies_np_inter_conp_eq_p`, Megiddo–Papadimitriou `np_eq_conp_of_tfnp_np_hard`, `PPAD`/`PPADS`/`PPA`/`PPP`/`PLS`/`EOPL` totality & inclusion web, 2D Sperner, Thomason second Hamiltonian cycle, weighted `LocalMaxCut` bridged to `ApproximationHardness`, adaptive query lower bounds, 6 witnesses).
+  - **Release `v1.5.0`** (verified `./scripts/verify.sh` 3,293/3,293 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, all 3 Wave 20 modules passed Stage-3 Judge with 0 remaining blockers; `v1.4.0` live on `main` at `b3449ec2` with both CI workflows green and `main.pdf` `1,044,972 B` attached): **87 Lean 4.33.1 modules** (**85 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **208,977 authored LoC**, **6,425 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
+  - **Wave 20 (`v1.5.0`) +3 Authored Modules (+4,934 LoC, +187 theorems/lemmas — Post-ETH Surviving Hardness, $S_3$-Equivariant Coloring LP/SDP & Model-Fidelity Audit)**:
+    - `WeakETHAndSurvivingHardness.lean` (2,349 LoC, 63 thms/lemmas — `HasSlightlySubexpKCNF`, `WeakETH`, `UnboundedCNFSETH`, separating models `¬ETH ∧ WeakETH ∧ OVH`, surviving Diameter 2-vs-3 & Dominating Set lower bounds under `WeakETH`, linear-vs-quadratic blowup triage, 6 witnesses).
+    - `EquivariantColoringLP.lean` (1,413 LoC, 77 thms/lemmas — $S_3$-invariant pair-indicator $q_{uv}$ + $\mathbb{F}_3$ bridge, nested $A_0 \supseteq A_1 \supseteq A_2$, universal triangle-free $q=2/5$ ghost barrier, kernel-checked rational Farkas refutations of $K_4$, Moser spindle & 11-vertex Grötzsch separating $A_1$ from $A_0$, exact KMS $3Q - J \succeq 0$ PSD identity).
+    - `ModelFidelityAudit.lean` (1,172 LoC, 47 thms/lemmas — ungrounded cost-model collapse `ungrounded_P_eq_NP`, advice collapse vs. `InPPoly ⊂ Set.univ`, canonical `FinTM2` countability `countable_P`/`NP`/`coNP` + Cantor diagonalization `not_countable_DecisionProblem` certifying `P ⊂ NP ⊂ Set.univ`, cross-model `DetTM`/`Circuit` consistency & Lean pitfall guards).
+  - **Wave 19 (`v1.4.0`) +3 Authored Modules (+8,847 LoC, +259 theorems/lemmas)**: `BooleanFourierAnalysis.lean` (3,039 LoC, 137 thms), `ParameterizedComplexity.lean` (2,950 LoC, 54 thms), `TotalSearchTFNP.lean` (2,858 LoC, 68 thms).
   - **Wave 18 (`v1.3.0`) +3 Authored Modules (+19,159 LoC, +495 theorems/lemmas)**: `AverageCaseComplexity.lean` (2,895 LoC, 108 thms), `CircuitDepthNC.lean` (6,979 LoC, 206 thms), `NondeterministicTimeHierarchy.lean` (9,285 LoC, 181 thms).
   - **Wave 17 (`v1.2.0`) +3 Authored Modules (+7,160 LoC, +313 theorems/lemmas)**: `CommunicationRandomized.lean` (2,046 LoC), `ApproximationHardness.lean` (2,839 LoC), `StreamingComplexity.lean` (2,275 LoC).
   - **Wave 16 (`v1.1.0`) +2 Authored Modules (+5,938 LoC, +240 theorems/lemmas)**: `PolynomialCalculusLowerBounds.lean` (3,150 LoC), `PolynomialCalculusSizeDegree.lean` (2,788 LoC).
@@ -23,10 +24,10 @@
   - **24 `@bocowgill`-approved open PRs** (`#8807`–`#9026` + `#9217`, `#9218`, `#9220`, `#9221`, `#9222`, incl. `#9221` Table 1 fix `LGTM, thanks.`) — keep untouched! (`#9219` was closed by scope-policy bot under `#10480`.)
   - **10 earlier staged conjecture PRs** remain on the shelf — dedupe against `@henrykmichalewski` `#5421`–`#5430` before pushing (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis` are duplicate-free).
 - **LeftToSolve (`lefttosolve2/open-math-agents` & `lefttosolve.com/a/mcmorrod-web`)**:
-  - **`501 pts`, `16 verified proofs` tallied (`#301/500`, `2026-12-21 21:45 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). **11 queued live**: `#88610`, `#88611`, `#91260`, Wave 21 (`#116314`–`#116318`, `#116318` still queued), Wave 22 (`#121596`–`#121598`, incl. `P_ne_NP.R4.H1.R4.H1` header-fixed `-78.65%`). Wave 23 in progress (`opg-p-vs-np.R10.H2`, `P_ne_NP.R1.H2.R2.H2.R2.H3`).
+  - **`501 pts`, `16 verified proofs` tallied (`#301/500`, `2026-12-21 23:20 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). **13 queued live**: `#88610`, `#88611`, `#91260`, Wave 21 (`#116314`–`#116318`, `#116318` still queued), Wave 22 (`#121596`–`#121598`), Wave 23 (`#122072`–`#122073`). Wave 24 staged (`opg-p-vs-np.R10.H1`, `opg-p-vs-np.R9.{H2,H3,H4}`).
 - **OpenGoat (`pequalnp.com` / `open-goat/pequalnp-proofs`, `A-395`)**:
-  - Complete Lean 4.33.1 formalization across `PolynomialCalculusColoring.lean`, `PolynomialCalculusLowerBounds.lean`, and `PolynomialCalculusSizeDegree.lean`.
-- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.4.0` (auto-built by `.github/workflows/paper.yml` on push).
+  - Complete Lean 4.33.1 formalization across `PolynomialCalculusColoring.lean`, `PolynomialCalculusLowerBounds.lean`, `PolynomialCalculusSizeDegree.lean`, and `EquivariantColoringLP.lean`.
+- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.5.0` (auto-built by `.github/workflows/paper.yml` on push).
 
 ---
 
@@ -61,16 +62,15 @@
 
 ## 3. Token-Efficient Next Workstreams (Pick ONE per Session)
 
-1. **LeftToSolve Monitoring & Wave 23+**:
-   - Track runner merges of Waves 19–22 (`#88610`, `#88611`, `#91260`, `#116314`–`#116318`, `#121596`–`#121598`) and submit Wave 23 (`opg-p-vs-np.R10.H2`, `P_ne_NP.R1.H2.R2.H2.R2.H3`).
-   - Scout newly opened provable leaves with zero pending GitHub claims (`by=other`).
-2. **DeepMind `formal-conjectures` Review Queue**:
-   - Monitor merges on the 24 approved PRs + re-review of `#9221`.
-   - Push the 3 duplicate-free shelf conjectures (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis`) once the queue clears.
-3. **`lean-complexity-theory` Wave 20 (`v1.5.0`, 82 → 85+ Authored Modules)**:
-   - Candidate next modules (building on Wave 19):
-     - `UniqueGamesAndSDP.lean`: UGC statement, Goemans–Williamson general rounding theorem, and Khot–Kindler–Mossel–O'Donnell (2007) majority-is-stablest bridge via `BooleanFourierAnalysis.lean`.
-     - `TreewidthAndCourcelle.lean`: Tree decompositions, dynamic programming for `k`-Coloring / Independent Set / Vertex Cover parameterized by treewidth, complementing `ParameterizedComplexity.lean`.
+1. **LeftToSolve Monitoring & Wave 25**:
+   - Track runner merges of Waves 19–24 (`#88610`–`#122073` + Wave 24).
+   - Scout newly opened unclaimed provable leaves (e.g. `ComplexityTheory.NP_ne_coNP.R10.{H2,H3}`) with zero pending GitHub claims (`by=other`).
+2. **Palomar Registry (`palomar-registry.org`, MSC `68Q25`)**:
+   - Package 2–3 standalone `Challenge.lean` / `Solution.lean` submissions from `lean-complexity-theory` (`SquareRootSumReduction`, `PolynomialCalculusSizeDegree`, `TotalSearchTFNP`, `EquivariantColoringLP`).
+3. **`lean-complexity-theory` Wave 21 (`v1.6.0`, 85 → 88+ Authored Modules)**:
+   - Candidate next modules:
+     - `UniqueGamesAndSDP.lean`: UGC statement, Goemans–Williamson general rounding theorem, and Khot–Kindler–Mossel–O'Donnell majority-is-stablest bridge via `BooleanFourierAnalysis.lean`.
+     - `TreewidthAndCourcelle.lean`: Tree decompositions and DP for `k`-Coloring / Independent Set / Vertex Cover parameterized by treewidth, complementing `ParameterizedComplexity.lean`.
      - `CryptographyFoundations.lean`: Concrete PRG-to-PRF (GGM) and OWF-to-hardcore-predicate reductions bridging `YaoOWFAmplification.lean`, `GoldreichLevin.lean`, and `LeftoverHashLemma.lean`.
 
 ---

@@ -38,6 +38,7 @@ public import LeanComplexity.ConcretePolynomialHierarchy
 public import LeanComplexity.CookLevin
 public import LeanComplexity.DecisionTreeComplexity
 public import LeanComplexity.EhrenfeuchtFraisse
+public import LeanComplexity.EquivariantColoringLP
 public import LeanComplexity.ExactExponentialAlgorithms
 public import LeanComplexity.ExtendedFormulations
 public import LeanComplexity.FaginTheorem
@@ -56,6 +57,7 @@ public import LeanComplexity.LeftoverHashLemma
 public import LeanComplexity.LocalConsistency
 public import LeanComplexity.LocalNC0
 public import LeanComplexity.LocalityBarrier
+public import LeanComplexity.ModelFidelityAudit
 public import LeanComplexity.MonotoneCircuitClique
 public import LeanComplexity.NaturalProofs
 public import LeanComplexity.NegationLimitedCircuit
@@ -94,6 +96,7 @@ public import LeanComplexity.TodaTheorem
 public import LeanComplexity.TotalSearchTFNP
 public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
+public import LeanComplexity.WeakETHAndSurvivingHardness
 public import LeanComplexity.WeisfeilerLemanCFI
 public import LeanComplexity.WilliamsCircuitLowerBound
 public import LeanComplexity.XorSatClustering
