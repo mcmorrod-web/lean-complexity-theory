@@ -1,14 +1,14 @@
 # Architecture & Module Dependency Map (`lean-complexity-theory`)
 
-This document maps the thematic layers and exact inter-module import graph of **`mcmorrod-web/lean-complexity-theory`** across all **87 Lean 4.33.1 modules** (**85 authored modules** — including the 3 Wave 17, 3 Wave 18, 3 Wave 19, and 3 Wave 20 modules — plus the **2 Apache-2.0 base files** `BitstringEncoding.lean` and `Complexity.lean`), all unified by the root barrel [`LeanComplexity.lean`](../LeanComplexity.lean).
+This document maps the thematic layers and exact inter-module import graph of **`mcmorrod-web/lean-complexity-theory`** across all **90 Lean 4.33.1 modules** (**88 authored modules** — including the 3 Wave 17, 3 Wave 18, 3 Wave 19, 3 Wave 20, and 3 Wave 21 modules — plus the **2 Apache-2.0 base files** `BitstringEncoding.lean` and `Complexity.lean`), all unified by the root barrel [`LeanComplexity.lean`](../LeanComplexity.lean).
 
 ---
 
 ## Design Principles
 
 1. **Zero Circularity, Flat DAG**: Modules are kept deliberately self-contained when a result has a clean Mathlib-only entry point, and compose via explicit `public import LeanComplexity.<Mod>` edges whenever shared models (`Complexity`, `Circuit`, `TM2Subroutine`, `ProofComplexity`, `PolynomialMethod`, `ExtendedFormulations`, `PolynomialCalculusColoring`, etc.) eliminate duplication.
-2. **Namespace Isolation**: Every authored module uses Lean 4.33 `module` syntax and scopes its definitions inside `namespace ComplexityTheory.<ModuleName>` so all 87 modules compile together in a single `lake --wfail build`.
-3. **Standard Axioms Only**: Every headline theorem across all 8 layers uses at most `[propext, Classical.choice, Quot.sound]` (with constructive highlights in `Catalytic.lean` and `EhrenfeuchtFraisse.lean` omitting `Classical.choice`).
+2. **Namespace Isolation**: Every authored module uses Lean 4.33 `module` syntax and scopes its definitions inside `namespace ComplexityTheory.<ModuleName>` so all 90 modules compile together in a single `lake --wfail build`.
+3. **Standard Axioms Only**: Every headline theorem across all 8 layers uses at most `[propext, Classical.choice, Quot.sound]` (with constructive highlights in `Catalytic.lean`, `EhrenfeuchtFraisse.lean`, `MultiQueueTape.lean`, and `TapeModelComparison.lean` omitting `Classical.choice`).
 
 ---
 
@@ -18,10 +18,10 @@ This document maps the thematic layers and exact inter-module import graph of **
 flowchart TD
     L0["Layer 0: Base & Core Models (5)<br/>BitstringEncoding · Complexity · TM2Subroutine · Circuit · PSubsetInPPoly"]
     L1["Layer 1: 4-Barrier Tetrad, Model Audit & Non-Relativizing (7)<br/>Relativization · NaturalProofs · Algebrization · Locality · OracleIndep · Williams · ModelFidelity"]
-    L2["Layer 2: Uniform, Cook-Levin, Hierarchies, Fine-Grained, FPT & WeakETH (19)<br/>CookLevin · TimeSpace · NTIME · Fagin · Schaefer · CFI · FineGrained · ParamComp · WeakETH ..."]
+    L2["Layer 2: Uniform, Cook-Levin, Hierarchies, Tapes, FPT & WeakETH (21)<br/>CookLevin · TimeSpace · NTIME · MultiQueue · TapeComp · FineGrained · ParamComp · WeakETH ..."]
     L3["Layer 3: Proof Complexity, Algebraic PC/PCR & Equivariant LP/SDP (7)<br/>ProofComplexity · LocalConsistency · Pudlak · PCColoring · PCLowerBounds · PCSizeDegree · EquivLP"]
     L4["Layer 4: IP, PCP, Approx, PH, #P, AvgCase, TFNP & Derand (14)<br/>IP · IPeqPSPACE · AM · GS · PCP · Approx · PH · Toda · #P · AvgCase · TFNP · IW97"]
-    L5["Layer 5: Boolean, Fourier, Depth/NC, AC0, Threshold, Monotone & VP (16)<br/>DepthNC · Switching · AC0 · Fourier · PolyMethod · Smolensky · HMPST · Clique · Tardos · VP"]
+    L5["Layer 5: Boolean, Fourier, Depth/NC, AC0, Catalytic, TreeEval & VP (17)<br/>DepthNC · Switching · AC0 · Fourier · PolyMethod · Smolensky · Catalytic · TreeEvalSqrt · VP"]
     L6["Layer 6: Extended Formulations & LP/SDP Gaps (5)<br/>ExtendedFormulations · KannanAsymLP · StableSetEF · TSPEF · RelaxationGaps"]
     L7["Layer 7: Communication, Query, Streaming, Isolation & Crypto (14)<br/>Comm · CommRand · Streaming · DecisionTree · QuantumQuery · KW · Avoid · Hardcore · GL · YaoOWF · VV · LHL"]
 
@@ -34,6 +34,7 @@ flowchart TD
     L2 --> L1
     L3 --> L6
     L4 --> L6
+    L5 --> L2
     L5 --> L7
     L7 --> L4
     L7 --> L5
@@ -42,9 +43,9 @@ flowchart TD
 
 ---
 
-## Complete 87-Module Layer Inventory & Verified Import Table
+## Complete 90-Module Layer Inventory & Verified Import Table
 
-> In the tables below, **Direct `LeanComplexity.*` Imports** lists every `public import LeanComplexity.*` edge directly verified from `LeanComplexity/*.lean` (`(private)` marks a non-public proof-only `import`). `Mathlib only` denotes zero internal `LeanComplexity.*` imports. Wave 17 (`v1.2.0`), Wave 18 (`v1.3.0`), Wave 19 (`v1.4.0`), and Wave 20 (`v1.5.0`) modules are tagged **`[Wave 17]`**–**`[Wave 20]`**.
+> In the tables below, **Direct `LeanComplexity.*` Imports** lists every `public import LeanComplexity.*` edge directly verified from `LeanComplexity/*.lean` (`(private)` marks a non-public proof-only `import`). `Mathlib only` denotes zero internal `LeanComplexity.*` imports. Wave 17 (`v1.2.0`), Wave 18 (`v1.3.0`), Wave 19 (`v1.4.0`), Wave 20 (`v1.5.0`), and Wave 21 (`v1.6.0`) modules are tagged **`[Wave 17]`**–**`[Wave 21]`**.
 
 ### Layer 0 — Foundational Definitions & Core Machine/Circuit Models (5 modules: 2 base + 3 authored)
 
@@ -72,7 +73,7 @@ flowchart TD
 
 ---
 
-### Layer 2 — Uniform Complexity, Cook–Levin, Hierarchies, Descriptive, Fine-Grained, Parameterized & Surviving Hardness (19 modules)
+### Layer 2 — Uniform Complexity, Cook–Levin, Hierarchies, Tape Simulation, Descriptive, Fine-Grained, Parameterized & Surviving Hardness (21 modules)
 
 | Module | Core Verified Results | Direct `LeanComplexity.*` Imports |
 | :--- | :--- | :--- |
@@ -81,6 +82,8 @@ flowchart TD
 | [`ZakDelayedDiagonalization.lean`](../LeanComplexity/ZakDelayedDiagonalization.lean) | Žák (1983) complement-free delayed diagonalization & abstract $\mathsf{NTIME}$ hierarchy | `Mathlib only` |
 | [`NondeterministicTimeHierarchy.lean`](../LeanComplexity/NondeterministicTimeHierarchy.lean) | **`[Wave 18]`** Concrete `FinTM2` nondeterministic time hierarchy: `V2Stack` compiler, 8-stack `univFinTM2`, 24-stack Žák diagonalizer, cross-model `InNTIME2BigO (n^k) ⊊ InNTIME_FinTM2BigO (n^{k+1})` (`k ≥ 1`) | `Complexity`, `ZakDelayedDiagonalization` |
 | [`OneTapeLowerBound.lean`](../LeanComplexity/OneTapeLowerBound.lean) | Hennie–Rabin (1963/1965) crossing-sequence $\Omega(n^2)$ 1-tape TM lower bound for palindromes | `Mathlib only` |
+| [`MultiQueueTape.lean`](../LeanComplexity/MultiQueueTape.lean) | **`[Wave 21]`** ICLR 2026 synchronous multi-queue tape simulation: two-list `FifoQueue` amortized `O(1)` potential proof, `QueueTape` ↔ `Tape2Stack` exact simulation (`simulateTapeOps_correct`), power-of-2 queue bank flush bounds | `Mathlib only` |
+| [`TapeModelComparison.lean`](../LeanComplexity/TapeModelComparison.lean) | **`[Wave 21]`** Unified 5-model tape taxonomy (`multitape`, `singleWritable`, `singleTapeOneWayInput`, `catalytic`, `gridReduction`), Hartmanis–Stearns sweep cost, palindrome 2-vs-1-tape gap, Williams `√(t log t)` vs `t / log t`, epistemic claim registry tagging `openai/math` family 137 as `.unrefereedClaim` | `OneTapeLowerBound`, `TreeEvalSqrtSpace` |
 | [`AbstractComplexity.lean`](../LeanComplexity/AbstractComplexity.lean) | Blum (1967) axioms on `Nat.Partrec.Code.evaln`, Borodin–Trakhtenbrot Gap, Recursive Relatedness, Rabin–Blum | `Mathlib only` |
 | [`SearchToDecision.lean`](../LeanComplexity/SearchToDecision.lean) | Worst-case search-to-decision: $\mathsf{NP}\subseteq\mathsf{P} \implies$ poly-time `FinTM2` inverter | `TM2Subroutine` |
 | [`SquareRootSumReduction.lean`](../LeanComplexity/SquareRootSumReduction.lean) | Quadratic-time binary-squaring `FinTM2` reduction for Square-Root Sum | `Complexity` |
@@ -144,7 +147,7 @@ flowchart LR
 
 ---
 
-### Layer 5 — Boolean, Fourier Analysis, Depth/NC, Constant-Depth, Threshold, Monotone & Algebraic Circuits (16 modules)
+### Layer 5 — Boolean, Fourier Analysis, Depth/NC, Constant-Depth, Threshold, Monotone, Catalytic & Algebraic Circuits (17 modules)
 
 | Module | Core Verified Results | Direct `LeanComplexity.*` Imports |
 | :--- | :--- | :--- |
@@ -162,6 +165,7 @@ flowchart LR
 | [`SliceFunctions.lean`](../LeanComplexity/SliceFunctions.lean) | Berkowitz (1982) / Wegener (1985) slice-function transfer ($\le 2s + O(n^3)$) | `Mathlib only` |
 | [`Barrington.lean`](../LeanComplexity/Barrington.lean) | Barrington's $S_5$ theorem ($\mathsf{NC}^1 \subseteq \mathsf{BWBP}_5$) & order-preserving monoid aperiodicity | `Circuit` |
 | [`Catalytic.lean`](../LeanComplexity/Catalytic.lean) | Clean 3-register $\mathrm{SL}_3(\mathbb{F}_2)$ catalytic formula simulation in length $\le 6\cdot 4^d$ (constructive) | `Circuit` |
+| [`TreeEvalSqrtSpace.lean`](../LeanComplexity/TreeEvalSqrtSpace.lean) | **`[Wave 21]`** Cook–Mertz (STOC 2024) clean catalytic arithmetic tree evaluation (`2 * t.height` dirty scratch restored identically), Lagrange-at-zero recovery, and Williams (STOC 2025) `√(t log t)` block-respecting space-time balance | `Mathlib only` |
 | [`NegationLimitedCircuit.lean`](../LeanComplexity/NegationLimitedCircuit.lean) | Markov's (1957) exact negation-limited circuit complexity $\lceil \log_2(\mathrm{alt}(f)+1)\rceil$ | `Mathlib only` |
 | [`AlgebraicComplexity.lean`](../LeanComplexity/AlgebraicComplexity.lean) | Valiant $\mathsf{VP}$/$\mathsf{VNP}$, Strassen homogenization, Baur–Strassen (1983), Ryser $\mathrm{perm}\in\mathsf{VNP}$, Bird $\det\in\mathsf{VP}$ | `Mathlib only` |
 
@@ -214,7 +218,7 @@ flowchart LR
 
 ## Verification Check Summary
 
-- **Total modules mapped**: `5 + 7 + 19 + 7 + 14 + 16 + 5 + 14 = 87` (`85` authored + `2` base).
+- **Total modules mapped**: `5 + 7 + 21 + 7 + 14 + 17 + 5 + 14 = 90` (`88` authored + `2` base).
 - **Root barrel**: [`LeanComplexity.lean`](../LeanComplexity.lean) publicly re-exports every module in alphabetical order.
 - **Hub modules (most imported across currently built modules, public + private)**:
   - `Circuit.lean` (imported by 16 modules),

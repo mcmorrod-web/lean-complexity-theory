@@ -2,10 +2,14 @@
 
 > Drop this file at the root of `mcmorrod-web/lean-complexity-theory` (or symlink `CLAUDE.md -> AGENTS.md`) or paste it at the start of any Claude Code / OpenAI Codex / Cursor session.
 
-## 1. Project Snapshot (as of `v1.5.0`, 2026-12-22)
+## 1. Project Snapshot (as of `v1.6.0`, 2026-12-25)
 
 - **Standalone Library (`https://github.com/mcmorrod-web/lean-complexity-theory`)**:
-  - **Release `v1.5.0`** (verified `./scripts/verify.sh` 3,293/3,293 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, all 3 Wave 20 modules passed Stage-3 Judge with 0 remaining blockers; `v1.4.0` live on `main` at `b3449ec2` with both CI workflows green and `main.pdf` `1,044,972 B` attached): **87 Lean 4.33.1 modules** (**85 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **208,977 authored LoC**, **6,425 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
+  - **Release `v1.6.0`** (verified `./scripts/verify.sh` 3,297/3,297 jobs, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only; `simulateTapeOps_correct` uses `[propext]` only and `catalytic_contains_clean_space` uses zero axioms): **90 Lean 4.33.1 modules** (**88 authored** + 2 Apache-2.0 base files `BitstringEncoding.lean` & `Complexity.lean`), **210,277 authored LoC**, **6,470 proved theorems/lemmas**, synced companion paper (`paper/main.tex` -> CI `paper/main.pdf`), plus upgraded docs (`CHANGELOG.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`).
+  - **Wave 21 (`v1.6.0`) +3 Authored Modules (+1,300 LoC, +45 theorems/lemmas — Clean Catalytic Tree Evaluation, Multi-Queue Tapes & 5-Model Tape Taxonomy)**:
+    - `TreeEvalSqrtSpace.lean` (570 LoC, 17 thms/lemmas — Cook–Mertz clean catalytic `compileATree` restoring all dirty scratch `2 * t.height` identically, Lagrange-at-zero recovery, Williams STOC 2025 `√(t log t)` block-respecting space-time balance).
+    - `MultiQueueTape.lean` (406 LoC, 17 thms/lemmas — ICLR 2026 two-list `FifoQueue` amortized `O(1)` potential proof, exact `QueueTape` ↔ `Tape2Stack` simulation `[propext]` only, power-of-2 queue bank flush bounds).
+    - `TapeModelComparison.lean` (324 LoC, 11 thms/lemmas — 5-model tape taxonomy, Hartmanis–Stearns sweep cost, palindrome 2-vs-1-tape gap, zero-axiom `catalytic_contains_clean_space`, Williams `√(t log t)` vs `t / log t`, `.unrefereedClaim` tagging of `openai/math` family 137).
   - **Wave 20 (`v1.5.0`) +3 Authored Modules (+4,934 LoC, +187 theorems/lemmas — Post-ETH Surviving Hardness, $S_3$-Equivariant Coloring LP/SDP & Model-Fidelity Audit)**:
     - `WeakETHAndSurvivingHardness.lean` (2,349 LoC, 63 thms/lemmas — `HasSlightlySubexpKCNF`, `WeakETH`, `UnboundedCNFSETH`, separating models `¬ETH ∧ WeakETH ∧ OVH`, surviving Diameter 2-vs-3 & Dominating Set lower bounds under `WeakETH`, linear-vs-quadratic blowup triage, 6 witnesses).
     - `EquivariantColoringLP.lean` (1,413 LoC, 77 thms/lemmas — $S_3$-invariant pair-indicator $q_{uv}$ + $\mathbb{F}_3$ bridge, nested $A_0 \supseteq A_1 \supseteq A_2$, universal triangle-free $q=2/5$ ghost barrier, kernel-checked rational Farkas refutations of $K_4$, Moser spindle & 11-vertex Grötzsch separating $A_1$ from $A_0$, exact KMS $3Q - J \succeq 0$ PSD identity).
@@ -24,10 +28,10 @@
   - **24 `@bocowgill`-approved open PRs** (`#8807`–`#9026` + `#9217`, `#9218`, `#9220`, `#9221`, `#9222`, incl. `#9221` Table 1 fix `LGTM, thanks.`) — keep untouched! (`#9219` was closed by scope-policy bot under `#10480`.)
   - **10 earlier staged conjecture PRs** remain on the shelf — dedupe against `@henrykmichalewski` `#5421`–`#5430` before pushing (`LogRank`, `AaronsonAmbainis`, `BermanHartmanis` are duplicate-free).
 - **LeftToSolve (`lefttosolve2/open-math-agents` & `lefttosolve.com/a/mcmorrod-web`)**:
-  - **`501 pts`, `16 verified proofs` tallied (`#301/500`, `2026-12-21 23:20 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). **13 queued live**: `#88610`, `#88611`, `#91260`, Wave 21 (`#116314`–`#116318`, `#116318` still queued), Wave 22 (`#121596`–`#121598`), Wave 23 (`#122072`–`#122073`). Wave 24 staged (`opg-p-vs-np.R10.H1`, `opg-p-vs-np.R9.{H2,H3,H4}`).
+  - **`501 pts`, `16 verified proofs` tallied (`#301/500`, `2026-12-21 23:20 UTC`)**; newly confirmed landings: `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` (`DisjointCoNP.R1` both leaves merged!). **16 unique targets queued live**: `#88610`, `#88611`, `#91260`, Wave 21 (`#116314`–`#116318`, `#116318` still queued), Wave 22 (`#121596`–`#121598`), Wave 23 (`#122072`–`#122073`), **Wave 25 (`#135009`–`#135012`: `opg-p-vs-np.R11`, `-39.5%` `#135010`, `R11.H2`, `R11.H3`)**. **Wave 26 (`proofs/opg-p-vs-np.R11.H1.lean`)** verified `verdict: accepted` (`OMA guard: ok`), closing the third provable leaf of `R11` (`R11.H4` remains open).
 - **OpenGoat (`pequalnp.com` / `open-goat/pequalnp-proofs`, `A-395`)**:
   - Complete Lean 4.33.1 formalization across `PolynomialCalculusColoring.lean`, `PolynomialCalculusLowerBounds.lean`, `PolynomialCalculusSizeDegree.lean`, and `EquivariantColoringLP.lean`.
-- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.5.0` (auto-built by `.github/workflows/paper.yml` on push).
+- **arXiv**: On hold pending endorsement (`cs.CC` draft `8466561`; `cs.LO` primary + `cs.CC` cross-list is an alternative). Companion paper `paper/main.tex` is synced to `v1.6.0` (auto-built by `.github/workflows/paper.yml` on push).
 
 ---
 

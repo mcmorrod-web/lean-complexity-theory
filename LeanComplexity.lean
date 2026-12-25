@@ -59,6 +59,7 @@ public import LeanComplexity.LocalNC0
 public import LeanComplexity.LocalityBarrier
 public import LeanComplexity.ModelFidelityAudit
 public import LeanComplexity.MonotoneCircuitClique
+public import LeanComplexity.MultiQueueTape
 public import LeanComplexity.NaturalProofs
 public import LeanComplexity.NegationLimitedCircuit
 public import LeanComplexity.NondeterministicTimeHierarchy
@@ -89,11 +90,13 @@ public import LeanComplexity.StreamingComplexity
 public import LeanComplexity.SwitchingLemma
 public import LeanComplexity.TM2Subroutine
 public import LeanComplexity.TSPExtendedFormulation
+public import LeanComplexity.TapeModelComparison
 public import LeanComplexity.TardosMonotoneGap
 public import LeanComplexity.ThresholdCircuitLowerBounds
 public import LeanComplexity.TimeSpaceHierarchy
 public import LeanComplexity.TodaTheorem
 public import LeanComplexity.TotalSearchTFNP
+public import LeanComplexity.TreeEvalSqrtSpace
 public import LeanComplexity.ValiantSharpP
 public import LeanComplexity.ValiantVazirani
 public import LeanComplexity.WeakETHAndSurvivingHardness

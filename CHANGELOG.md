@@ -8,6 +8,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.6.0] - 2026-12-25
+
+**90 Lean 4.33.1 modules** (**88 authored** + 2 Apache-2.0 base files), **210,277 authored LoC**, **6,470 proved theorems/lemmas**, **3,297/3,297 Lake jobs**, strict `lake --wfail build`, zero `sorry`, zero warnings, and zero custom axioms (`[propext, Classical.choice, Quot.sound]` only; `simulateTapeOps_correct` uses `[propext]` only and `catalytic_contains_clean_space` depends on no axioms).
+
+### Added — Wave 21 (+3 Authored Modules, +1,300 LoC, +45 Theorems/Lemmas)
+- **`LeanComplexity/TreeEvalSqrtSpace.lean`** (570 LoC, 17 theorems/lemmas) — Cook–Mertz (STOC 2024) clean catalytic arithmetic tree evaluation & Williams (STOC 2025, `arXiv:2502.17779`) `√(t log t)` space-time algebra: reversible register compiler `compileATree` restoring every dirty register `j ≠ dst` identically (`compileATree_clean`, `compileATree_restores_dirty`, `compileATree_scratch_bound` using `2 * t.height` scratch), Lagrange-at-zero recovery (`lagrange_eval_zero_recovery`, `quadratic_interp_mul_identity`, `quadratic_interp_mul_zmod`), and block-respecting space-time balance (`williams_block_balance`, `williams_opt_lower_bound`, `williams_space_lt_time`, `williams_sqrt_t_log_t_bound`).
+- **`LeanComplexity/MultiQueueTape.lean`** (406 LoC, 17 theorems/lemmas) — ICLR 2026 (`alphaxiv:2506.12027`) synchronous multi-queue simulation of Turing-machine tapes: exact two-list `FifoQueue` with potential-function amortized `O(1)` bound (`queueOp_amortized_bound`, `runQueueTrace_amortized`, `runQueueTrace_empty_le`), queue-backed `QueueTape` ↔ `Tape2Stack` cell-for-cell simulation (`simulateTapeOps_correct`, `[propext]` only), and power-of-2 hierarchical queue bank bounds (`queueBank_total_capacity`, `geometric_offset_covered`, `requiredStages_covers_radius`, `stage_flush_exact_fit`, `multiQueue_total_flush_cost_le`).
+- **`LeanComplexity/TapeModelComparison.lean`** (324 LoC, 11 theorems/lemmas) — Unified 5-model tape taxonomy (`multitape`, `singleWritable`, `singleTapeOneWayInput`, `catalytic`, `gridReduction`) atop `OneTapeLowerBound` and `TreeEvalSqrtSpace`: exact Hartmanis–Stearns sweep cost (`hartmanisStearns_step_cost_exact`, `hartmanisStearns_step_cost_le_quad`), quadratic palindrome 2-tape vs. 1-tape gap (`palindrome_twoTape_vs_oneTape_gap`), axiom-free clean-to-catalytic embedding (`catalytic_contains_clean_space`), Williams `√(t log t)` vs. `t / log t` comparison (`williams_dominates_t_div_log_t`), and explicit `EpistemicStatus` claim registry tagging `openai/math` family 137 (`O(T^{2/5})`) strictly as `.unrefereedClaim` (`openai_family_137_is_unrefereed`, `no_unrefereed_entry_marked_proved`).
+
+### Documentation, Paper & Ecosystem Sync
+- Synced `scripts/verify.sh`, `README.md`, `CHANGELOG.md`, `CITATION.cff`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/UPSTREAM_CONTRIBUTIONS.md`, and `paper/main.tex` (2-pass `pdflatex` verified).
+- Recorded LeftToSolve Wave 25 live queued receipts (`#135009`–`#135012`: `opg-p-vs-np.R11`, `-39.5%` header-compliant `P_ne_NP.R1.H2.R2.H2.R2.H3`, `R11.H2`, `R11.H3`) and verified Wave 26 `proofs/opg-p-vs-np.R11.H1.lean` (`verdict: accepted`, closing the third provable leaf of `R11`; `R11.H4` remains open).
+
+---
+
 ## [1.5.0] - 2026-12-22
 
 **87 Lean 4.33.1 modules** (**85 authored** + 2 Apache-2.0 base files), **208,977 authored LoC**, **6,425 proved theorems/lemmas**, **3,293/3,293 Lake jobs**, strict `lake --wfail build`, zero `sorry`, zero warnings, and zero custom axioms (`[propext, Classical.choice, Quot.sound]` only).

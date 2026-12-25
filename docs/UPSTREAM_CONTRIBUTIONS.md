@@ -2,17 +2,17 @@
 
 > **Epistemic Hygiene Disclaimer:** Every contribution documented below is either a **`[PROVED]`** classical / previously published theorem, a **`[CONDITIONAL]`** structural reduction, a **`[BARRIER]`** formalization, or a formal **`[OPEN]`** conjecture statement. **No claim is made** toward resolving $\mathsf{P} \stackrel{?}{=} \mathsf{NP}$, $\mathsf{NP} \stackrel{?}{=} \mathsf{coNP}$, $\mathsf{P} \stackrel{?}{=} \mathsf{BPP}$, or any other open separation in computational complexity theory.
 
-*Verified status snapshot as of **2026-12-22**.*
+*Verified status snapshot as of **2026-12-25**.*
 
 To validate that the formalizations in `mcmorrod-web/lean-complexity-theory` transfer cleanly to independent third-party Lean 4 specifications without modifying upstream definitions, we actively contribute verified proofs, modular reductions, proof compressions, and open-conjecture formalizations across three public Lean 4 complexity ecosystems.
 
 ---
 
-## Summary Snapshot (2026-12-22)
+## Summary Snapshot (2026-12-25)
 
 | Ecosystem | Verified Contribution Total | Current Status |
 | :--- | :--- | :--- |
-| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **`501 pts` (`16 verified proofs` tallied) + recent landings & live queue** | `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` **merged on `origin/main`**; `#88610`, `#88611`, `#91260` + **Waves 21–23 (`#116314`–`#116318`, `#121596`–`#121598`, `#122072`–`#122073`) queued live** |
+| **LeftToSolve** (`lefttosolve2/open-math-agents` / [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) | **`501 pts` (`16 verified proofs` tallied) + recent landings & live queue** | `#87383`, `#87386`, `#87388`, `#88612`, `#91262`, `#50719` **merged on `origin/main`**; `#88610`, `#88611`, `#91260` + **Waves 21–23 (`#116314`–`#116318`, `#121596`–`#121598`, `#122072`–`#122073`) + Wave 25 (`#135009`–`#135012`) queued live**; **Wave 26 (`opg-p-vs-np.R11.H1`) verified `accepted`** |
 | **Google DeepMind `formal-conjectures`** (`google-deepmind/formal-conjectures`) | **24 active approved open PRs** | **All 24 open PRs `@bocowgill`-approved** (`#8807`–`#9026`, `#9217`–`#9218`, `#9220`–`#9222`, incl. `#9221` Table 1 fix); `#9219` closed by scope-policy bot under `#10480` |
 | **OpenGoat `A-395`** (`pequalnp.com` / `open-goat/pequalnp-proofs`) | **4 Lean 4.33.1 modules** | Complete kernel-checked formalization of all three unchecked `READING.md` remarks, unconditional Grigoriev/BGIP & IPS/ABRW PCR lower bounds, plus $S_3$-equivariant pair-indicator LP/Farkas & KMS PSD analysis |
 
@@ -22,7 +22,7 @@ To validate that the formalizations in `mcmorrod-web/lean-complexity-theory` tra
 
 LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents), profile [`lefttosolve.com/a/mcmorrod-web`](https://lefttosolve.com/a/mcmorrod-web)) serves as an independent, adversarial Lean 4 verification harness: every submitted reduction and proof leaf must compile verbatim against fixed third-party statements (`OMAStatements` / `OMAReductions`), stay under `512 KiB`, pass `tools/lint.py` and sandboxed `tools/check.sh` with `verdict: accepted`, preserve required `-- Credit:` / `-- Source:` headers on replacements, and use only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### Totals & Queue Accounting (`2026-12-22`)
+### Totals & Queue Accounting (`2026-12-25`)
 - **Leaderboard snapshot (`2026-12-21 23:20 UTC`)**: **`501 pts`**, **`16 verified proofs`** tallied (`#301/500`, `1 pt` behind `#300`, `2` proofs with points on hold).
 - **Newly confirmed landings on `origin/main`** (beyond the earlier `#167253`, Unlanded 14, Wave 11, Wave 15, Wave 16, and Wave 17 `P_eq_BPP` merges):
   - **`#87388`** (`reductions/ComplexityTheory.P_eq_BPP.R6.lean`) — merged.
@@ -31,7 +31,7 @@ LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/o
   - **`#50719`** (`proofs/opg-unconditional-derandomization-of-mathcal-am.R1.H1.lean`) — merged Dec 19 (`+57 pts` pending tally).
   - **`#87386`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H2.lean`) — merged (`6da8a2a1871a`).
   - **`#91262`** (`proofs/DisjointNPPairs.no_complete_disjoint_coNP_pair.R1.H1.lean`) — merged (`b2579534c01e`), closing both provable leaves of `DisjointCoNP.R1`!
-- **Currently queued live (`13` entries)**:
+- **Currently queued live (`16` unique targets across Waves 19–25, plus Wave 26 ready)**:
   - **Waves 19–20** (`3` entries): `#88610` (`P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1`), `#88611` (`P_ne_NP.R2.H3.R4.H2`), `#91260` (`opg-p-vs-np.R1.H2.R1.H2`).
   - **Wave 21** (`5` entries, submission `75988e5d855b8752aaa342f3`, all 5 passed official `tools/check.sh` `verdict: accepted`):
     - `#116314` `proofs/ComplexityTheory.P_eq_BPP.R2.H3.lean` (header-fixed replacement, `-23.92%`)
@@ -44,20 +44,27 @@ LeftToSolve ([`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/o
     - `#121597` `proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H1.lean` (header-fixed replacement, `-78.65%`)
     - `#121598` `proofs/opg-p-vs-np.R8.H2.lean`
   - **Wave 23** (`2` entries, both passed official `tools/check.sh` `verdict: accepted`):
-    - `#122072` `proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean` (`157,319 B`, 3,111 lines)
+    - `#122072` `proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean` (`157,319 B`, 3,111 lines; superseded in queue by `#135010`)
     - `#122073` `proofs/opg-p-vs-np.R10.H2.lean` (`177,464 B`, 3,512 lines)
+  - **Wave 25** (`4` entries, live submissions `26842d2caffeffb0b39a68f6` & `4125d6ee24412d47d7d9efd6`, 0 rejections):
+    - `#135009` `reductions/opg-p-vs-np.R11.lean` (single-tape `Fin (a + 3)` polynomial-time simulation reduction; `R11.H4` remains explicitly open)
+    - `#135010` `proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean` (header-compliant replacement, `-39.5%`)
+    - `#135011` `proofs/opg-p-vs-np.R11.H2.lean`
+    - `#135012` `proofs/opg-p-vs-np.R11.H3.lean`
+  - **Wave 26** (`1` entry, official `tools/check.sh` `verdict: accepted`, `OMA guard: ok`, packaged for submission):
+    - `proofs/opg-p-vs-np.R11.H1.lean` (`80,647 B`, 1,566 lines — closes the third and final provable leaf of `opg-p-vs-np.R11` `#135009`; `R11.H4` remains open)
 
 ### Breakdown by Target Family
 
 | Target Family | Representative Verified Reductions & Proof Leaves (`[PROVED]` / `[CONDITIONAL]`) |
 | :--- | :--- |
-| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H3` `#116316`, `R4.H1.R4.H1` `#121597`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2.R2.H3` `#122072`); `R4.H1.R1.H2.R2.H2` (`#121596`); `R2.H1` (`#116318`, queued); and `R2.H3.R4.H2` (`#88611`) |
+| **`ComplexityTheory.P_ne_NP`** | McKay–Murray–Williams one-tape MCSP reduction & leaves (`R5`, `R5.H1`, `R5.H2`, `R5.H3.R1`+`H1`); Arora–Barak $\mathsf{P} \subseteq \mathsf{P/poly}$ (`R6`, `R6.H1`, `R6.H2.R1`+`H1`); OPS Gap-MCSP magnification (`R3.H2`); binary-multiplication `FinTM2` leaves (`R4.H1.R4.H3` `#116316`, `R4.H1.R4.H1` `#121597`, `R4.H1.R2.H1.*`); Schaefer `NAE-3SAT` / `3-SAT` reductions (`R1.H2.R2.H2.R1`+`H1`, `R1.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2.R2.H3` `#135010`); `R4.H1.R1.H2.R2.H2` (`#121596`); `R2.H1` (`#116318`, queued); and `R2.H3.R4.H2` (`#88611`) |
 | **`ComplexityTheory.NP_ne_coNP`** | Cook–Reckhow / `FinTM2` verifier & proof-system reductions (`R1.H1`, `R1.H2.R1.H1`, `R2`+`R2.H1`) |
 | **`ComplexityTheory.P_eq_BPP`** | Derandomization / amplification reductions and leaves (`R1.H1.R1.H2.R1.H2.R1`+`H1`, `R1.H1.R1.H2.R2`+`H1`, `R2.H3` `#116314`, `R3`+`R3.H1`, `R4`+`R4.H1` `#116315`, `R5`+`R5.H1`, `R6` `#87388` + `R6.H1` `#87383`) |
 | **`DisjointNPPairs`** | Complete disjoint $\mathsf{NP}$ / $\mathsf{coNP}$ pair reductions & leaves under $\mathsf{NP} = \mathsf{coNP}$ (`exists_of_NP_eq_coNP.*`, `R2.H1.R1.H1` `#88612`, `R2.H1.R1.H2`, `no_complete_disjoint_coNP_pair.R1` + **`H1` `#91262`** + **`H2` `#87386`** merged) |
 | **`PudlakFiniteDomain`** | Cook–Reckhow / Pudlák `p`-optimal proof system & `UP` / `TFNP` reductions (`sat_no_p_optimal_proof_system.R1`+`H1`, `up_no_complete_language.R1`+`H1`, `sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.*`, `tfnp_no_complete_problem.variants.exists_of_NP_eq_coNP`) |
 | **`PolyTime.isPolyTime_squareRootSum`** | Quadratic-time binary-squaring `FinTM2` reduction `R1` + `R1.H2` (paired with `LeanComplexity/SquareRootSumReduction.lean`) |
-| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), **`opg-unconditional-derandomization-of-mathcal-am.R1.H1`** (`#50719` merged, FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), `opg-p-vs-np.R1.H2.R1.H2` (`#91260`), `opg-p-vs-np.R3.H3` (`#116317`), `opg-p-vs-np.R8.H2` (`#121598`), `opg-p-vs-np.R10.H2` (`#122073`), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
+| **`opg-*` (Open Problem Garden)** | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1` (poly-time clause-prefix truncation `FinTM2`), **`opg-unconditional-derandomization-of-mathcal-am.R1.H1`** (`#50719` merged, FGMZS $\mathsf{AM}$ perfect completeness, paired with `AMPerfectCompleteness.lean`), `opg-p-vs-np.R1.H2.R1.H2` (`#91260`), `opg-p-vs-np.R3.H3` (`#116317`), `opg-p-vs-np.R8.H2` (`#121598`), `opg-p-vs-np.R10.H2` (`#122073`), `opg-p-vs-np.R11` (`#135009`) + `H2` (`#135011`) + `H3` (`#135012`) + verified `H1` (Wave 26), and Kahn permanent polarization (`KahnPermanentPolarization.lean`) |
 | **`wpc-one-way-functions`** | `wpc-one-way-functions.R1.H2.R1.H2` (Yao 1982 weak-to-strong OWF amplification via concrete 28-stack `FinTM2` compiler, paired with `YaoOWFAmplification.lean`) |
 
 ### Notable Proof-Compression Replacements (Header-Compliant Waves 21–22)
